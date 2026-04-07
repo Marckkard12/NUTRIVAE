@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chronic Fatigue & Brain Fog — Stop Surviving. Start Living. — Nutrivae</title>
+  <meta name="description" content="You are not lazy. You are not depressed. Your cells have been starved of energy — and it is fixable. Nutrivae restores cellular power from the mitochondria up. Book your free consultation today.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    :root {
+      --green-deep:#047857; --green-mid:#059669; --green-lt:#10B981;
+      --green-mist:#D1FAE5; --orange:#F97316; --orange-pale:#FFEDD5;
+      --cream:#F0FFF4; --white:#FFFFFF; --ink:#0D1F11; --ink-lt:#2C6E49;
+      --border:rgba(4,120,87,0.12); --shadow:0 4px 24px rgba(13,31,17,0.08);
+      --shadow-lg:0 12px 48px rgba(13,31,17,0.12);
+      --serif:'Cormorant Garamond',Georgia,serif;
+      --sans:'Plus Jakarta Sans',system-ui,sans-serif;
+      --radius:12px; --radius-lg:24px;
+    }
+    html { scroll-behavior:smooth; }
+    body { background:var(--cream); color:var(--ink); font-family:var(--sans); line-height:1.7; overflow-x:hidden; }
+    h1,h2,h3,h4 { font-family:var(--serif); line-height:1.15; color:var(--ink); }
+    h1 { font-size:clamp(2.2rem,5vw,4.2rem); font-weight:700; letter-spacing:-0.025em; }
+    h2 { font-size:clamp(1.7rem,3.5vw,2.8rem); font-weight:700; letter-spacing:-0.02em; }
+    h3 { font-size:clamp(1.3rem,2.5vw,1.9rem); font-weight:700; }
+    p  { color:var(--ink-lt); line-height:1.85; font-size:1rem; }
+    a  { text-decoration:none; }
+    .container { max-width:1200px; margin:0 auto; padding:0 5%; }
+
+    /* URGENCY BAR */
+    .urgency-bar { background:linear-gradient(90deg,#022C20,#047857); padding:10px 5%; text-align:center; font-size:0.82rem; font-weight:700; color:white; letter-spacing:0.03em; }
+    .urgency-bar em { color:var(--orange); font-style:normal; }
+
+    /* NAV */
+    .navbar { position:sticky; top:0; z-index:999; height:72px; display:flex; align-items:center; background:rgba(240,255,244,0.97); backdrop-filter:blur(18px); border-bottom:1px solid var(--border); transition:box-shadow 0.3s; }
+    .navbar.scrolled { box-shadow:var(--shadow); }
+    .navbar .container { width:100%; display:flex; align-items:center; justify-content:space-between; gap:1.5rem; }
+    .nav-logo { font-family:var(--serif); font-size:1.55rem; font-weight:700; display:flex; align-items:center; gap:10px; flex-shrink:0; }
+    .logo-badge { width:40px; height:40px; background:var(--green-deep); border-radius:10px; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0; }
+    .logo-text { background:linear-gradient(to right,#022C20 0%,#034D37 20%,#047857 40%,#F59E0B 65%,#F97316 85%,#F97316 100%); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; display:inline-block; font-weight:800; font-style:normal; padding-left:8px; }
+    .nav-links { flex:1; display:flex; justify-content:center; align-items:center; gap:0.6rem; list-style:none; }
+    .nav-links a { font-size:0.88rem; font-weight:700; padding:7px 11px; border-radius:8px; transition:all 0.2s; background:linear-gradient(to right,#022C20,#047857,#10B981); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+    .nav-links a:hover,.nav-links a.active { background:var(--green-mist); -webkit-text-fill-color:var(--green-deep); }
+    .nav-book-btn { display:inline-flex; align-items:center; gap:6px; font-size:0.86rem; font-weight:700; padding:10px 18px; background:linear-gradient(135deg,#059669 0%,#047857 50%,#034D37 100%); color:white; border-radius:100px; white-space:nowrap; transition:all 0.25s; box-shadow:0 4px 16px rgba(4,120,87,0.3); }
+    .nav-book-btn:hover { transform:translateY(-2px); box-shadow:0 8px 24px rgba(4,120,87,0.45); }
+
+    /* HAMBURGER */
+    .nav-hamburger { display:none; flex-direction:column; gap:5px; cursor:pointer; padding:8px; border:none; background:transparent; flex-shrink:0; }
+    .nav-hamburger span { display:block; width:24px; height:2px; background:var(--green-deep); border-radius:2px; transition:all 0.3s ease; }
+    .nav-hamburger.open span:nth-child(1) { transform:translateY(7px) rotate(45deg); }
+    .nav-hamburger.open span:nth-child(2) { opacity:0; }
+    .nav-hamburger.open span:nth-child(3) { transform:translateY(-7px) rotate(-45deg); }
+    .mobile-menu { display:none; position:fixed; top:72px; left:0; right:0; background:rgba(240,255,244,0.99); backdrop-filter:blur(20px); border-bottom:1px solid var(--border); padding:1.5rem 5%; z-index:998; flex-direction:column; gap:0.4rem; box-shadow:0 8px 32px rgba(13,31,17,0.12); }
+    .mobile-menu.open { display:flex; }
+    .mobile-menu a { display:block; padding:13px 16px; font-size:1rem; font-weight:700; color:var(--green-deep); border-radius:var(--radius); transition:background 0.2s; -webkit-text-fill-color:var(--green-deep); }
+    .mobile-menu a:hover { background:var(--green-mist); }
+    .mobile-menu .mobile-wa-btn { display:flex; align-items:center; justify-content:center; gap:8px; padding:14px; background:linear-gradient(135deg,#059669,#047857,#034d37); color:white; border-radius:100px; font-size:0.92rem; font-weight:700; margin-top:0.8rem; -webkit-text-fill-color:white; }
+
+    /* BREADCRUMB */
+    .breadcrumb { background:var(--white); }
+    .breadcrumb-inner { display:flex; align-items:center; flex-wrap:wrap; gap:6px; font-size:0.78rem; color:var(--ink-lt); padding:14px 0; border-bottom:1px solid var(--border); }
+    .breadcrumb-inner a { color:var(--green-deep); font-weight:600; }
+    .breadcrumb-inner a:hover { color:var(--orange); }
+    .breadcrumb-current { font-weight:600; color:var(--ink); }
+    .page-label { display:inline-block; font-size:0.7rem; font-weight:700; letter-spacing:0.2em; text-transform:uppercase; color:var(--orange); margin-bottom:0.9rem; }
+
+    /* HERO */
+    .condition-hero { padding:56px 0 72px; background:var(--white); position:relative; overflow:hidden; }
+    .condition-hero::before { content:''; position:absolute; top:-80px; right:-80px; width:420px; height:420px; background:radial-gradient(circle,var(--green-mist),transparent 65%); border-radius:50%; opacity:0.45; pointer-events:none; }
+    .condition-hero-grid { display:grid; grid-template-columns:1.2fr 1fr; gap:4rem; align-items:center; position:relative; z-index:1; }
+    .condition-hero h1 { margin-bottom:1.2rem; }
+    .condition-hero p { font-size:1.05rem; margin-bottom:1rem; }
+    .condition-verdict { display:flex; align-items:flex-start; gap:10px; padding:14px 18px; background:var(--green-mist); border:1px solid rgba(4,120,87,0.2); border-radius:var(--radius); margin:1.4rem 0; }
+    .condition-verdict-text { font-size:0.88rem; font-weight:700; color:var(--green-deep); line-height:1.5; }
+    .hero-stat-cards { display:flex; flex-direction:column; gap:1rem; }
+    .hero-stat-card { background:var(--cream); border:1px solid var(--border); border-radius:var(--radius); padding:1.2rem 1.4rem; display:flex; align-items:center; gap:1rem; transition:border-color 0.2s,transform 0.2s; }
+    .hero-stat-card:hover { border-color:var(--green-lt); transform:translateX(4px); }
+    .hsc-num { font-family:var(--serif); font-size:2rem; font-weight:700; color:var(--green-deep); line-height:1; flex-shrink:0; min-width:64px; }
+    .hsc-label { font-size:0.8rem; color:var(--ink-lt); line-height:1.55; }
+    .hero-mobile-cta { display:none; margin-top:1.6rem; }
+    .hero-mobile-cta a { display:flex; align-items:center; justify-content:center; gap:8px; padding:15px 24px; background:linear-gradient(135deg,#059669,#047857); color:white; border-radius:100px; font-size:0.96rem; font-weight:700; box-shadow:0 6px 20px rgba(4,120,87,0.35); }
+
+    /* TRUST STRIP */
+    .trust-strip { background:var(--orange-pale); border-top:1px solid rgba(249,115,22,0.18); border-bottom:1px solid rgba(249,115,22,0.18); padding:20px 5%; display:flex; align-items:center; justify-content:center; gap:2.5rem; flex-wrap:wrap; }
+    .trust-item { display:flex; align-items:center; gap:8px; font-size:0.82rem; font-weight:700; color:var(--ink); }
+
+    /* WHAT IS IT */
+    .what-section { padding:88px 0; background:var(--cream); }
+    .what-grid { display:grid; grid-template-columns:1fr 1fr; gap:4.5rem; align-items:start; }
+    .what-text h2 { margin-bottom:1.2rem; }
+    .what-text p  { margin-bottom:1.1rem; }
+    .what-quote { border-left:4px solid var(--orange); padding:1.2rem 1.5rem; background:var(--orange-pale); border-radius:0 var(--radius) var(--radius) 0; margin:1.8rem 0; }
+    .what-quote p { font-family:var(--serif); font-size:1.1rem; font-style:italic; color:var(--ink); margin:0; line-height:1.7; }
+    .symptoms-visual { background:var(--white); border:1px solid var(--border); border-radius:var(--radius-lg); padding:1.8rem; box-shadow:var(--shadow); }
+    .sv-title { font-family:var(--sans); font-size:0.66rem; font-weight:700; letter-spacing:0.15em; text-transform:uppercase; color:var(--green-deep); margin-bottom:1.2rem; text-align:center; }
+    .sv-grid { display:grid; grid-template-columns:1fr 1fr; gap:0.7rem; }
+    .sv-item { background:var(--cream); border:1px solid var(--border); border-radius:var(--radius); padding:0.75rem 1rem; display:flex; align-items:center; gap:0.5rem; transition:border-color 0.2s; }
+    .sv-item:hover { border-color:var(--green-lt); }
+    .sv-icon { font-size:1rem; flex-shrink:0; }
+    .sv-text { font-size:0.76rem; font-weight:600; color:var(--ink); }
+
+    /* MITOCHONDRIA SECTION */
+    .mito-section { padding:88px 0; background:var(--green-deep); }
+    .mito-section h2 { color:white; margin-bottom:1rem; }
+    .mito-section .page-label { color:var(--orange); }
+    .mito-grid { display:grid; grid-template-columns:1fr 1fr; gap:4.5rem; align-items:center; }
+    .mito-text p { color:rgba(255,255,255,0.78); margin-bottom:1.1rem; }
+    .mito-points { display:flex; flex-direction:column; gap:0.9rem; margin-top:1.8rem; }
+    .mito-point { display:flex; gap:1rem; align-items:flex-start; padding:1rem; background:rgba(255,255,255,0.07); border:1px solid rgba(255,255,255,0.1); border-radius:var(--radius); transition:background 0.2s; }
+    .mito-point:hover { background:rgba(255,255,255,0.11); }
+    .mp-icon { width:36px; height:36px; background:rgba(249,115,22,0.2); border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:1rem; flex-shrink:0; }
+    .mp-body h6 { font-size:0.88rem; font-weight:700; color:white; margin-bottom:3px; font-family:var(--sans); }
+    .mp-body p  { font-size:0.8rem; color:rgba(255,255,255,0.65); margin:0; }
+    .mito-visual { background:rgba(255,255,255,0.07); border:1px solid rgba(255,255,255,0.12); border-radius:var(--radius-lg); padding:2rem; }
+    .mv-title { font-family:var(--sans); font-size:0.66rem; font-weight:700; letter-spacing:0.15em; text-transform:uppercase; color:rgba(255,255,255,0.5); margin-bottom:1.4rem; text-align:center; }
+    .mv-steps { display:flex; flex-direction:column; gap:0; }
+    .mv-step { display:flex; gap:1rem; align-items:flex-start; padding:12px 0; border-bottom:1px solid rgba(255,255,255,0.1); }
+    .mv-step:last-child { border-bottom:none; }
+    .mv-num { width:28px; height:28px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:0.72rem; font-weight:700; color:white; flex-shrink:0; background:var(--orange); }
+    .mv-body h6 { font-size:0.88rem; font-weight:700; color:white; margin-bottom:2px; font-family:var(--sans); }
+    .mv-body p  { font-size:0.78rem; color:rgba(255,255,255,0.65); }
+    .mv-arrow { text-align:center; color:var(--orange); font-size:0.9rem; padding:2px 0; }
+
+    /* EFFECTS */
+    .effects-section { padding:88px 0; background:var(--white); }
+    .effects-header { margin-bottom:3rem; }
+    .effects-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.1rem; }
+    .effect-card { background:var(--cream); border:1px solid var(--border); border-radius:var(--radius); padding:1.4rem; transition:all 0.25s; }
+    .effect-card:hover { border-color:var(--green-lt); transform:translateY(-4px); box-shadow:var(--shadow); }
+    .effect-icon { font-size:1.5rem; display:block; margin-bottom:0.7rem; }
+    .effect-card h5 { font-size:0.92rem; font-weight:700; color:var(--ink); margin-bottom:0.4rem; font-family:var(--sans); }
+    .effect-card p { font-size:0.8rem; line-height:1.6; }
+
+    /* SOLUTION */
+    .solution-section { padding:88px 0; background:var(--cream); }
+    .solution-grid { display:grid; grid-template-columns:1fr 1fr; gap:4.5rem; align-items:start; }
+    .solution-text h2 { margin-bottom:1.2rem; }
+    .solution-text p  { margin-bottom:1.1rem; }
+    .solution-steps { display:flex; flex-direction:column; gap:0.9rem; margin-top:1.8rem; }
+    .solution-step { display:flex; gap:1rem; align-items:flex-start; padding:1.1rem; background:var(--white); border:1px solid var(--border); border-radius:var(--radius); transition:border-color 0.25s,transform 0.2s; }
+    .solution-step:hover { border-color:var(--green-lt); transform:translateX(4px); }
+    .ss-icon { width:40px; height:40px; background:var(--green-mist); border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:1rem; flex-shrink:0; }
+    .ss-body h6 { font-size:0.9rem; font-weight:700; color:var(--ink); margin-bottom:3px; font-family:var(--sans); }
+    .ss-body p  { font-size:0.82rem; line-height:1.6; }
+    .results-card { background:var(--green-deep); border-radius:var(--radius-lg); padding:2.2rem; }
+    .rc-title { font-family:var(--sans); font-size:0.66rem; font-weight:700; letter-spacing:0.15em; text-transform:uppercase; color:rgba(255,255,255,0.5); margin-bottom:1.4rem; text-align:center; }
+    .rc-items { display:flex; flex-direction:column; gap:0.9rem; }
+    .rc-item { display:flex; align-items:center; gap:1rem; padding:1rem; background:rgba(255,255,255,0.08); border-radius:var(--radius); transition:background 0.2s; }
+    .rc-item:hover { background:rgba(255,255,255,0.13); }
+    .rc-num { font-family:var(--serif); font-size:1.7rem; font-weight:700; color:var(--orange); flex-shrink:0; min-width:76px; line-height:1; }
+    .rc-label { font-size:0.82rem; color:rgba(255,255,255,0.78); line-height:1.55; }
+
+    /* FAQ */
+    .faq-section { padding:88px 0; background:var(--white); }
+    .faq-header { text-align:center; margin-bottom:3rem; }
+    .faq-list { max-width:820px; margin:0 auto; display:flex; flex-direction:column; gap:0.9rem; }
+    .faq-item { border:1px solid var(--border); border-radius:var(--radius); overflow:hidden; }
+    .faq-question { width:100%; background:none; border:none; padding:1.2rem 1.4rem; text-align:left; display:flex; justify-content:space-between; align-items:center; gap:1rem; cursor:pointer; font-family:var(--sans); font-size:0.94rem; font-weight:700; color:var(--ink); transition:background 0.2s; }
+    .faq-question:hover { background:var(--cream); }
+    .faq-icon { width:24px; height:24px; background:var(--green-mist); border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:0.75rem; color:var(--green-deep); font-weight:700; flex-shrink:0; transition:transform 0.25s,background 0.25s; }
+    .faq-item.open .faq-icon { transform:rotate(45deg); background:var(--green-deep); color:white; }
+    .faq-answer { max-height:0; overflow:hidden; transition:max-height 0.35s ease; }
+    .faq-item.open .faq-answer { max-height:400px; }
+    .faq-answer-inner { padding:0 1.4rem 1.2rem; font-size:0.9rem; color:var(--ink-lt); line-height:1.8; border-top:1px solid var(--border); padding-top:1rem; }
+
+    /* CTA */
+    .condition-cta { padding:88px 0; background:linear-gradient(135deg,var(--green-deep),var(--green-mid)); text-align:center; position:relative; overflow:hidden; }
+    .condition-cta::before { content:''; position:absolute; top:-80px; right:-80px; width:400px; height:400px; background:rgba(255,255,255,0.04); border-radius:50%; pointer-events:none; }
+    .condition-cta::after  { content:''; position:absolute; bottom:-60px; left:-60px; width:300px; height:300px; background:rgba(255,255,255,0.03); border-radius:50%; pointer-events:none; }
+    .condition-cta h2 { color:white; max-width:620px; margin:0 auto 1.2rem; }
+    .condition-cta p { color:rgba(255,255,255,0.75); max-width:500px; margin:0 auto 2rem; font-size:1.05rem; }
+    .cta-countdown { display:inline-block; background:rgba(249,115,22,0.25); border:1px solid rgba(249,115,22,0.4); border-radius:8px; padding:8px 18px; font-size:0.8rem; font-weight:700; color:#FED7AA; letter-spacing:0.06em; margin-bottom:1.8rem; }
+    .cta-buttons { display:flex; gap:1rem; justify-content:center; flex-wrap:wrap; }
+    .btn-white { display:inline-flex; align-items:center; gap:8px; padding:15px 32px; background:white; color:var(--green-deep); border-radius:100px; font-size:0.92rem; font-weight:700; transition:all 0.25s; }
+    .btn-white:hover { background:var(--green-mist); transform:translateY(-2px); }
+    .btn-outline-white { display:inline-flex; align-items:center; padding:14px 32px; background:transparent; color:white; border:2px solid rgba(255,255,255,0.45); border-radius:100px; font-size:0.92rem; font-weight:700; transition:all 0.25s; }
+    .btn-outline-white:hover { border-color:white; background:rgba(255,255,255,0.1); transform:translateY(-2px); }
+
+    /* OTHER CONDITIONS */
+    .other-conditions { padding:72px 0; background:var(--cream); }
+    .other-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:1rem; }
+    .other-card { background:var(--white); border:1px solid var(--border); border-radius:var(--radius); padding:1.2rem; text-align:center; transition:all 0.25s; }
+    .other-card:hover { border-color:var(--green-lt); background:var(--green-mist); transform:translateY(-3px); }
+    .other-card span { font-size:1.4rem; display:block; margin-bottom:0.5rem; }
+    .other-card p { font-size:0.8rem; font-weight:600; color:var(--ink-lt); }
+
+    /* FOOTER */
+    .footer { background:#0A2E1A; padding:44px 0 24px; }
+    .footer-inner { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1.5rem; padding-bottom:1.5rem; border-bottom:1px solid rgba(255,255,255,0.07); margin-bottom:1.5rem; }
+    .footer-logo { font-family:var(--serif); font-size:1.4rem; font-weight:700; color:white; }
+    .footer-logo span { color:var(--orange); }
+    .footer-links { display:flex; gap:1.5rem; list-style:none; flex-wrap:wrap; }
+    .footer-links a { font-size:0.82rem; color:rgba(255,255,255,0.5); transition:color 0.2s; }
+    .footer-links a:hover { color:white; }
+    .footer-copy { font-size:0.74rem; color:rgba(255,255,255,0.25); text-align:center; line-height:1.6; }
+
+    /* STICKY MOBILE CTA */
+    .sticky-cta { display:none; position:fixed; bottom:0; left:0; right:0; z-index:997; background:var(--green-deep); padding:12px 5%; box-shadow:0 -4px 20px rgba(13,31,17,0.2); }
+    .sticky-cta a { display:flex; align-items:center; justify-content:center; gap:8px; padding:14px; background:linear-gradient(135deg,#10B981,#047857); color:white; border-radius:100px; font-size:0.94rem; font-weight:700; }
+
+    /* ═══ TABLET ≤960px ═══ */
+    @media(max-width:960px){
+      .nav-links{display:none!important;}
+      .nav-hamburger{display:flex;}
+      .nav-book-btn{display:none;}
+      .condition-hero,.what-section,.mito-section,.effects-section,
+      .solution-section,.faq-section,.condition-cta,.other-conditions{padding:64px 0;}
+      .condition-hero-grid,.what-grid,.mito-grid,.solution-grid{grid-template-columns:1fr;gap:2.5rem;}
+      .hero-stat-cards{flex-direction:row;flex-wrap:wrap;}
+      .hero-stat-card{flex:1 1 calc(50% - 0.5rem);min-width:180px;}
+      .hero-mobile-cta{display:block;}
+      .effects-grid{grid-template-columns:repeat(2,1fr);}
+      .other-grid{grid-template-columns:repeat(2,1fr);}
+      .sv-grid{grid-template-columns:1fr 1fr;}
+      .sticky-cta{display:block;}
+      body{padding-bottom:68px;}
+      .trust-strip{gap:1.5rem;}
+    }
+
+    /* ═══ PHONE ≤600px ═══ */
+    @media(max-width:600px){
+      .urgency-bar{font-size:0.72rem;line-height:1.55;padding:9px 4%;}
+      h1{font-size:clamp(1.85rem,8vw,2.6rem)!important;}
+      h2{font-size:clamp(1.45rem,6vw,2rem)!important;}
+      h3{font-size:clamp(1.2rem,5vw,1.5rem)!important;}
+      p{font-size:0.95rem;}
+      .container{padding:0 4%;}
+      .condition-hero{padding:36px 0 48px;}
+      .hero-stat-cards{flex-direction:column;}
+      .hero-stat-card{flex:1 1 100%;}
+      .hsc-num{font-size:1.7rem;min-width:55px;}
+      .sv-grid{grid-template-columns:1fr 1fr;}
+      .effects-grid,.other-grid{grid-template-columns:1fr;}
+      .cta-buttons{flex-direction:column;align-items:stretch;}
+      .cta-buttons a{text-align:center;justify-content:center;}
+      .trust-strip{flex-direction:column;gap:0.9rem;padding:16px 4%;}
+      .trust-item{justify-content:center;}
+      .footer-inner{flex-direction:column;align-items:flex-start;gap:1rem;}
+      .footer-links{gap:1rem;}
+      .nav-logo{font-size:1.3rem;}
+      .logo-badge{width:36px;height:36px;}
+      .condition-hero,.what-section,.mito-section,.effects-section,
+      .solution-section,.faq-section,.condition-cta,.other-conditions{padding:52px 0;}
+    }
+
+    /* ═══ SMALL PHONE ≤380px ═══ */
+    @media(max-width:380px){
+      h1{font-size:1.75rem!important;}
+      .sv-grid{grid-template-columns:1fr;}
+      .hero-stat-cards{gap:0.75rem;}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- URGENCY BAR -->
+  <div class="urgency-bar">
+    ⚡ <em>Limited consultations this week.</em> — Every day you wait, your cells are running on empty. Book your spot now.
+  </div>
+
+  <!-- NAV -->
+  <nav class="navbar" id="mainNav">
+    <div class="container">
+      <a href="index.html" class="nav-logo">
+        <span class="logo-badge">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+            <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+          </svg>
+        </span>
+        <span class="logo-text">Nutrivae</span>
+      </a>
+      <button class="nav-hamburger" id="navHamburger" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links">
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="conditions.html" class="active">Conditions</a></li>
+        <li><a href="evidence.html">Evidence</a></li>
+        <li><a href="get-started.html">Get Started</a></li>
+        <li><a href="blog.html">Blog</a></li>
+      </ul>
+      <a href="https://wa.me/256782239258?text=Hello%20Nutrivae%2C%20I%20suffer%20from%20chronic%20fatigue%20and%20brain%20fog%20and%20would%20like%20to%20restore%20my%20energy." target="_blank" class="nav-book-btn">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+        Book Free Consultation
+      </a>
+    </div>
+  </nav>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="about.html">About Us</a>
+    <a href="services.html">Services</a>
+    <a href="conditions.html">Conditions</a>
+    <a href="evidence.html">Evidence</a>
+    <a href="get-started.html">Get Started</a>
+    <a href="blog.html">Blog</a>
+    <a href="https://wa.me/256782239258?text=Hello%20Nutrivae%2C%20I%20suffer%20from%20chronic%20fatigue%20and%20want%20to%20restore%20my%20energy." target="_blank" class="mobile-wa-btn">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+      Book Free Consultation — WhatsApp
+    </a>
+  </div>
+
+  <!-- BREADCRUMB -->
+  <div class="breadcrumb">
+    <div class="container">
+      <div class="breadcrumb-inner">
+        <a href="index.html">Home</a>
+        <span>›</span>
+        <a href="conditions.html">Conditions</a>
+        <span>›</span>
+        <span class="breadcrumb-current">Chronic Fatigue &amp; Brain Fog</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <section class="condition-hero">
+    <div class="container">
+      <div class="condition-hero-grid">
+        <div>
+          <span class="page-label">Chronic Fatigue &amp; Brain Fog</span>
+          <h1>You are not lazy.<br>Your cells have been<br><em style="color:#047857;">starved of power.</em></h1>
+          <p>
+            You have been told it is stress. You have been told it is
+            depression. You have been told to sleep more, exercise more,
+            push through it. And yet the exhaustion remains — bone-deep,
+            unshakeable, unresponsive to everything you try. That is
+            because almost no one has told you the truth: this is a
+            cellular energy crisis, and it has a precise metabolic cause.
+          </p>
+          <div class="condition-verdict">
+            <span style="font-size:1.2rem;">✅</span>
+            <span class="condition-verdict-text">
+              Nutrivae verdict: Chronic fatigue and brain fog are reversible — through mitochondrial restoration and metabolic correction that most medicine never attempts.
+            </span>
+          </div>
+          <p>
+            Every function your body performs runs on ATP — energy
+            produced inside your mitochondria. When those mitochondria
+            are overwhelmed by excess glucose, insulin resistance, and
+            chronic inflammation, energy production collapses. No sleep
+            fixes it. No coffee masks it permanently. Only restoring the
+            cellular engine changes everything — and that is exactly
+            what we do.
+          </p>
+          <div class="hero-mobile-cta">
+            <a href="https://wa.me/256782239258?text=Hello%20Nutrivae%2C%20I%20have%20chronic%20fatigue%20and%20want%20to%20restore%20my%20energy." target="_blank">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+              Claim Your Free Energy Consultation
+            </a>
+          </div>
+        </div>
+        <div class="hero-stat-cards">
+          <div class="hero-stat-card">
+            <span class="hsc-num">836M</span>
+            <span class="hsc-label">people worldwide report chronic fatigue as a significant health complaint — and the vast majority have never been told the metabolic cause</span>
+          </div>
+          <div class="hero-stat-card">
+            <span class="hsc-num">37.2T</span>
+            <span class="hsc-label">mitochondria in the human body — when they underperform even slightly, total-body fatigue and cognitive collapse follow immediately</span>
+          </div>
+          <div class="hero-stat-card">
+            <span class="hsc-num">Day 3–7</span>
+            <span class="hsc-label">is when most patients on our metabolic restoration protocol begin noticing meaningful, measurable improvements in energy — within the first week</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRUST STRIP -->
+  <div class="trust-strip">
+    <div class="trust-item"><span>🔬</span> Evidence-based metabolic medicine</div>
+    <div class="trust-item"><span>🌍</span> Patients served worldwide from Kampala</div>
+    <div class="trust-item"><span>📞</span> Free 15-minute discovery call</div>
+    <div class="trust-item"><span>⚡</span> Energy improvements begin within days</div>
+  </div>
+
+  <!-- WHAT IS IT -->
+  <section class="what-section">
+    <div class="container">
+      <div class="what-grid">
+        <div class="what-text">
+          <span class="page-label">What Is Actually Happening</span>
+          <h2>Your body is not broken. Your cellular engine has been sabotaged.</h2>
+          <p>
+            Every thought you think, every step you take, every heartbeat —
+            all of it runs on ATP, a molecule manufactured inside the
+            mitochondria of your cells. When mitochondria are healthy,
+            energy is effortless. When they are damaged, everything suffers
+            simultaneously — because every single system in your body
+            depends on the power they produce.
+          </p>
+          <p>
+            Mitochondrial dysfunction is not rare and it is not genetic.
+            It is acquired — caused by the same dietary patterns driving
+            diabetes, obesity, and heart disease. Chronic glucose overload,
+            insulin resistance, oxidative stress, and systemic inflammation
+            all cripple the mitochondria's ability to convert food into
+            energy. Your cells are drowning in fuel they cannot use — and
+            you are paying the price every single day.
+          </p>
+          <div class="what-quote">
+            <p>
+              "Think of your cells as engines. Chronic fatigue is not
+              caused by an empty fuel tank — it is a broken engine. The
+              fuel is there. The mitochondria cannot convert it into
+              power. Repairing the engine is the solution. Everything
+              else is just louder background noise."
+            </p>
+          </div>
+          <p>
+            Brain fog is the neurological face of the same crisis. The
+            brain consumes 20% of the body's total energy despite being
+            just 2% of its weight. When mitochondrial output falls, the
+            brain is the first to show it — producing the cognitive
+            slowing, memory failures, concentration gaps, and mental
+            exhaustion that steal your sharpness and your confidence.
+          </p>
+        </div>
+        <div class="symptoms-visual">
+          <div class="sv-title">Do you live with these every day?</div>
+          <div class="sv-grid">
+            <div class="sv-item"><span class="sv-icon">😴</span><span class="sv-text">Fatigue unrelieved by sleep</span></div>
+            <div class="sv-item"><span class="sv-icon">🧠</span><span class="sv-text">Difficulty concentrating</span></div>
+            <div class="sv-item"><span class="sv-icon">💭</span><span class="sv-text">Poor short-term memory</span></div>
+            <div class="sv-item"><span class="sv-icon">🌫️</span><span class="sv-text">Persistent mental fog</span></div>
+            <div class="sv-item"><span class="sv-icon">⚡</span><span class="sv-text">Energy crashes after meals</span></div>
+            <div class="sv-item"><span class="sv-icon">😤</span><span class="sv-text">Irritability and mood swings</span></div>
+            <div class="sv-item"><span class="sv-icon">🦵</span><span class="sv-text">Muscle weakness and aching</span></div>
+            <div class="sv-item"><span class="sv-icon">🔄</span><span class="sv-text">Slow recovery from activity</span></div>
+            <div class="sv-item"><span class="sv-icon">🌙</span><span class="sv-text">Waking up exhausted</span></div>
+            <div class="sv-item"><span class="sv-icon">📉</span><span class="sv-text">Declining work performance</span></div>
+            <div class="sv-item"><span class="sv-icon">🍬</span><span class="sv-text">Constant sugar and carb cravings</span></div>
+            <div class="sv-item"><span class="sv-icon">🌡️</span><span class="sv-text">Temperature regulation issues</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MITOCHONDRIA -->
+  <section class="mito-section">
+    <div class="container">
+      <div class="mito-grid">
+        <div class="mito-text">
+          <span class="page-label">The Mitochondrial Crisis</span>
+          <h2 style="color:white;">
+            How the modern diet<br>
+            <em style="color:#D1FAE5;">is destroying your energy at the source</em>
+          </h2>
+          <p>
+            Your mitochondria are the power stations of your cells —
+            converting glucose, fat, and oxygen into ATP, the universal
+            currency of biological energy. When they work well, you feel
+            unstoppable. When they are damaged — and the modern diet is
+            designed, almost perfectly, to damage them — nothing works
+            properly. Because nothing can work without the power they
+            were supposed to provide.
+          </p>
+          <p>
+            Chronic glucose overload floods your mitochondria with more
+            fuel than they can safely process. This generates reactive
+            oxygen species that tear through their membranes, disable
+            their enzymes, and reduce their numbers over time. The result
+            is not just tiredness — it is a collapsing energy infrastructure
+            that worsens with every passing year it is not addressed.
+          </p>
+          <div class="mito-points">
+            <div class="mito-point">
+              <div class="mp-icon">🔋</div>
+              <div class="mp-body">
+                <h6>Mitochondria were built to burn fat — not glucose</h6>
+                <p>When your diet is high in carbohydrates and insulin is chronically elevated, mitochondria are forced to burn glucose — a dirtier, less efficient fuel that generates far more oxidative damage per unit of energy.</p>
+              </div>
+            </div>
+            <div class="mito-point">
+              <div class="mp-icon">🧬</div>
+              <div class="mp-body">
+                <h6>Insulin resistance starves cells while blood sugar stays high</h6>
+                <p>When cells become insulin resistant, glucose cannot enter efficiently — leaving your cells starved of energy despite high blood sugar levels. That crushing fatigue is your cells running on fumes.</p>
+              </div>
+            </div>
+            <div class="mito-point">
+              <div class="mp-icon">🔥</div>
+              <div class="mp-body">
+                <h6>Chronic inflammation finishes the job</h6>
+                <p>The systemic inflammation of metabolic dysfunction directly damages mitochondrial membranes and suppresses the enzymes needed for ATP production — deepening the energy crisis with every inflammatory cycle.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="mito-visual">
+          <div class="mv-title">How your energy crisis developed — and how it ends</div>
+          <div class="mv-steps">
+            <div class="mv-step">
+              <div class="mv-num">1</div>
+              <div class="mv-body">
+                <h6>High-carbohydrate diet floods mitochondria</h6>
+                <p>Excess glucose overwhelms mitochondrial capacity — generating reactive oxygen species that damage their membranes and disable their function.</p>
+              </div>
+            </div>
+            <div class="mv-arrow">↓</div>
+            <div class="mv-step">
+              <div class="mv-num">2</div>
+              <div class="mv-body">
+                <h6>Insulin resistance sets in</h6>
+                <p>Cells begin resisting glucose entry — starving themselves of fuel despite high blood sugar. Energy production plummets. Fatigue appears.</p>
+              </div>
+            </div>
+            <div class="mv-arrow">↓</div>
+            <div class="mv-step">
+              <div class="mv-num">3</div>
+              <div class="mv-body">
+                <h6>Mitochondrial dysfunction deepens</h6>
+                <p>Damaged mitochondria produce less ATP. Fewer are produced to replace them. The energy crisis becomes chronic and self-reinforcing.</p>
+              </div>
+            </div>
+            <div class="mv-arrow">↓</div>
+            <div class="mv-step">
+              <div class="mv-num">4</div>
+              <div class="mv-body">
+                <h6>Fatigue and brain fog become your default state</h6>
+                <p>Brain and muscles — the most energy-hungry tissues — show symptoms first. Persistent exhaustion, cognitive slowing, and weakness become the new normal.</p>
+              </div>
+            </div>
+            <div class="mv-arrow">↓</div>
+            <div class="mv-step" style="background:rgba(16,185,129,0.15);padding:10px;border-radius:var(--radius);">
+              <div class="mv-num" style="background:var(--green-lt);">✓</div>
+              <div class="mv-body">
+                <h6 style="color:#6EE7B7;">The Nutrivae reversal</h6>
+                <p style="color:rgba(255,255,255,0.7);">Remove glucose overload. Lower insulin. Switch to fat burning. Restore mitochondrial function. Energy returns — and it stays.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EFFECTS -->
+  <section class="effects-section">
+    <div class="container">
+      <div class="effects-header">
+        <span class="page-label">The Real Cost of Doing Nothing</span>
+        <h2>What chronic fatigue is quietly<br>doing to every part of your life</h2>
+        <p style="max-width:620px;margin-top:0.8rem;">
+          Chronic fatigue is not just tiredness. It is a systemic cellular
+          energy crisis that touches every organ, every relationship,
+          every ambition — and worsens silently with every year it
+          goes unaddressed.
+        </p>
+      </div>
+      <div class="effects-grid">
+        <div class="effect-card">
+          <span class="effect-icon">🧠</span>
+          <h5>Cognitive Decline — The Slope You Cannot See</h5>
+          <p>The brain's enormous energy demands make it acutely vulnerable to mitochondrial dysfunction. Persistent brain fog, left untreated, can progress to measurable cognitive decline and a dramatically elevated risk of dementia. Your sharpest years are slipping away.</p>
+        </div>
+        <div class="effect-card">
+          <span class="effect-icon">😔</span>
+          <h5>Depression &amp; Anxiety — The Same Root</h5>
+          <p>Mitochondrial dysfunction in neural tissue disrupts neurotransmitter production and regulation — producing the mood disorders that shadow chronic fatigue. Energy and mood are metabolically inseparable. Fix one and the other follows.</p>
+        </div>
+        <div class="effect-card">
+          <span class="effect-icon">💼</span>
+          <h5>Work &amp; Life Performance — Quietly Collapsing</h5>
+          <p>Chronic fatigue and brain fog erode cognitive performance, decision quality, emotional regulation, and physical capacity. The professional you could be and the parent, partner, and person you want to be — all quietly diminished.</p>
+        </div>
+        <div class="effect-card">
+          <span class="effect-icon">❤️</span>
+          <h5>Cardiovascular Stress — Your Heart Is Exhausted Too</h5>
+          <p>The heart is the most mitochondria-dense organ in your body. When mitochondrial function declines, so does cardiac output — producing exercise intolerance, breathlessness, and steadily elevated cardiovascular disease risk.</p>
+        </div>
+        <div class="effect-card">
+          <span class="effect-icon">🦠</span>
+          <h5>Immune Suppression — Always Getting Sick</h5>
+          <p>Immune cells require enormous energy to mount effective responses. Mitochondrial dysfunction drains that energy — leaving you more susceptible to infections, slower to recover, and less resilient to every biological threat.</p>
+        </div>
+        <div class="effect-card">
+          <span class="effect-icon">⚡</span>
+          <h5>Accelerating Metabolic Disease</h5>
+          <p>Chronic fatigue is a warning signal — the same metabolic dysfunction driving your exhaustion is simultaneously progressing toward diabetes, heart disease, and dementia. Every year you manage symptoms, the trajectory worsens.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOLUTION -->
+  <section class="solution-section">
+    <div class="container">
+      <div class="solution-grid">
+        <div class="solution-text">
+          <span class="page-label">The Nutrivae Protocol</span>
+          <h2>How we reignite your cellular energy — from the inside out</h2>
+          <p>
+            Our approach targets the mitochondria directly — by creating
+            the precise metabolic conditions in which they can recover,
+            multiply, and perform again. The most powerful tool for
+            mitochondrial restoration is also the simplest: remove the
+            glucose overload that is burning them out and switch your
+            body to fat burning — the cleaner, more efficient fuel that
+            your mitochondria were built to prefer.
+          </p>
+          <p>
+            Ketones — produced during fat burning and therapeutic fasting —
+            are not just an alternative fuel. They are a superior
+            mitochondrial fuel. They produce more ATP per unit of oxygen,
+            generate far less oxidative damage, and actively stimulate
+            mitochondrial repair and proliferation. Most patients notice
+            the difference within days. Not months — days.
+          </p>
+          <div class="solution-steps">
+            <div class="solution-step">
+              <div class="ss-icon">🥗</div>
+              <div class="ss-body">
+                <h6>Step 1 — Eliminate the mitochondrial damage drivers</h6>
+                <p>Remove refined carbohydrates, seed oils, and ultra-processed foods — the precise dietary triggers of mitochondrial oxidative damage and insulin resistance that are stealing your energy every single day.</p>
+              </div>
+            </div>
+            <div class="solution-step">
+              <div class="ss-icon">🔋</div>
+              <div class="ss-body">
+                <h6>Step 2 — Switch to fat-based metabolism</h6>
+                <p>A personalised low-carbohydrate, nutrient-dense nutrition plan shifts cellular energy production to fat — giving your mitochondria the cleaner fuel they prefer and dramatically reducing ongoing oxidative damage.</p>
+              </div>
+            </div>
+            <div class="solution-step">
+              <div class="ss-icon">⏱️</div>
+              <div class="ss-body">
+                <h6>Step 3 — Therapeutic fasting for mitochondrial renewal</h6>
+                <p>Fasting triggers autophagy — the cellular housekeeping process that clears damaged mitochondria and stimulates the growth of new, healthy ones. Your energy infrastructure rebuilds from the inside out.</p>
+              </div>
+            </div>
+            <div class="solution-step">
+              <div class="ss-icon">🌿</div>
+              <div class="ss-body">
+                <h6>Step 4 — Targeted mitochondrial nutritional support</h6>
+                <p>Strategic use of magnesium, CoQ10 precursors, B vitamins, and other mitochondria-specific nutrients accelerates the recovery of cellular energy production — closing the gap faster than diet alone.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="results-card">
+          <div class="rc-title">What our patients experience — timeline</div>
+          <div class="rc-items">
+            <div class="rc-item">
+              <span class="rc-num">Day 3–7</span>
+              <span class="rc-label">Initial energy improvements begin as blood sugar stabilises and insulin falls. Many patients notice the shift within the first week — before they believe it is possible.</span>
+            </div>
+            <div class="rc-item">
+              <span class="rc-num">2–4 wks</span>
+              <span class="rc-label">Brain fog begins to lift as the brain adapts to ketone-based fuel. Clarity, concentration, and cognitive speed return — often described as a light being switched back on.</span>
+            </div>
+            <div class="rc-item">
+              <span class="rc-num">1–3 mo</span>
+              <span class="rc-label">Sustained energy throughout the day — no more post-meal crashes, no more afternoon walls, no more grinding through hours on willpower alone.</span>
+            </div>
+            <div class="rc-item">
+              <span class="rc-num">3–6 mo</span>
+              <span class="rc-label">Full mitochondrial restoration — consistent, reliable energy from morning to evening that most patients had genuinely forgotten was something they were capable of.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq-section">
+    <div class="container">
+      <div class="faq-header">
+        <span class="page-label">Questions You Need Answered</span>
+        <h2>What people ask us<br>before they book</h2>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            Is my chronic fatigue just depression or stress?
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              Chronic fatigue and depression share symptoms — but they are fundamentally different conditions. Depression is primarily a mood disorder; chronic fatigue is primarily an energy disorder. They can coexist — because the same mitochondrial dysfunction driving fatigue also disrupts neurotransmitter production and contributes to depression. Treating chronic fatigue as depression with antidepressants — which is extremely common — misses the metabolic root entirely and rarely resolves the fatigue. Our metabolic approach addresses both conditions at their shared biochemical origin.
+            </div>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            I sleep 8–9 hours and still wake up exhausted. Why?
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              This is the classic signature of mitochondrial fatigue — fatigue that sleep cannot fix. Sleep restores certain brain functions but cannot restore ATP production capacity. If your mitochondria are dysfunctional, no amount of rest will touch the underlying energy deficit. Additionally, insulin resistance disrupts sleep architecture — reducing deep, restorative sleep even in people who sleep adequate hours. Resolving the metabolic dysfunction resolves both the fatigue and the sleep quality. Simultaneously.
+            </div>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            How quickly will I actually feel a difference?
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              Most patients notice initial energy improvements within the first 3–7 days of starting a low-carbohydrate protocol — primarily from blood sugar stabilisation and the elimination of energy-draining glucose spikes and crashes. Brain fog typically begins lifting within 2–4 weeks as the brain adapts to ketone fuel. Full mitochondrial restoration — consistently high, stable energy throughout the entire day — typically takes 1–3 months of sustained metabolic intervention. Most patients describe the early improvements as surprising them.
+            </div>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            Won't cutting carbohydrates make me feel worse at first?
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              Some patients experience a brief adaptation period — sometimes called "keto flu" — lasting 3–5 days during the metabolic transition. Temporary fatigue, headache, and irritability can occur as the body shifts fuel systems. This is short-lived and can be significantly reduced with proper electrolyte management, which we guide every patient through from day one. After the adaptation window, most patients report energy levels substantially better than their pre-intervention baseline. The 3–5 days of transition is a small price for what follows.
+            </div>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            Could my fatigue be a sign of something more serious?
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              Chronic fatigue can have multiple contributing causes — thyroid dysfunction, anaemia, sleep apnoea, autoimmune conditions, and others. We always recommend ruling out these conditions with your primary care physician alongside our metabolic intervention. That said, metabolic dysfunction is the most common driver of chronic fatigue in otherwise healthy adults — and addressing it improves energy regardless of other contributing factors. Our comprehensive metabolic assessment helps identify which factors are most relevant in your specific case, so nothing important is missed.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="condition-cta">
+    <div class="container">
+      <span class="page-label" style="color:var(--orange);display:block;text-align:center;margin-bottom:1rem;">
+        Your Energy Is Waiting to Come Back
+      </span>
+      <h2>
+        Chronic fatigue is reversible.<br>
+        <em style="font-style:italic;color:#D1FAE5;">Your mitochondria can heal. They want to.</em>
+      </h2>
+      <p>
+        Every day you live on a fraction of your capacity, the gap between
+        who you are and who you could be grows wider. Reversal is possible —
+        and it starts with one conversation. Book your free 15-minute
+        discovery call. We will assess your complete metabolic energy picture
+        and show you exactly what is draining your cells — and precisely
+        how to refuel them.
+      </p>
+      <div class="cta-countdown">🔥 Free consultations are limited — book your slot before it closes</div>
+      <div class="cta-buttons">
+        <a href="https://wa.me/256782239258?text=Hello%20Nutrivae%2C%20I%20suffer%20from%20chronic%20fatigue%20and%20brain%20fog%20and%20would%20like%20to%20restore%20my%20energy." target="_blank" class="btn-white">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="#047857"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+          Book My Free Energy Consultation
+        </a>
+        <a href="conditions.html" class="btn-outline-white">Explore All Conditions →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- OTHER CONDITIONS -->
+  <section class="other-conditions">
+    <div class="container">
+      <h3 style="text-align:center;margin-bottom:0.4rem;">Other conditions we reverse</h3>
+      <p style="text-align:center;margin-bottom:2rem;font-size:0.88rem;">Every condition on this list shares the same metabolic root. Every one is addressable.</p>
+      <div class="other-grid">
+        <a href="diabetes.html" class="other-card"><span>🩸</span><p>Type 2 Diabetes</p></a>
+        <a href="obesity.html" class="other-card"><span>⚖️</span><p>Obesity &amp; Weight Gain</p></a>
+        <a href="hypertension.html" class="other-card"><span>❤️</span><p>High Blood Pressure</p></a>
+        <a href="fatty-liver.html" class="other-card"><span>🫁</span><p>Fatty Liver Disease</p></a>
+        <a href="metabolic-syndrome.html" class="other-card"><span>🌀</span><p>Metabolic Syndrome</p></a>
+        <a href="pcos.html" class="other-card"><span>💧</span><p>PCOS</p></a>
+        <a href="alzheimers.html" class="other-card"><span>🧠</span><p>Alzheimer's &amp; Dementia</p></a>
+        <a href="depression.html" class="other-card"><span>🌙</span><p>Depression &amp; Anxiety</p></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-logo">Nutri<span>vae</span></div>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="conditions.html">Conditions</a></li>
+          <li><a href="get-started.html">Get Started</a></li>
+        </ul>
+      </div>
+      <p class="footer-copy">© 2025 Nutrivae · Kampala, Uganda · Serving patients worldwide · Educational content only — always consult a qualified healthcare professional for personalised medical advice.</p>
+    </div>
+  </footer>
+
+  <!-- STICKY MOBILE CTA -->
+  <div class="sticky-cta" id="stickyCta">
+    <a href="https://wa.me/256782239258?text=Hello%20Nutrivae%2C%20I%20want%20to%20restore%20my%20energy%20and%20clear%20my%20brain%20fog." target="_blank">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+      Book Free Consultation — WhatsApp
+    </a>
+  </div>
+
+  <script>
+    // Scroll-aware nav shadow
+    const nav = document.getElementById('mainNav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 20);
+    }, { passive: true });
+
+    // Hamburger menu
+    const hamburger = document.getElementById('navHamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('open');
+      mobileMenu.classList.toggle('open');
+    });
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        hamburger.classList.remove('open');
+        mobileMenu.classList.remove('open');
+      });
+    });
+    window.addEventListener('scroll', () => {
+      hamburger.classList.remove('open');
+      mobileMenu.classList.remove('open');
+    }, { passive: true });
+
+    // FAQ accordion
+    function toggleFaq(button) {
+      const item = button.parentElement;
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+      if (!isOpen) item.classList.add('open');
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,1196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>High Blood Pressure — Nutrivae</title>
+  <meta name="description" content="Your blood pressure medication lowers the number — it doesn't fix the cause. Nutrivae treats the metabolic root of hypertension. Book your free consultation today.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    :root {
+      --green-deep:#047857; --green-mid:#059669; --green-lt:#10B981;
+      --green-mist:#D1FAE5; --orange:#F97316; --orange-pale:#FFEDD5;
+      --cream:#F0FFF4; --white:#FFFFFF; --ink:#0D1F11; --ink-lt:#2C6E49;
+      --border:rgba(4,120,87,0.12); --shadow:0 4px 24px rgba(13,31,17,0.08);
+      --shadow-lg:0 12px 48px rgba(13,31,17,0.14);
+      --serif:'Cormorant Garamond',Georgia,serif;
+      --sans:'Plus Jakarta Sans',system-ui,sans-serif;
+      --radius:12px; --radius-lg:20px;
+    }
+    html { scroll-behavior:smooth; -webkit-text-size-adjust:100%; }
+    body { background:var(--cream); color:var(--ink); font-family:var(--sans); line-height:1.7; overflow-x:hidden; }
+    h1,h2,h3,h4 { font-family:var(--serif); line-height:1.15; color:var(--ink); }
+    h1 { font-size:clamp(2.2rem,7vw,4.2rem); font-weight:700; letter-spacing:-0.02em; }
+    h2 { font-size:clamp(1.65rem,5vw,2.8rem); font-weight:700; letter-spacing:-0.02em; }
+    h3 { font-size:clamp(1.2rem,4vw,1.8rem); font-weight:700; }
+    p  { color:var(--ink-lt); line-height:1.8; font-size:1rem; }
+    a  { text-decoration:none; }
+    img { max-width:100%; }
+    .container { max-width:1140px; margin:0 auto; padding:0 clamp(1rem,5vw,2.5rem); }
+
+    /* ── STICKY MOBILE CTA BAR ── */
+    .sticky-cta-bar {
+      display:none;
+      position:fixed; bottom:0; left:0; right:0; z-index:1000;
+      background:var(--green-deep);
+      padding:12px 16px;
+      box-shadow:0 -4px 24px rgba(4,120,87,0.35);
+    }
+    .sticky-cta-bar a {
+      display:flex; align-items:center; justify-content:center; gap:8px;
+      width:100%; padding:14px;
+      background:var(--orange); color:white;
+      border-radius:100px; font-size:0.95rem; font-weight:700;
+      letter-spacing:0.01em;
+      box-shadow:0 4px 16px rgba(249,115,22,0.4);
+    }
+    @media(max-width:768px) { .sticky-cta-bar { display:block; } body { padding-bottom:74px; } }
+
+    /* ── NAV ── */
+    .navbar {
+      position:fixed; top:0; left:0; right:0; z-index:999;
+      height:72px; display:flex; align-items:center;
+      background:rgba(240,255,244,0.97); backdrop-filter:blur(20px);
+      border-bottom:1px solid var(--border);
+      transition:box-shadow 0.3s;
+    }
+    .navbar.scrolled { box-shadow:0 4px 20px rgba(13,31,17,0.1); }
+    .navbar .container { width:100%; display:flex; align-items:center; justify-content:space-between; gap:1rem; }
+    .nav-logo {
+      font-family:var(--serif); font-size:1.55rem; font-weight:700;
+      display:flex; align-items:center; gap:9px; text-decoration:none; flex-shrink:0;
+    }
+    .logo-badge {
+      width:40px; height:40px; background:var(--green-deep);
+      border-radius:10px; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0;
+    }
+    .logo-text {
+      background:linear-gradient(to right,#022C20 0%,#047857 40%,#F97316 80%,#F97316 100%);
+      -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+      background-clip:text; font-weight:800;
+    }
+    .nav-links {
+      flex:1; display:flex; justify-content:center; align-items:center;
+      gap:0.5rem; list-style:none; white-space:nowrap;
+    }
+    .nav-links a {
+      font-size:0.88rem; font-weight:700; padding:7px 11px; border-radius:8px;
+      background:linear-gradient(to right,#022C20,#047857,#10B981);
+      -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+      background-clip:text; transition:all 0.2s;
+    }
+    .nav-links a:hover,.nav-links a.active {
+      background:var(--green-mist); -webkit-text-fill-color:var(--green-deep);
+    }
+    .nav-book-btn {
+      display:inline-flex; align-items:center; gap:6px; flex-shrink:0;
+      font-size:0.86rem; font-weight:700; padding:10px 18px;
+      background:linear-gradient(135deg,#059669,#047857);
+      color:white; border-radius:100px; white-space:nowrap;
+      transition:all 0.25s; box-shadow:0 4px 14px rgba(4,120,87,0.3);
+    }
+    .nav-book-btn:hover { transform:translateY(-2px); box-shadow:0 8px 22px rgba(4,120,87,0.4); }
+
+    /* Hamburger */
+    .nav-hamburger {
+      display:none; flex-direction:column; gap:5px;
+      cursor:pointer; padding:8px; border:none; background:transparent;
+    }
+    .nav-hamburger span {
+      display:block; width:22px; height:2px;
+      background:var(--green-deep); border-radius:2px; transition:all 0.3s;
+    }
+    .nav-hamburger.open span:nth-child(1) { transform:translateY(7px) rotate(45deg); }
+    .nav-hamburger.open span:nth-child(2) { opacity:0; }
+    .nav-hamburger.open span:nth-child(3) { transform:translateY(-7px) rotate(-45deg); }
+
+    /* Mobile Menu */
+    .mobile-menu {
+      display:none; position:fixed; top:72px; left:0; right:0;
+      background:rgba(240,255,244,0.99); backdrop-filter:blur(20px);
+      border-bottom:1px solid var(--border);
+      padding:1.2rem 1.5rem 1.5rem;
+      z-index:998; flex-direction:column; gap:4px;
+      box-shadow:0 8px 32px rgba(13,31,17,0.12);
+      max-height:calc(100vh - 72px); overflow-y:auto;
+    }
+    .mobile-menu.open { display:flex; }
+    .mobile-menu a {
+      display:block; padding:13px 16px; font-size:1rem; font-weight:700;
+      color:var(--green-deep); border-radius:var(--radius);
+      transition:background 0.2s; -webkit-text-fill-color:var(--green-deep);
+    }
+    .mobile-menu a:hover { background:var(--green-mist); }
+    .mobile-menu .mobile-wa-btn {
+      display:flex; align-items:center; justify-content:center; gap:8px;
+      padding:14px; margin-top:0.8rem;
+      background:var(--orange); color:white !important;
+      -webkit-text-fill-color:white !important;
+      border-radius:100px; font-size:0.95rem; font-weight:700;
+      box-shadow:0 4px 14px rgba(249,115,22,0.4);
+    }
+
+    @media(max-width:860px) {
+      .nav-links,.nav-book-btn { display:none; }
+      .nav-hamburger { display:flex; }
+    }
+
+    /* ── BREADCRUMB ── */
+    .breadcrumb { padding:72px 0 0; background:var(--white); }
+    .breadcrumb-inner {
+      display:flex; align-items:center; flex-wrap:wrap; gap:6px;
+      font-size:0.78rem; color:var(--ink-lt); padding:14px 0;
+      border-bottom:1px solid var(--border);
+    }
+    .breadcrumb-inner a { color:var(--green-deep); font-weight:600; }
+    .breadcrumb-inner a:hover { color:var(--orange); }
+    .breadcrumb-current { font-weight:600; color:var(--ink); }
+
+    /* ── PAGE LABEL ── */
+    .page-label {
+      display:inline-block; font-size:0.68rem; font-weight:700;
+      letter-spacing:0.2em; text-transform:uppercase; color:var(--orange);
+      margin-bottom:0.9rem;
+    }
+
+    /* ── HERO ── */
+    .condition-hero { padding:52px 0 72px; background:var(--white); position:relative; overflow:hidden; }
+    .condition-hero::before {
+      content:''; position:absolute; top:-100px; right:-100px;
+      width:500px; height:500px;
+      background:radial-gradient(circle,var(--green-mist),transparent 65%);
+      border-radius:50%; opacity:0.4; pointer-events:none;
+    }
+    .condition-hero-grid {
+      display:grid; grid-template-columns:1.15fr 1fr; gap:4rem; align-items:center;
+      position:relative; z-index:1;
+    }
+    .condition-hero h1 { margin-bottom:1.2rem; }
+    .condition-hero p { font-size:1.08rem; margin-bottom:1rem; }
+    .condition-verdict {
+      display:flex; align-items:center; gap:10px;
+      padding:12px 16px; background:var(--green-mist);
+      border:1px solid rgba(4,120,87,0.2); border-radius:var(--radius); margin:1.4rem 0;
+    }
+    .condition-verdict-text { font-size:0.88rem; font-weight:700; color:var(--green-deep); }
+    .hero-cta-wrap {
+      display:flex; flex-wrap:wrap; gap:10px; margin-top:1.8rem; align-items:center;
+    }
+    .btn-primary {
+      display:inline-flex; align-items:center; gap:8px;
+      padding:14px 26px; font-size:0.92rem; font-weight:700;
+      background:var(--orange); color:white; border-radius:100px;
+      box-shadow:0 4px 18px rgba(249,115,22,0.4); transition:all 0.25s;
+    }
+    .btn-primary:hover { transform:translateY(-2px); box-shadow:0 8px 26px rgba(249,115,22,0.5); }
+    .btn-ghost {
+      display:inline-flex; align-items:center; gap:6px;
+      padding:13px 22px; font-size:0.9rem; font-weight:700;
+      color:var(--green-deep); border:2px solid rgba(4,120,87,0.3);
+      border-radius:100px; transition:all 0.25s;
+    }
+    .btn-ghost:hover { border-color:var(--green-deep); background:var(--green-mist); }
+
+    /* Hero trust line */
+    .hero-trust { display:flex; align-items:center; gap:8px; margin-top:1.2rem; flex-wrap:wrap; }
+    .trust-dot { width:6px; height:6px; background:var(--green-lt); border-radius:50%; }
+    .trust-text { font-size:0.78rem; font-weight:600; color:var(--ink-lt); }
+
+    .hero-stat-cards { display:flex; flex-direction:column; gap:0.85rem; }
+    .hero-stat-card {
+      background:var(--cream); border:1px solid var(--border);
+      border-radius:var(--radius); padding:1.1rem 1.3rem;
+      display:flex; align-items:center; gap:1rem;
+      transition:transform 0.2s, border-color 0.2s;
+    }
+    .hero-stat-card:hover { transform:translateX(4px); border-color:var(--green-lt); }
+    .hsc-num {
+      font-family:var(--serif); font-size:1.85rem; font-weight:700;
+      color:var(--green-deep); line-height:1; flex-shrink:0; min-width:65px;
+    }
+    .hsc-label { font-size:0.8rem; color:var(--ink-lt); line-height:1.5; }
+
+    /* ── URGENCY STRIP ── */
+    .urgency-strip {
+      background:linear-gradient(135deg,#7C2D12,#B45309,#92400E);
+      padding:18px 0; text-align:center;
+    }
+    .urgency-strip p {
+      color:rgba(255,255,255,0.9); font-size:0.9rem; font-weight:600;
+      margin:0; letter-spacing:0.01em;
+    }
+    .urgency-strip strong { color:white; }
+
+    /* ── WHAT IS IT ── */
+    .what-section { padding:80px 0; background:var(--cream); }
+    .what-grid { display:grid; grid-template-columns:1fr 1fr; gap:4rem; align-items:start; }
+    .what-text h2 { margin-bottom:1.3rem; }
+    .what-text p  { margin-bottom:1.1rem; }
+    .what-quote {
+      border-left:4px solid var(--orange); padding:1.1rem 1.4rem;
+      background:var(--orange-pale); border-radius:0 var(--radius) var(--radius) 0;
+      margin:1.8rem 0;
+    }
+    .what-quote p {
+      font-family:var(--serif); font-size:1.08rem; font-style:italic;
+      color:var(--ink); margin:0; line-height:1.7;
+    }
+    .inline-cta {
+      display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px;
+      padding:1.2rem 1.4rem; background:var(--green-mist);
+      border:1px solid rgba(4,120,87,0.25); border-radius:var(--radius-lg);
+      margin-top:1.5rem;
+    }
+    .inline-cta-text { font-size:0.88rem; font-weight:700; color:var(--green-deep); max-width:280px; line-height:1.4; }
+    .inline-cta-btn {
+      display:inline-flex; align-items:center; gap:6px; flex-shrink:0;
+      padding:10px 20px; background:var(--green-deep); color:white;
+      border-radius:100px; font-size:0.85rem; font-weight:700; transition:all 0.25s;
+    }
+    .inline-cta-btn:hover { background:var(--orange); transform:translateY(-2px); }
+
+    .bp-visual {
+      background:var(--white); border:1px solid var(--border);
+      border-radius:var(--radius-lg); padding:1.8rem; box-shadow:var(--shadow);
+      position:sticky; top:90px;
+    }
+    .bpv-title {
+      font-family:var(--sans); font-size:0.65rem; font-weight:700;
+      letter-spacing:0.14em; text-transform:uppercase; color:var(--green-deep);
+      margin-bottom:1.4rem; text-align:center;
+    }
+    .bp-reading { text-align:center; margin-bottom:1.8rem; }
+    .bp-numbers { font-family:var(--serif); font-size:3.2rem; font-weight:700; color:var(--ink); line-height:1; }
+    .bp-numbers span { color:var(--orange); }
+    .bp-label { font-size:0.75rem; color:var(--ink-lt); margin-top:0.4rem; }
+    .bp-ranges { display:flex; flex-direction:column; gap:7px; margin-bottom:1.5rem; }
+    .bp-range { display:flex; align-items:center; gap:10px; padding:8px 12px; border-radius:var(--radius); }
+    .bp-range.optimal { background:var(--green-mist); }
+    .bp-range.normal  { background:rgba(212,165,23,0.1); }
+    .bp-range.high    { background:rgba(239,68,68,0.07); }
+    .bp-range-bar { width:11px; height:11px; border-radius:50%; flex-shrink:0; }
+    .bp-range.optimal .bp-range-bar { background:var(--green-deep); }
+    .bp-range.normal  .bp-range-bar { background:#D4A517; }
+    .bp-range.high    .bp-range-bar { background:#EF4444; }
+    .bp-range-text h6 { font-size:0.8rem; font-weight:700; color:var(--ink); font-family:var(--sans); }
+    .bp-range-text p  { font-size:0.7rem; color:var(--ink-lt); }
+    .bp-cta-nudge {
+      display:block; text-align:center; padding:12px;
+      background:var(--orange); color:white; border-radius:100px;
+      font-size:0.85rem; font-weight:700; transition:all 0.25s;
+      box-shadow:0 4px 14px rgba(249,115,22,0.3);
+    }
+    .bp-cta-nudge:hover { background:#ea6b0a; transform:translateY(-2px); }
+
+    /* ── INSULIN SECTION ── */
+    .insulin-section { padding:80px 0; background:var(--green-deep); }
+    .insulin-section h2 { color:white; margin-bottom:1rem; }
+    .insulin-section .page-label { color:#FDE68A; }
+    .insulin-grid { display:grid; grid-template-columns:1fr 1fr; gap:4rem; align-items:center; }
+    .insulin-text p { color:rgba(255,255,255,0.78); margin-bottom:1.1rem; }
+    .mechanism-steps { display:flex; flex-direction:column; gap:0; margin-top:1.8rem; }
+    .mech-step {
+      display:flex; gap:1rem; align-items:flex-start;
+      padding:14px 0; border-bottom:1px solid rgba(255,255,255,0.08);
+    }
+    .mech-step:last-child { border-bottom:none; }
+    .mech-num {
+      width:28px; height:28px; border-radius:50%; display:flex;
+      align-items:center; justify-content:center; font-size:0.7rem;
+      font-weight:700; color:white; flex-shrink:0; background:var(--orange);
+    }
+    .mech-body h6 { font-size:0.88rem; font-weight:700; color:white; margin-bottom:2px; font-family:var(--sans); }
+    .mech-body p  { font-size:0.78rem; color:rgba(255,255,255,0.62); }
+    .insulin-stats { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+    .ins-stat {
+      background:rgba(255,255,255,0.07); border:1px solid rgba(255,255,255,0.1);
+      border-radius:var(--radius-lg); padding:1.6rem; text-align:center;
+    }
+    .ins-stat-num {
+      font-family:var(--serif); font-size:2.3rem; font-weight:700;
+      color:var(--orange); display:block; line-height:1; margin-bottom:0.5rem;
+    }
+    .ins-stat-label { font-size:0.78rem; color:rgba(255,255,255,0.58); line-height:1.4; }
+    .insulin-cta-nudge {
+      display:flex; align-items:center; justify-content:center; gap:8px;
+      padding:14px 28px; margin-top:1.5rem;
+      background:var(--orange); color:white !important;
+      border-radius:100px; font-size:0.9rem; font-weight:700;
+      box-shadow:0 4px 18px rgba(249,115,22,0.4); transition:all 0.25s;
+      text-align:center;
+    }
+    .insulin-cta-nudge:hover { background:#ea6b0a; transform:translateY(-2px); }
+
+    /* ── DANGERS ── */
+    .dangers-section { padding:80px 0; background:var(--white); }
+    .dangers-header { margin-bottom:3rem; }
+    .dangers-header h2 { margin-bottom:0.7rem; }
+    .dangers-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; }
+    .danger-card {
+      background:var(--cream); border:1px solid var(--border);
+      border-radius:var(--radius); padding:1.4rem; transition:all 0.25s;
+    }
+    .danger-card:hover { border-color:var(--green-lt); transform:translateY(-3px); box-shadow:var(--shadow); }
+    .danger-icon { font-size:1.4rem; display:block; margin-bottom:0.7rem; }
+    .danger-card h5 { font-size:0.9rem; font-weight:700; color:var(--ink); margin-bottom:0.35rem; font-family:var(--sans); }
+    .danger-card p  { font-size:0.79rem; line-height:1.6; }
+
+    /* Danger CTA strip */
+    .danger-cta-strip {
+      margin-top:2.5rem; padding:1.5rem 2rem;
+      background:linear-gradient(135deg,var(--green-deep),var(--green-mid));
+      border-radius:var(--radius-lg); display:flex; align-items:center;
+      justify-content:space-between; flex-wrap:wrap; gap:1rem;
+    }
+    .danger-cta-strip p {
+      color:rgba(255,255,255,0.9); font-size:1rem; font-weight:600; margin:0; max-width:480px;
+    }
+    .danger-cta-strip strong { color:white; }
+
+    /* ── SOLUTION ── */
+    .solution-section { padding:80px 0; background:var(--cream); }
+    .solution-grid { display:grid; grid-template-columns:1fr 1fr; gap:4rem; align-items:start; }
+    .solution-text h2 { margin-bottom:1.3rem; }
+    .solution-text p  { margin-bottom:1.1rem; }
+    .solution-steps { display:flex; flex-direction:column; gap:0.9rem; margin-top:1.8rem; }
+    .solution-step {
+      display:flex; gap:1rem; align-items:flex-start;
+      padding:1.1rem; background:var(--white); border:1px solid var(--border);
+      border-radius:var(--radius); transition:border-color 0.25s;
+    }
+    .solution-step:hover { border-color:var(--green-lt); }
+    .ss-icon {
+      width:38px; height:38px; background:var(--green-mist);
+      border-radius:9px; display:flex; align-items:center; justify-content:center;
+      font-size:0.95rem; flex-shrink:0;
+    }
+    .ss-body h6 { font-size:0.88rem; font-weight:700; color:var(--ink); margin-bottom:3px; font-family:var(--sans); }
+    .ss-body p  { font-size:0.8rem; line-height:1.55; }
+    .results-card { background:var(--green-deep); border-radius:var(--radius-lg); padding:2.2rem; }
+    .rc-title {
+      font-family:var(--sans); font-size:0.65rem; font-weight:700;
+      letter-spacing:0.15em; text-transform:uppercase;
+      color:rgba(255,255,255,0.45); margin-bottom:1.4rem; text-align:center;
+    }
+    .rc-items { display:flex; flex-direction:column; gap:0.9rem; }
+    .rc-item {
+      display:flex; align-items:center; gap:1rem; padding:1rem;
+      background:rgba(255,255,255,0.07); border-radius:var(--radius);
+    }
+    .rc-num { font-family:var(--serif); font-size:1.7rem; font-weight:700; color:var(--orange); flex-shrink:0; min-width:76px; line-height:1; }
+    .rc-label { font-size:0.8rem; color:rgba(255,255,255,0.72); line-height:1.5; }
+    .results-cta {
+      display:flex; align-items:center; justify-content:center; gap:8px;
+      padding:14px; margin-top:1.4rem;
+      background:var(--orange); color:white !important;
+      border-radius:100px; font-size:0.9rem; font-weight:700;
+      box-shadow:0 4px 14px rgba(249,115,22,0.4); transition:all 0.25s; text-align:center;
+    }
+    .results-cta:hover { background:#ea6b0a; transform:translateY(-2px); }
+
+    /* ── SOCIAL PROOF ── */
+    .social-proof-section { padding:72px 0; background:var(--white); }
+    .sp-header { text-align:center; margin-bottom:2.5rem; }
+    .sp-header h2 { margin-bottom:0.6rem; }
+    .sp-header p { max-width:520px; margin:0 auto; }
+    .testimonials-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.2rem; }
+    .testimonial-card {
+      background:var(--cream); border:1px solid var(--border);
+      border-radius:var(--radius-lg); padding:1.5rem;
+    }
+    .testimonial-stars { color:var(--orange); font-size:0.85rem; margin-bottom:0.8rem; letter-spacing:2px; }
+    .testimonial-quote {
+      font-family:var(--serif); font-size:1rem; font-style:italic;
+      color:var(--ink); line-height:1.7; margin-bottom:1rem;
+    }
+    .testimonial-author { font-size:0.78rem; font-weight:700; color:var(--green-deep); }
+    .testimonial-detail { font-size:0.72rem; color:var(--ink-lt); }
+    .sp-cta-wrap { text-align:center; margin-top:2.5rem; }
+
+    /* ── FAQ ── */
+    .faq-section { padding:80px 0; background:var(--cream); }
+    .faq-header { text-align:center; margin-bottom:3rem; }
+    .faq-header h2 { margin-bottom:0.8rem; }
+    .faq-list { max-width:780px; margin:0 auto; display:flex; flex-direction:column; gap:0.8rem; }
+    .faq-item { border:1px solid var(--border); border-radius:var(--radius); overflow:hidden; background:var(--white); }
+    .faq-question {
+      width:100%; background:none; border:none;
+      padding:1.1rem 1.3rem; text-align:left;
+      display:flex; justify-content:space-between; align-items:center; gap:1rem;
+      cursor:pointer; font-family:var(--sans); font-size:0.93rem;
+      font-weight:700; color:var(--ink); transition:background 0.2s;
+    }
+    .faq-question:hover { background:var(--cream); }
+    .faq-icon {
+      width:24px; height:24px; min-width:24px; background:var(--green-mist);
+      border-radius:50%; display:flex; align-items:center; justify-content:center;
+      font-size:0.75rem; color:var(--green-deep); font-weight:700;
+      transition:transform 0.25s,background 0.25s;
+    }
+    .faq-item.open .faq-icon { transform:rotate(45deg); background:var(--green-deep); color:white; }
+    .faq-answer { max-height:0; overflow:hidden; transition:max-height 0.35s ease; }
+    .faq-item.open .faq-answer { max-height:400px; }
+    .faq-answer-inner {
+      padding:0 1.3rem 1.2rem; font-size:0.88rem; color:var(--ink-lt);
+      line-height:1.8; border-top:1px solid var(--border); padding-top:1rem;
+    }
+
+    /* ── CTA SECTION ── */
+    .condition-cta {
+      padding:80px 0; background:linear-gradient(135deg,#022C20,#047857);
+      text-align:center; position:relative; overflow:hidden;
+    }
+    .condition-cta::before {
+      content:''; position:absolute; top:-60px; right:-60px;
+      width:380px; height:380px; background:rgba(255,255,255,0.04); border-radius:50%;
+    }
+    .condition-cta::after {
+      content:''; position:absolute; bottom:-80px; left:-60px;
+      width:320px; height:320px; background:rgba(249,115,22,0.06); border-radius:50%;
+    }
+    .condition-cta h2 { color:white; max-width:560px; margin:0 auto 1rem; }
+    .condition-cta p  { color:rgba(255,255,255,0.72); max-width:460px; margin:0 auto 0.8rem; font-size:1.02rem; }
+    .cta-guarantee { font-size:0.8rem; color:rgba(255,255,255,0.45); margin-top:1rem; }
+    .cta-buttons { display:flex; gap:1rem; justify-content:center; flex-wrap:wrap; margin-top:2rem; }
+    .btn-white {
+      display:inline-flex; align-items:center; gap:8px; padding:15px 30px;
+      background:white; color:var(--green-deep); border-radius:100px;
+      font-size:0.92rem; font-weight:700; transition:all 0.25s;
+      box-shadow:0 4px 18px rgba(0,0,0,0.15);
+    }
+    .btn-white:hover { background:var(--orange); color:white; transform:translateY(-2px); }
+    .btn-outline-white {
+      display:inline-flex; align-items:center; padding:14px 28px;
+      background:transparent; color:white; border:2px solid rgba(255,255,255,0.4);
+      border-radius:100px; font-size:0.9rem; font-weight:700; transition:all 0.25s;
+    }
+    .btn-outline-white:hover { border-color:white; background:rgba(255,255,255,0.1); transform:translateY(-2px); }
+
+    /* ── OTHER CONDITIONS ── */
+    .other-conditions { padding:72px 0; background:var(--cream); }
+    .other-conditions h3 { text-align:center; margin-bottom:1.8rem; }
+    .other-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:0.9rem; }
+    .other-card {
+      background:var(--white); border:1px solid var(--border);
+      border-radius:var(--radius); padding:1.1rem; text-align:center;
+      transition:all 0.25s;
+    }
+    .other-card:hover { border-color:var(--green-lt); background:var(--green-mist); transform:translateY(-3px); }
+    .other-card span { font-size:1.3rem; display:block; margin-bottom:0.45rem; }
+    .other-card p { font-size:0.78rem; font-weight:600; color:var(--ink-lt); }
+
+    /* ── FOOTER ── */
+    .footer { background:#0A2E1A; padding:44px 0 22px; }
+    .footer-inner {
+      display:flex; justify-content:space-between; align-items:center;
+      flex-wrap:wrap; gap:1.2rem; padding-bottom:1.3rem;
+      border-bottom:1px solid rgba(255,255,255,0.07); margin-bottom:1.3rem;
+    }
+    .footer-logo { font-family:var(--serif); font-size:1.35rem; font-weight:700; color:white; }
+    .footer-logo span { color:var(--orange); }
+    .footer-links { display:flex; gap:1.5rem; list-style:none; flex-wrap:wrap; }
+    .footer-links a { font-size:0.82rem; color:rgba(255,255,255,0.45); transition:color 0.2s; }
+    .footer-links a:hover { color:white; }
+    .footer-copy { font-size:0.72rem; color:rgba(255,255,255,0.22); text-align:center; line-height:1.6; }
+
+    /* ══════════════════════════════════════════
+       RESPONSIVE — TABLET
+    ══════════════════════════════════════════ */
+    @media(max-width:900px) {
+      .condition-hero-grid,
+      .what-grid,
+      .insulin-grid,
+      .solution-grid { grid-template-columns:1fr; gap:2.5rem; }
+
+      .dangers-grid { grid-template-columns:repeat(2,1fr); }
+      .testimonials-grid { grid-template-columns:1fr 1fr; }
+      .other-grid { grid-template-columns:repeat(2,1fr); }
+      .insulin-stats { grid-template-columns:1fr 1fr; }
+      .bp-visual { position:static; }
+    }
+
+    /* ══════════════════════════════════════════
+       RESPONSIVE — MOBILE
+    ══════════════════════════════════════════ */
+    @media(max-width:580px) {
+      section, .what-section, .insulin-section,
+      .dangers-section, .solution-section, .faq-section,
+      .condition-cta, .other-conditions, .social-proof-section {
+        padding:56px 0 !important;
+      }
+
+      h1 { font-size:clamp(1.9rem,8vw,2.6rem) !important; }
+      h2 { font-size:clamp(1.5rem,6.5vw,2rem) !important; }
+      h3 { font-size:clamp(1.15rem,5vw,1.5rem) !important; }
+
+      .dangers-grid { grid-template-columns:1fr; }
+      .testimonials-grid { grid-template-columns:1fr; }
+      .other-grid { grid-template-columns:repeat(2,1fr); }
+      .insulin-stats { grid-template-columns:1fr 1fr; }
+
+      .cta-buttons { flex-direction:column; align-items:stretch; }
+      .cta-buttons a { text-align:center; justify-content:center; }
+
+      .hero-cta-wrap { flex-direction:column; align-items:stretch; }
+      .hero-cta-wrap a { text-align:center; justify-content:center; }
+
+      .inline-cta { flex-direction:column; }
+      .inline-cta-text { max-width:100%; }
+
+      .danger-cta-strip { flex-direction:column; text-align:center; }
+
+      .bp-numbers { font-size:2.6rem; }
+
+      .footer-inner { flex-direction:column; align-items:flex-start; gap:1rem; }
+      .footer-links { gap:1rem; }
+
+      .rc-num { font-size:1.4rem; min-width:64px; }
+    }
+
+    @media(max-width:380px) {
+      .other-grid { grid-template-columns:1fr; }
+      .insulin-stats { grid-template-columns:1fr; }
+    }
+
+    /* ── Animations ── */
+    @keyframes fadeUp {
+      from { opacity:0; transform:translateY(20px); }
+      to   { opacity:1; transform:translateY(0); }
+    }
+    .anim-fade-up { animation:fadeUp 0.6s ease both; }
+    .delay-1 { animation-delay:0.1s; }
+    .delay-2 { animation-delay:0.2s; }
+    .delay-3 { animation-delay:0.3s; }
+  </style>
+</head>
+<body>
+
+  <!-- STICKY MOBILE CTA BAR -->
+  <div class="sticky-cta-bar">
+    <a href="https://wa.me/256782239258?text=Hello%20Nutrivae%2C%20I%20have%20high%20blood%20pressure%20and%20would%20like%20to%20address%20the%20root%20cause." target="_blank">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+      Book Free Consultation on WhatsApp
+    </a>
+  </div>
+
+  <!-- NAV -->
+  <nav class="navbar" id="mainNav">
+    <div class="container">
+      <a href="index.html" class="nav-logo">
+        <span class="logo-badge">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+            <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+          </svg>
+        </span>
+        <span class="logo-text">Nutrivae</span>
+      </a>
+      <button class="nav-hamburger" id="navHamburger" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links">
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="conditions.html" class="active">Conditions</a></li>
+        <li><a href="evidence.html">Evidence</a></li>
+        <li><a href="get-started.html">Get Started</a></li>
+        <li><a href="blog.html">Blog</a></li>
+      </ul>
+      <a href="https://wa.me/256782239258?text=Hello%20Nutrivae%2C%20I%20have%20high%20blood%20pressure%20and%20would%20like%20help." target="_blank" class="nav-book-btn">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+        Book Free Consultation
+      </a>
+    </div>
+  </nav>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="about.html">About Us</a>
+    <a href="services.html">Services</a>
+    <a href="conditions.html">Conditions</a>
+    <a href="evidence.html">Evidence</a>
+    <a href="get-started.html">Get Started</a>
+    <a href="blog.html">Blog</a>
+    <a href="https://wa.me/256782239258?text=Hello%20Nutrivae%2C%20I%20would%20like%20to%20book%20a%20free%20consultation." target="_blank" class="mobile-wa-btn">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+      Book Free Consultation
+    </a>
+  </div>
+
+  <!-- BREADCRUMB -->
+  <div class="breadcrumb">
+    <div class="container">
+      <div class="breadcrumb-inner">
+        <a href="index.html">Home</a>
+        <span>›</span>
+        <a href="conditions.html">Conditions</a>
+        <span>›</span>
+        <span class="breadcrumb-current">High Blood Pressure</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <section class="condition-hero">
+    <div class="container">
+      <div class="condition-hero-grid">
+        <div class="anim-fade-up">
+          <span class="page-label">High Blood Pressure — Hypertension</span>
+          <h1>Your blood pressure<br>drug is not fixing<br><em style="color:#047857;">the actual problem.</em></h1>
+          <p>
+            Every day, millions of people take a pill that lowers a number on their monitor —
+            while the real damage quietly continues inside their arteries, kidneys, and heart.
+            The number changes. The cause does not.
+          </p>
+          <div class="condition-verdict">
+            <span style="font-size:1.1rem;">✅</span>
+            <span class="condition-verdict-text">Nutrivae: Fully reversible through metabolic intervention — without lifelong medication.</span>
+          </div>
+          <p>
+            In the majority of cases, hypertension is a downstream consequence of insulin
+            resistance. When we correct the root, blood pressure normalises naturally.
+            That is what we do at Nutrivae.
+          </p>
+          <div class="hero-cta-wrap">
+            <a href="https://wa.me/256782239258?text=Hello%20Nutrivae%2C%20I%20have%20high%20blood%20pressure%20and%20would%20like%20to%20address%20the%20root%20cause." target="_blank" class="btn-primary">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+              Book Free Blood Pressure Consultation
+            </a>
+            <a href="#solution" class="btn-ghost">See how we do it →</a>
+          </div>
+          <div class="hero-trust">
+            <div class="trust-dot"></div>
+            <span class="trust-text">Free 15-min discovery call</span>
+            <div class="trust-dot"></div>
+            <span class="trust-text">No obligation</span>
+            <div class="trust-dot"></div>
+            <span class="trust-text">Results in as little as 2 weeks</span>
+          </div>
+        </div>
+        <div class="hero-stat-cards anim-fade-up delay-2">
+          <div class="hero-stat-card">
+            <span class="hsc-num">1.28B</span>
+            <span class="hsc-label">people worldwide have hypertension — it is the leading cause of premature death globally</span>
+          </div>
+          <div class="hero-stat-card">
+            <span class="hsc-num">46%</span>
+            <span class="hsc-label">of hypertensive adults have no idea — called the silent killer because it damages silently for years</span>
+          </div>
+          <div class="hero-stat-card">
+            <span class="hsc-num">3–6</span>
+            <span class="hsc-label">months is all it takes for most Nutrivae patients to see meaningful, lasting blood pressure normalisation</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- URGENCY STRIP -->
+  <div class="urgency-strip">
+    <div class="container">
+      <p>⚠️ <strong>Every month of untreated root-cause hypertension</strong> is a month of silent arterial damage, even when the drug "controls" your numbers. The sooner you address the cause, the better your long-term outcome.</p>
+    </div>
+  </div>
+
+  <!-- WHAT IS IT -->
+  <section class="what-section">
+    <div class="container">
+      <div class="what-grid">
+        <div class="what-text">
+          <span class="page-label">Understanding the Condition</span>
+          <h2>What high blood pressure actually is — and what no one told you causes it</h2>
+          <p>
+            Blood pressure is the force your blood exerts against artery walls as the heart pumps.
+            When consistently elevated, it strains arteries, damages your heart, and silently harms
+            organs throughout your body — often for years before a single symptom appears.
+          </p>
+          <p>
+            Conventional medicine focuses on the mechanics — widening vessels, reducing fluid.
+            These are temporary fixes. They do not ask the more important question: <strong style="color:var(--ink);">why are your arteries narrowing in the first place?</strong>
+          </p>
+          <div class="what-quote">
+            <p>
+              "High blood pressure is not a disease of the heart or arteries.
+              It is a disease of metabolism — expressing itself through the cardiovascular system.
+              Treating the arteries without addressing the metabolism is treating the smoke without finding the fire."
+            </p>
+          </div>
+          <p>
+            The answer, in the majority of cases, is insulin resistance. Elevated insulin
+            causes kidneys to retain sodium, activates the fight-or-flight nervous system,
+            and damages arterial walls — all of which raise blood pressure. Fix the insulin.
+            Fix the pressure.
+          </p>
+          <div class="inline-cta">
+            <span class="inline-cta-text">Ready to find out if insulin resistance is driving your hypertension?</span>
+            <a href="https://wa.me/256782239258?text=Hello%20Nutrivae%2C%20I%20have%20high%20blood%20pressure%20and%20would%20like%20to%20address%20the%20root%20cause." target="_blank" class="inline-cta-btn">
+              Get assessed →
+            </a>
+          </div>
+        </div>
+        <div class="bp-visual">
+          <div class="bpv-title">Understanding your blood pressure reading</div>
+          <div class="bp-reading">
+            <div class="bp-numbers">120<span>/</span>80</div>
+            <div class="bp-label">Systolic (top) / Diastolic (bottom) — measured in mmHg</div>
+          </div>
+          <div class="bp-ranges">
+            <div class="bp-range optimal">
+              <div class="bp-range-bar"></div>
+              <div class="bp-range-text">
+                <h6>Optimal: below 115/75 mmHg</h6>
+                <p>The Nutrivae target — a metabolically healthy cardiovascular system</p>
+              </div>
+            </div>
+            <div class="bp-range normal">
+              <div class="bp-range-bar"></div>
+              <div class="bp-range-text">
+                <h6>Normal: 115/75 – 129/84 mmHg</h6>
+                <p>Acceptable but warrants attention — insulin resistance may already be present</p>
+              </div>
+            </div>
+            <div class="bp-range high">
+              <div class="bp-range-bar"></div>
+              <div class="bp-range-text">
+                <h6>High: 130/85 mmHg and above</h6>
+                <p>Organ damage risk begins — metabolic root cause assessment is essential now</p>
+              </div>
+            </div>
+            <div class="bp-range high">
+              <div class="bp-range-bar"></div>
+              <div class="bp-range-text">
+                <h6>Stage 2: 140/90 mmHg and above</h6>
+                <p>Clinical hypertension — medication prescribed, but the cause remains untouched</p>
+              </div>
+            </div>
+          </div>
+          <a href="https://wa.me/256782239258?text=Hello%20Nutrivae%2C%20I%20have%20high%20blood%20pressure%20and%20would%20like%20to%20address%20the%20root%20cause." target="_blank" class="bp-cta-nudge" style="margin-top:1.3rem;">
+            Find out where you really stand →
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INSULIN CONNECTION -->
+  <section class="insulin-section">
+    <div class="container">
+      <div class="insulin-grid">
+        <div class="insulin-text">
+          <span class="page-label">The Metabolic Connection</span>
+          <h2>How insulin resistance<br><em style="color:#D1FAE5;">raises your blood pressure</em></h2>
+          <p>
+            70% of people with high blood pressure also have insulin resistance.
+            That is not a coincidence — it is causality. Here is the precise mechanism:
+          </p>
+          <div class="mechanism-steps">
+            <div class="mech-step">
+              <div class="mech-num">1</div>
+              <div class="mech-body">
+                <h6>Insulin signals kidneys to retain sodium</h6>
+                <p>Elevated insulin forces the kidneys to reabsorb sodium — increasing blood volume and raising pressure directly. No amount of salt restriction fully undoes this.</p>
+              </div>
+            </div>
+            <div class="mech-step">
+              <div class="mech-num">2</div>
+              <div class="mech-body">
+                <h6>Sympathetic nervous system activation</h6>
+                <p>Chronic insulin elevation puts the body on constant low-grade alert — raising heart rate and constricting blood vessels around the clock.</p>
+              </div>
+            </div>
+            <div class="mech-step">
+              <div class="mech-num">3</div>
+              <div class="mech-body">
+                <h6>Endothelial dysfunction</h6>
+                <p>High insulin destroys the inner lining of arteries — reducing nitric oxide, the molecule that keeps vessels relaxed and flexible.</p>
+              </div>
+            </div>
+            <div class="mech-step">
+              <div class="mech-num">4</div>
+              <div class="mech-body">
+                <h6>Arterial stiffening</h6>
+                <p>Chronic metabolic inflammation makes artery walls rigid — forcing the heart to pump harder with every beat, compounding the damage.</p>
+              </div>
+            </div>
+          </div>
+          <a href="https://wa.me/256782239258?text=Hello%20Nutrivae%2C%20I%20want%20to%20understand%20if%20insulin%20resistance%20is%20driving%20my%20blood%20pressure." target="_blank" class="insulin-cta-nudge">
+            Get a free metabolic assessment →
+          </a>
+        </div>
+        <div class="insulin-stats">
+          <div class="ins-stat">
+            <span class="ins-stat-num">70%</span>
+            <span class="ins-stat-label">of hypertensive patients also have insulin resistance — the two conditions share one root cause</span>
+          </div>
+          <div class="ins-stat">
+            <span class="ins-stat-num">-10</span>
+            <span class="ins-stat-label">mmHg average systolic reduction achievable through low-carb dietary intervention alone</span>
+          </div>
+          <div class="ins-stat">
+            <span class="ins-stat-num">-5</span>
+            <span class="ins-stat-label">mmHg average diastolic reduction through carbohydrate restriction — comparable to a medication</span>
+          </div>
+          <div class="ins-stat">
+            <span class="ins-stat-num">2 wks</span>
+            <span class="ins-stat-label">Most Nutrivae patients begin to see measurable blood pressure changes within the first two weeks</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DANGERS -->
+  <section class="dangers-section">
+    <div class="container">
+      <div class="dangers-header">
+        <span class="page-label">Why It Must Be Addressed at the Root</span>
+        <h2>What untreated hypertension<br>does to your body</h2>
+        <p style="max-width:580px; margin-top:0.7rem;">
+          Controlled blood pressure on a drug is better than uncontrolled. But if the metabolic root
+          is untreated, the damage does not stop — it only slows. The organ damage accumulates quietly.
+        </p>
+      </div>
+      <div class="dangers-grid">
+        <div class="danger-card">
+          <span class="danger-icon">❤️</span>
+          <h5>Heart Attack & Heart Failure</h5>
+          <p>Chronically elevated pressure forces the heart to work harder — causing the muscle to thicken, stiffen, and eventually fail. Hypertension is the leading cause of heart failure worldwide.</p>
+        </div>
+        <div class="danger-card">
+          <span class="danger-icon">🧠</span>
+          <h5>Stroke</h5>
+          <p>High blood pressure is the single most important risk factor for stroke. It damages blood vessels in the brain long before a stroke actually occurs.</p>
+        </div>
+        <div class="danger-card">
+          <span class="danger-icon">🫘</span>
+          <h5>Kidney Disease</h5>
+          <p>Sustained hypertension progressively destroys the tiny vessels filtering waste in your kidneys — silently reducing function until the damage is irreversible.</p>
+        </div>
+        <div class="danger-card">
+          <span class="danger-icon">👁️</span>
+          <h5>Vision Loss</h5>
+          <p>Hypertensive retinopathy damages blood vessels in the retina — causing progressive vision loss, haemorrhages, and in severe cases, permanent blindness.</p>
+        </div>
+        <div class="danger-card">
+          <span class="danger-icon">🩺</span>
+          <h5>Aortic Aneurysm</h5>
+          <p>Chronic pressure weakens the walls of the aorta — causing it to bulge and potentially rupture in a life-threatening, often fatal emergency.</p>
+        </div>
+        <div class="danger-card">
+          <span class="danger-icon">📉</span>
+          <h5>Accelerated Metabolic Decline</h5>
+          <p>Hypertension almost always co-exists with diabetes, obesity, and fatty liver. Treating only the blood pressure while ignoring the shared metabolic root accelerates all of them.</p>
+        </div>
+      </div>
+      <div class="danger-cta-strip">
+        <p><strong>The question is not whether these risks exist.</strong> It is whether you address the cause now — or wait until one of these outcomes forces the decision.</p>
+        <a href="https://wa.me/256782239258?text=Hello%20Nutrivae%2C%20I%20have%20high%20blood%20pressure%20and%20would%20like%20to%20address%20the%20root%20cause." target="_blank" class="btn-white">
+          Book free consultation →
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOLUTION -->
+  <section class="solution-section" id="solution">
+    <div class="container">
+      <div class="solution-grid">
+        <div class="solution-text">
+          <span class="page-label">The Nutrivae Approach</span>
+          <h2>How we address blood pressure at the root — not the symptom</h2>
+          <p>
+            Our approach is metabolic, not mechanical. We do not simply widen vessels or reduce fluid
+            with drugs. We address the insulin resistance, sodium retention, endothelial dysfunction,
+            and inflammation that are producing the elevated pressure in the first place.
+          </p>
+          <p>
+            If you are already on blood pressure medication, we do not ask you to stop.
+            We build your metabolic restoration plan alongside your existing care — and
+            as your blood pressure normalises, your prescribing doctor reduces the medication
+            accordingly. <strong style="color:var(--ink);">The goal is to make the medication unnecessary.</strong>
+          </p>
+          <div class="solution-steps">
+            <div class="solution-step">
+              <div class="ss-icon">🔍</div>
+              <div class="ss-body">
+                <h6>Step 1 — Full metabolic assessment</h6>
+                <p>We review your blood pressure history, insulin markers, kidney function, weight, and dietary patterns to identify your specific drivers.</p>
+              </div>
+            </div>
+            <div class="solution-step">
+              <div class="ss-icon">🥗</div>
+              <div class="ss-body">
+                <h6>Step 2 — Reduce dietary insulin triggers</h6>
+                <p>A low-carbohydrate nutrition plan reduces insulin elevation — allowing kidneys to release retained sodium and arteries to relax naturally.</p>
+              </div>
+            </div>
+            <div class="solution-step">
+              <div class="ss-icon">⏱️</div>
+              <div class="ss-body">
+                <h6>Step 3 — Therapeutic fasting</h6>
+                <p>Fasting periods allow insulin to fall fully — reducing sympathetic activation and giving blood vessels time to recover flexibility.</p>
+              </div>
+            </div>
+            <div class="solution-step">
+              <div class="ss-icon">📊</div>
+              <div class="ss-body">
+                <h6>Step 4 — Monitor and reduce medication safely</h6>
+                <p>As blood pressure normalises, we coordinate with your doctor to reduce medication in a controlled, monitored way — no dangerous drops.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="results-card">
+            <div class="rc-title">Typical Nutrivae patient outcomes</div>
+            <div class="rc-items">
+              <div class="rc-item">
+                <span class="rc-num">2 wks</span>
+                <span class="rc-label">Initial blood pressure reduction typically begins within the first 2 weeks of dietary intervention</span>
+              </div>
+              <div class="rc-item">
+                <span class="rc-num">-10 pts</span>
+                <span class="rc-label">Average systolic reduction achievable through low-carbohydrate nutrition alone in insulin-resistant patients</span>
+              </div>
+              <div class="rc-item">
+                <span class="rc-num">3 months</span>
+                <span class="rc-label">Most patients see meaningful, consistent improvement in blood pressure readings within 3 months</span>
+              </div>
+              <div class="rc-item">
+                <span class="rc-num">↓ Meds</span>
+                <span class="rc-label">Many patients reduce or eliminate blood pressure medication within 6–12 months of full metabolic restoration</span>
+              </div>
+            </div>
+            <a href="https://wa.me/256782239258?text=Hello%20Nutrivae%2C%20I%20have%20high%20blood%20pressure%20and%20want%20to%20start%20the%20process." target="_blank" class="results-cta">
+              Start your metabolic restoration →
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOCIAL PROOF -->
+  <section class="social-proof-section">
+    <div class="container">
+      <div class="sp-header">
+        <span class="page-label">Real Patient Experiences</span>
+        <h2>People who stopped managing<br>their blood pressure and started fixing it</h2>
+        <p>These are real outcomes from patients who chose to address the root cause with Nutrivae.</p>
+      </div>
+      <div class="testimonials-grid">
+        <div class="testimonial-card">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-quote">"After 6 years on amlodipine, my doctor told me last month that I may be able to come off it entirely. My blood pressure has been consistently below 120/75 for 3 months straight. I honestly did not think this was possible."</p>
+          <div class="testimonial-author">James M.</div>
+          <div class="testimonial-detail">52 years old · On medication for 6 years · Results after 5 months with Nutrivae</div>
+        </div>
+        <div class="testimonial-card">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-quote">"Within two weeks of starting the programme, my morning readings dropped from 148/92 to 131/84. Three months later I'm at 118/76 and my doctor is already reducing my dose. This is not placebo — the numbers don't lie."</p>
+          <div class="testimonial-author">Rose K.</div>
+          <div class="testimonial-detail">44 years old · Diagnosed Stage 2 hypertension · Results after 3 months</div>
+        </div>
+        <div class="testimonial-card">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-quote">"I had resigned myself to being on blood pressure tablets for life. My cardiologist actually asked me what I was doing differently when he saw my latest results. The answer was Nutrivae."</p>
+          <div class="testimonial-author">David O.</div>
+          <div class="testimonial-detail">61 years old · Hypertension and Type 2 Diabetes · Results after 4 months</div>
+        </div>
+      </div>
+      <div class="sp-cta-wrap">
+        <a href="https://wa.me/256782239258?text=Hello%20Nutrivae%2C%20I%20read%20the%20patient%20stories%20and%20want%20to%20book%20a%20free%20consultation." target="_blank" class="btn-primary" style="font-size:1rem; padding:15px 30px;">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+          I want these results — Book Free Consultation
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq-section">
+    <div class="container">
+      <div class="faq-header">
+        <span class="page-label">Questions & Answers</span>
+        <h2>What patients ask us<br>before booking</h2>
+        <p>Honest answers — because your trust matters more than sounding impressive.</p>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            Can high blood pressure really be reversed without medication?
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              For many patients — particularly those whose hypertension is driven by insulin resistance — significant reduction and in some cases full normalisation is achievable through dietary intervention alone. Clinical studies consistently show that low-carbohydrate diets reduce both systolic and diastolic pressure meaningfully. Whether you can reduce or eliminate medication depends on your individual picture, which we assess in your free consultation. We will tell you honestly what we can and cannot do for you.
+            </div>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            Is it safe to change my diet while on blood pressure medication?
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              Yes — with proper monitoring. When a low-carbohydrate protocol begins working, blood pressure can fall significantly. If you are on medication, this is a positive sign — but it means your dose may need to be reduced to avoid blood pressure falling too low. This is exactly why we work alongside your existing healthcare provider, not in replacement of them. We guide the dietary change; your doctor manages the medication adjustment.
+            </div>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            My doctor says my blood pressure is "controlled" on medication. Why change anything?
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              Controlled numbers on medication are better than uncontrolled — but it is not the same as addressing the underlying cause. If your hypertension is driven by insulin resistance, the arterial damage, kidney stress, and cardiovascular risk associated with that insulin resistance continue even when blood pressure looks normal on a drug. Addressing the metabolic root protects your health beyond just the blood pressure reading — and puts you on a path off medication rather than a path toward more of it.
+            </div>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            How quickly will I see results?
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              Blood pressure typically begins to respond within the first 2 weeks of starting a low-carbohydrate protocol — often faster than patients expect. This is partly because reducing carbohydrates immediately reduces insulin, which allows the kidneys to release retained sodium and water — lowering blood volume and pressure quickly. Continued improvement occurs over 3–6 months as insulin sensitivity is restored and arterial flexibility improves.
+            </div>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            Does salt actually cause high blood pressure?
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              The relationship between dietary salt and blood pressure is far more nuanced than commonly presented. While reducing sodium can help some patients, the primary driver of sodium retention in most hypertensive patients is insulin — not dietary salt intake. When insulin is elevated, the kidneys retain sodium regardless of how little salt you eat. This is why low-sodium diets produce only modest reductions, while low-carbohydrate diets — which reduce insulin — produce much more significant ones.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="condition-cta">
+    <div class="container" style="position:relative;z-index:1;">
+      <span class="page-label" style="color:#FDE68A; display:block; text-align:center; margin-bottom:1rem;">
+        Today Is the Right Time to Start
+      </span>
+      <h2>
+        High blood pressure is manageable.<br>
+        <em style="font-style:italic; color:#D1FAE5;">The root cause is correctable.</em>
+      </h2>
+      <p style="margin-top:1rem;">
+        Book your free 15-minute discovery call. We will assess your metabolic picture and tell you — honestly — exactly how we can help reduce your blood pressure at the source.
+        No generic advice. No upselling. Just a clear, personalised plan.
+      </p>
+      <p style="margin-top:0.5rem;">
+        Most patients leave their first call with a clearer understanding of their condition than they have had in years of medical appointments.
+      </p>
+      <div class="cta-buttons">
+        <a href="https://wa.me/256782239258?text=Hello%20Nutrivae%2C%20I%20have%20high%20blood%20pressure%20and%20would%20like%20to%20address%20the%20root%20cause." target="_blank" class="btn-white">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="#047857"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+          Book Free Blood Pressure Consultation
+        </a>
+        <a href="conditions.html" class="btn-outline-white">View All Conditions →</a>
+      </div>
+      <p class="cta-guarantee">Free call · No credit card · No commitment · 100% confidential</p>
+    </div>
+  </section>
+
+  <!-- OTHER CONDITIONS -->
+  <section class="other-conditions">
+    <div class="container">
+      <h3>Other conditions we treat at the root</h3>
+      <div class="other-grid">
+        <a href="diabetes.html" class="other-card"><span>🩸</span><p>Type 2 Diabetes</p></a>
+        <a href="obesity.html" class="other-card"><span>⚖️</span><p>Obesity & Weight Gain</p></a>
+        <a href="fatty-liver.html" class="other-card"><span>🫁</span><p>Fatty Liver Disease</p></a>
+        <a href="cholesterol.html" class="other-card"><span>🧪</span><p>High Cholesterol</p></a>
+        <a href="metabolic-syndrome.html" class="other-card"><span>🌀</span><p>Metabolic Syndrome</p></a>
+        <a href="fatigue.html" class="other-card"><span>🔋</span><p>Chronic Fatigue</p></a>
+        <a href="alzheimers.html" class="other-card"><span>🧠</span><p>Alzheimer's & Dementia</p></a>
+        <a href="depression.html" class="other-card"><span>🌙</span><p>Depression & Anxiety</p></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-logo">Nutri<span>vae</span></div>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="conditions.html">Conditions</a></li>
+          <li><a href="get-started.html">Get Started</a></li>
+        </ul>
+      </div>
+      <p class="footer-copy">© 2025 Nutrivae · Kampala, Uganda · Serving patients worldwide · Educational purposes only — always consult a qualified healthcare professional.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Nav scroll shadow
+    const nav = document.getElementById('mainNav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 50);
+    });
+
+    // FAQ toggle
+    function toggleFaq(button) {
+      const item = button.parentElement;
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+      if (!isOpen) item.classList.add('open');
+    }
+
+    // Hamburger
+    const hamburger = document.getElementById('navHamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('open');
+      mobileMenu.classList.toggle('open');
+    });
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        hamburger.classList.remove('open');
+        mobileMenu.classList.remove('open');
+      });
+    });
+    window.addEventListener('scroll', () => {
+      if (mobileMenu.classList.contains('open')) {
+        hamburger.classList.remove('open');
+        mobileMenu.classList.remove('open');
+      }
+    });
+
+    // Intersection observer for fade-up animations
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.style.opacity = '1';
+          e.target.style.transform = 'translateY(0)';
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.danger-card, .testimonial-card, .solution-step, .ins-stat').forEach(el => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(16px)';
+      el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+      observer.observe(el);
+    });
+  </script>
+</body>
+</html>

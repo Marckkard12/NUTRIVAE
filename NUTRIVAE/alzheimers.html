@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alzheimer's &amp; Dementia Prevention — Nutrivae</title>
+  <meta name="description" content="Alzheimer's begins 20 years before any symptom appears. It is driven by insulin resistance in the brain — not inevitable ageing. Nutrivae helps you act before the window closes.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    :root {
+      --green-deep:#047857; --green-mid:#059669; --green-lt:#10B981;
+      --green-mist:#D1FAE5; --orange:#F97316; --orange-pale:#FFEDD5;
+      --cream:#F0FFF4; --white:#FFFFFF; --ink:#0D1F11; --ink-lt:#2C6E49;
+      --border:rgba(4,120,87,0.12); --shadow:0 4px 24px rgba(13,31,17,0.08);
+      --serif:'Cormorant Garamond',Georgia,serif;
+      --sans:'Plus Jakarta Sans',system-ui,sans-serif;
+      --radius:12px; --radius-lg:24px;
+    }
+    html { scroll-behavior:smooth; scroll-padding-top:90px; }
+    body { background:var(--cream); color:var(--ink); font-family:var(--sans); line-height:1.7; overflow-x:hidden; }
+    h1,h2,h3,h4 { font-family:var(--serif); line-height:1.15; color:var(--ink); }
+    h1 { font-size:clamp(2.4rem,5vw,4.2rem); font-weight:700; letter-spacing:-0.025em; }
+    h2 { font-size:clamp(1.8rem,3.5vw,2.8rem); font-weight:700; letter-spacing:-0.02em; }
+    p  { color:var(--ink-lt); line-height:1.8; font-size:1rem; }
+    a  { text-decoration:none; }
+    .container { max-width:1200px; margin:0 auto; padding:0 4%; }
+    .navbar { position:fixed; top:0; left:0; right:0; z-index:999; height:80px; display:flex; align-items:center; background:rgba(240,255,244,0.96); backdrop-filter:blur(18px); border-bottom:1px solid var(--border); }
+    .navbar .container { width:100%; display:flex; align-items:center; justify-content:space-between; gap:2rem; }
+    .nav-logo { font-family:var(--serif); font-size:1.65rem; font-weight:700; display:flex; align-items:center; gap:10px; text-decoration:none; flex-shrink:0; }
+    .logo-badge { width:44px; height:44px; background:var(--green-deep); border-radius:12px; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0; }
+    .logo-text { background:linear-gradient(to right,#022C20 0%,#034D37 20%,#047857 40%,#F59E0B 65%,#F97316 85%,#F97316 100%); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; display:inline-block; font-weight:800; padding-left:10px; padding-right:4px; }
+    .nav-links { flex:1; display:flex; justify-content:center; align-items:center; gap:1.2rem; list-style:none; padding:0; margin:0; white-space:nowrap; }
+    .nav-links a { font-size:0.9rem; font-weight:700; padding:8px 12px; border-radius:10px; transition:all 0.2s; background:linear-gradient(to right,#022C20,#047857,#10B981); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+    .nav-links a:hover,.nav-links a.active { background:var(--green-mist); -webkit-text-fill-color:var(--green-deep); }
+    .nav-book-btn { display:inline-flex; align-items:center; gap:6px; font-size:0.88rem; font-weight:700; padding:10px 20px; background:linear-gradient(135deg,#059669 0%,#047857 50%,#034D37 100%); color:white; border-radius:100px; text-decoration:none; white-space:nowrap; transition:all 0.25s; box-shadow:0 4px 16px rgba(4,120,87,0.3); }
+    .nav-book-btn:hover { transform:translateY(-2px); box-shadow:0 8px 24px rgba(4,120,87,0.4); }
+    .nav-hamburger { display:none; flex-direction:column; gap:5px; cursor:pointer; padding:8px; border:none; background:transparent; flex-shrink:0; }
+    .nav-hamburger span { display:block; width:24px; height:2px; background:var(--green-deep); border-radius:2px; transition:all 0.3s ease; }
+    .nav-hamburger.open span:nth-child(1) { transform:translateY(7px) rotate(45deg); }
+    .nav-hamburger.open span:nth-child(2) { opacity:0; }
+    .nav-hamburger.open span:nth-child(3) { transform:translateY(-7px) rotate(-45deg); }
+    .mobile-menu { position:fixed; top:80px; left:0; right:0; background:rgba(240,255,244,0.98); backdrop-filter:blur(20px); border-bottom:1px solid var(--border); z-index:998; display:flex; flex-direction:column; gap:0.5rem; box-shadow:0 8px 32px rgba(13,31,17,0.12); max-height:0; overflow:hidden; padding:0 1.5rem; transition:max-height 0.38s cubic-bezier(.4,0,.2,1), padding 0.38s ease; }
+    .mobile-menu.open { max-height:520px; padding:1.5rem; }
+    .mobile-menu a { display:flex; align-items:center; padding:14px 16px; min-height:48px; font-size:1rem; font-weight:700; color:var(--green-deep); border-radius:var(--radius); transition:background 0.2s; text-decoration:none; -webkit-text-fill-color:var(--green-deep); }
+    .mobile-menu a:hover,.mobile-menu a.active { background:var(--green-mist); }
+    .mobile-menu .mobile-wa-btn { display:flex; align-items:center; justify-content:center; gap:8px; padding:14px; min-height:52px; background:linear-gradient(135deg,#059669 0%,#047857 50%,#034d37 100%); color:white; border-radius:100px; font-size:0.92rem; font-weight:700; margin-top:0.5rem; -webkit-text-fill-color:white; text-decoration:none; }
+    .breadcrumb { padding:80px 0 0; background:var(--white); }
+    .breadcrumb-inner { display:flex; align-items:center; gap:8px; font-size:0.8rem; color:var(--ink-lt); padding:16px 0; border-bottom:1px solid var(--border); flex-wrap:wrap; }
+    .breadcrumb-inner a { color:var(--green-deep); text-decoration:none; font-weight:600; }
+    .breadcrumb-inner a:hover { color:var(--orange); }
+    .breadcrumb-current { font-weight:600; color:var(--ink); }
+    .page-label { display:inline-block; font-size:0.72rem; font-weight:700; letter-spacing:0.2em; text-transform:uppercase; color:var(--orange); margin-bottom:1rem; }
+    .condition-hero { padding:56px 0 80px; background:var(--white); position:relative; overflow:hidden; }
+    .condition-hero::before { content:''; position:absolute; top:-80px; right:-80px; width:500px; height:500px; background:radial-gradient(circle,var(--green-mist),transparent 65%); border-radius:50%; opacity:0.35; pointer-events:none; }
+    .condition-hero-grid { display:grid; grid-template-columns:1.2fr 1fr; gap:5rem; align-items:center; position:relative; z-index:1; }
+    .condition-hero h1 { margin-bottom:1.5rem; }
+    .condition-hero p { font-size:1.05rem; margin-bottom:1.2rem; }
+    .condition-verdict { display:flex; align-items:flex-start; gap:10px; padding:14px 18px; background:var(--green-mist); border:1px solid rgba(4,120,87,0.2); border-radius:var(--radius); margin:1.5rem 0; }
+    .condition-verdict-text { font-size:0.9rem; font-weight:700; color:var(--green-deep); line-height:1.5; }
+    .urgency-strip { display:flex; align-items:flex-start; gap:10px; padding:12px 16px; background:rgba(249,115,22,0.08); border:1px solid rgba(249,115,22,0.25); border-radius:var(--radius); margin-top:1.5rem; }
+    .urgency-strip p { font-size:0.88rem; font-weight:600; color:#C2410C; margin:0; line-height:1.5; }
+    .hero-stat-cards { display:flex; flex-direction:column; gap:1rem; }
+    .hero-stat-card { background:var(--cream); border:1px solid var(--border); border-radius:var(--radius); padding:1.2rem 1.5rem; display:flex; align-items:center; gap:1rem; }
+    .hsc-num { font-family:var(--serif); font-size:2rem; font-weight:700; color:var(--green-deep); line-height:1; flex-shrink:0; min-width:72px; }
+    .hsc-label { font-size:0.82rem; color:var(--ink-lt); line-height:1.5; }
+    .what-section { padding:96px 0; background:var(--cream); }
+    .what-grid { display:grid; grid-template-columns:1fr 1fr; gap:5rem; align-items:start; }
+    .what-text h2 { margin-bottom:1.5rem; }
+    .what-text p { margin-bottom:1.2rem; }
+    .what-quote { border-left:4px solid var(--orange); padding:1.2rem 1.5rem; background:var(--orange-pale); border-radius:0 var(--radius) var(--radius) 0; margin:2rem 0; }
+    .what-quote p { font-family:var(--serif); font-size:1.1rem; font-style:italic; color:var(--ink); margin:0; line-height:1.65; }
+    .progression-visual { background:var(--white); border:1px solid var(--border); border-radius:var(--radius-lg); padding:2rem; box-shadow:var(--shadow); }
+    .pv-title { font-family:var(--sans); font-size:0.68rem; font-weight:700; letter-spacing:0.15em; text-transform:uppercase; color:var(--green-deep); margin-bottom:1.5rem; text-align:center; }
+    .pv-items { display:flex; flex-direction:column; }
+    .pv-item { display:flex; gap:1rem; align-items:flex-start; padding:14px 0; border-bottom:1px solid var(--border); }
+    .pv-item:last-child { border-bottom:none; }
+    .pv-stage { width:32px; height:32px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:0.72rem; font-weight:700; color:white; flex-shrink:0; margin-top:2px; }
+    .pv-body h6 { font-size:0.88rem; font-weight:700; color:var(--ink); margin-bottom:3px; font-family:var(--sans); }
+    .pv-body p { font-size:0.78rem; color:var(--ink-lt); margin:0; line-height:1.5; }
+    .type3-section { padding:96px 0; background:var(--green-deep); }
+    .type3-section h2 { color:white; margin-bottom:1rem; }
+    .type3-section .page-label { color:var(--orange); }
+    .type3-grid { display:grid; grid-template-columns:1fr 1fr; gap:5rem; align-items:center; }
+    .type3-text p { color:rgba(255,255,255,0.78); margin-bottom:1.2rem; }
+    .type3-points { display:flex; flex-direction:column; gap:1rem; margin-top:2rem; }
+    .type3-point { display:flex; gap:1rem; align-items:flex-start; padding:1rem; background:rgba(255,255,255,0.07); border:1px solid rgba(255,255,255,0.1); border-radius:var(--radius); }
+    .tp-icon { width:36px; height:36px; background:rgba(249,115,22,0.2); border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:1rem; flex-shrink:0; }
+    .tp-body h6 { font-size:0.88rem; font-weight:700; color:white; margin-bottom:2px; font-family:var(--sans); }
+    .tp-body p { font-size:0.8rem; color:rgba(255,255,255,0.68); margin:0; }
+    .type3-stats { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+    .t3-stat { background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.12); border-radius:var(--radius-lg); padding:1.8rem; text-align:center; }
+    .t3-num { font-family:var(--serif); font-size:2.2rem; font-weight:700; color:var(--orange); display:block; line-height:1; margin-bottom:0.5rem; }
+    .t3-label { font-size:0.78rem; color:rgba(255,255,255,0.6); line-height:1.4; }
+    .risks-section { padding:96px 0; background:var(--white); }
+    .risks-header { margin-bottom:3.5rem; }
+    .risks-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.2rem; }
+    .risk-card { background:var(--cream); border:1px solid var(--border); border-radius:var(--radius); padding:1.5rem; transition:all 0.25s; }
+    .risk-card:hover { border-color:var(--green-lt); transform:translateY(-3px); }
+    .risk-icon { font-size:1.5rem; display:block; margin-bottom:0.8rem; }
+    .risk-card h5 { font-size:0.92rem; font-weight:700; color:var(--ink); margin-bottom:0.5rem; font-family:var(--sans); }
+    .risk-card p { font-size:0.8rem; line-height:1.55; margin:0; }
+    .solution-section { padding:96px 0; background:var(--cream); }
+    .solution-grid { display:grid; grid-template-columns:1fr 1fr; gap:5rem; align-items:start; }
+    .solution-text h2 { margin-bottom:1.5rem; }
+    .solution-text p { margin-bottom:1.2rem; }
+    .solution-steps { display:flex; flex-direction:column; gap:1rem; margin-top:2rem; }
+    .solution-step { display:flex; gap:1rem; align-items:flex-start; padding:1.2rem; background:var(--white); border:1px solid var(--border); border-radius:var(--radius); transition:border-color 0.25s; }
+    .solution-step:hover { border-color:var(--green-lt); }
+    .ss-icon { width:40px; height:40px; background:var(--green-mist); border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:1rem; flex-shrink:0; }
+    .ss-body h6 { font-size:0.9rem; font-weight:700; color:var(--ink); margin-bottom:4px; font-family:var(--sans); }
+    .ss-body p { font-size:0.82rem; line-height:1.55; margin:0; }
+    .results-card { background:var(--green-deep); border-radius:var(--radius-lg); padding:2.5rem; }
+    .rc-title { font-family:var(--sans); font-size:0.68rem; font-weight:700; letter-spacing:0.15em; text-transform:uppercase; color:rgba(255,255,255,0.5); margin-bottom:1.5rem; text-align:center; }
+    .rc-items { display:flex; flex-direction:column; gap:1rem; }
+    .rc-item { display:flex; align-items:center; gap:1rem; padding:1rem; background:rgba(255,255,255,0.08); border-radius:var(--radius); }
+    .rc-num { font-family:var(--serif); font-size:1.7rem; font-weight:700; color:var(--orange); flex-shrink:0; min-width:84px; line-height:1; }
+    .rc-label { font-size:0.82rem; color:rgba(255,255,255,0.78); line-height:1.5; }
+    .faq-section { padding:96px 0; background:var(--white); }
+    .faq-header { text-align:center; margin-bottom:3.5rem; }
+    .faq-list { max-width:820px; margin:0 auto; display:flex; flex-direction:column; gap:1rem; }
+    .faq-item { border:1px solid var(--border); border-radius:var(--radius); overflow:hidden; }
+    .faq-question { width:100%; background:none; border:none; padding:1.4rem; text-align:left; display:flex; justify-content:space-between; align-items:center; gap:1rem; cursor:pointer; font-family:var(--sans); font-size:0.95rem; font-weight:700; color:var(--ink); transition:background 0.2s; min-height:56px; }
+    .faq-question:hover { background:var(--cream); }
+    .faq-icon { width:26px; height:26px; background:var(--green-mist); border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:0.75rem; color:var(--green-deep); font-weight:700; flex-shrink:0; transition:transform 0.25s,background 0.25s; }
+    .faq-item.open .faq-icon { transform:rotate(45deg); background:var(--green-deep); color:white; }
+    .faq-answer { max-height:0; overflow:hidden; transition:max-height 0.4s ease; }
+    .faq-item.open .faq-answer { max-height:600px; }
+    .faq-answer-inner { padding:1rem 1.4rem 1.2rem; font-size:0.92rem; color:var(--ink-lt); line-height:1.8; border-top:1px solid var(--border); }
+    .condition-cta { padding:96px 0; background:linear-gradient(135deg,var(--green-deep),var(--green-mid)); text-align:center; position:relative; overflow:hidden; }
+    .condition-cta::before { content:''; position:absolute; top:-80px; right:-80px; width:400px; height:400px; background:rgba(255,255,255,0.04); border-radius:50%; pointer-events:none; }
+    .condition-cta h2 { color:white; max-width:620px; margin:0 auto 1.2rem; }
+    .condition-cta p { color:rgba(255,255,255,0.72); max-width:500px; margin:0 auto 2.5rem; font-size:1.05rem; }
+    .cta-buttons { display:flex; gap:1rem; justify-content:center; flex-wrap:wrap; }
+    .btn-white { display:inline-flex; align-items:center; gap:8px; padding:16px 36px; background:white; color:var(--green-deep); border-radius:100px; font-size:0.95rem; font-weight:700; text-decoration:none; transition:all 0.25s; min-height:52px; }
+    .btn-white:hover { background:var(--green-mist); transform:translateY(-2px); }
+    .btn-outline-white { display:inline-flex; align-items:center; padding:15px 36px; background:transparent; color:white; border:2px solid rgba(255,255,255,0.5); border-radius:100px; font-size:0.95rem; font-weight:700; text-decoration:none; transition:all 0.25s; min-height:52px; }
+    .btn-outline-white:hover { border-color:white; background:rgba(255,255,255,0.1); transform:translateY(-2px); }
+    .other-conditions { padding:80px 0; background:var(--cream); }
+    .other-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:1rem; }
+    .other-card { background:var(--white); border:1px solid var(--border); border-radius:var(--radius); padding:1.2rem; text-align:center; text-decoration:none; transition:all 0.25s; display:block; }
+    .other-card:hover { border-color:var(--green-lt); background:var(--green-mist); transform:translateY(-3px); }
+    .other-card span { font-size:1.4rem; display:block; margin-bottom:0.5rem; }
+    .other-card p { font-size:0.8rem; font-weight:600; color:var(--ink-lt); margin:0; }
+    .footer { background:#0A2E1A; padding:48px 0 24px; }
+    .footer-inner { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1.5rem; padding-bottom:1.5rem; border-bottom:1px solid rgba(255,255,255,0.07); margin-bottom:1.5rem; }
+    .footer-logo { font-family:var(--serif); font-size:1.4rem; font-weight:700; color:white; }
+    .footer-logo span { color:var(--orange); }
+    .footer-links { display:flex; gap:1.2rem; list-style:none; flex-wrap:wrap; }
+    .footer-links a { font-size:0.84rem; color:rgba(255,255,255,0.5); text-decoration:none; transition:color 0.2s; padding:4px 0; }
+    .footer-links a:hover { color:white; }
+    .footer-copy { font-size:0.75rem; color:rgba(255,255,255,0.25); text-align:center; line-height:1.7; }
+    @media(max-width:960px) {
+      .nav-links { display:none !important; }
+      .nav-hamburger { display:flex; }
+      .nav-book-btn { display:none; }
+      .condition-hero-grid,.what-grid,.type3-grid,.solution-grid { grid-template-columns:1fr; gap:2.5rem; }
+      .risks-grid { grid-template-columns:repeat(2,1fr); }
+      .type3-stats { grid-template-columns:1fr 1fr; }
+      .other-grid { grid-template-columns:repeat(2,1fr); }
+      section { padding:64px 0 !important; }
+      .container { padding:0 5% !important; }
+      h1 { font-size:clamp(2rem,8vw,3rem) !important; }
+      h2 { font-size:clamp(1.5rem,6vw,2.2rem) !important; }
+      .hero-stat-cards { flex-direction:row; flex-wrap:wrap; }
+      .hero-stat-card { flex:1 1 calc(50% - 0.5rem); min-width:0; }
+    }
+    @media(max-width:600px) {
+      h1 { font-size:clamp(1.9rem,7.5vw,2.6rem) !important; }
+      h2 { font-size:clamp(1.4rem,6vw,2rem) !important; }
+      .risks-grid { grid-template-columns:1fr; }
+      .other-grid { grid-template-columns:repeat(2,1fr); }
+      .type3-stats { grid-template-columns:1fr 1fr; }
+      .cta-buttons { flex-direction:column; align-items:stretch; }
+      .cta-buttons a { text-align:center; justify-content:center; }
+      .hero-stat-cards { flex-direction:column; }
+      .hero-stat-card { flex:1 1 100%; }
+      .footer-inner { flex-direction:column; align-items:flex-start; }
+      .footer-links { gap:0.8rem; }
+      .nav-logo { font-size:1.3rem !important; }
+      .logo-badge { width:36px !important; height:36px !important; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar" id="mainNav">
+    <div class="container">
+      <a href="index.html" class="nav-logo">
+        <span class="logo-badge"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+            <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+          </svg></span>
+        <span class="logo-text">Nutrivae</span>
+      </a>
+      <button class="nav-hamburger" id="navHamburger" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links">
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="conditions.html" class="active">Conditions</a></li>
+        <li><a href="evidence.html">Evidence</a></li>
+        <li><a href="get-started.html">Get Started</a></li>
+        <li><a href="blog.html">Blog</a></li>
+      </ul>
+      <a href="https://wa.me/256782239258?text=Hello%20Nutrivae%2C%20I%20am%20concerned%20about%20Alzheimer%27s%20risk%20and%20want%20to%20protect%20my%20brain%20health." target="_blank" class="nav-book-btn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+        Protect My Brain
+      </a>
+    </div>
+  </nav>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="about.html">About Us</a>
+    <a href="services.html">Services</a>
+    <a href="conditions.html">Conditions</a>
+    <a href="evidence.html">Evidence</a>
+    <a href="get-started.html">Get Started</a>
+    <a href="blog.html">Blog</a>
+    <a href="https://wa.me/256782239258?text=Hello%20Nutrivae%2C%20I%20am%20concerned%20about%20Alzheimer%27s%20risk%20and%20want%20to%20protect%20my%20brain%20health." target="_blank" class="mobile-wa-btn">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+      Protect My Brain
+    </a>
+  </div>
+
+  <div class="breadcrumb">
+    <div class="container">
+      <div class="breadcrumb-inner">
+        <a href="index.html">Home</a>
+        <span style="color:var(--border)">&rsaquo;</span>
+        <a href="conditions.html">Conditions</a>
+        <span style="color:var(--border)">&rsaquo;</span>
+        <span class="breadcrumb-current">Alzheimer&rsquo;s &amp; Dementia</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="condition-hero">
+    <div class="container">
+      <div class="condition-hero-grid">
+        <div>
+          <span class="page-label">Alzheimer&rsquo;s Disease &amp; Dementia</span>
+          <h1>The damage started<br>20 years ago.<br><em style="color:#047857;">It is not too late to stop it.</em></h1>
+          <p>If you have watched a parent lose their memory &mdash; slowly, then all at once &mdash; you already know the fear. What you may not know is that the metabolic process producing Alzheimer&rsquo;s begins two full decades before a single symptom appears. The plaques form in silence. The neurons starve in silence. And by the time any diagnosis is made, much of the damage is already done.</p>
+          <div class="condition-verdict">
+            <span style="font-size:1.2rem; flex-shrink:0;">&shield;</span>
+            <span class="condition-verdict-text">Nutrivae classification: Preventable &mdash; the metabolic cascade driving Alzheimer&rsquo;s can be interrupted before irreversible neuronal loss occurs</span>
+          </div>
+          <p>Alzheimer&rsquo;s is increasingly understood as insulin resistance in the brain &mdash; neurons that have lost the ability to use glucose for energy, and are quietly dying as a result. The same dietary and metabolic interventions that reverse Type 2 diabetes are proving, in clinical research, to protect and partially restore brain function. The window to act is open. But it will not stay open forever.</p>
+          <div class="urgency-strip">
+            <span style="font-size:1.3rem; flex-shrink:0;">&#8987;</span>
+            <p>Every year of unaddressed insulin resistance is another year of silent, cumulative damage to brain metabolism. The decade you wait is the decade that matters most. This consultation is free. The cost of waiting is not.</p>
+          </div>
+        </div>
+        <div class="hero-stat-cards">
+          <div class="hero-stat-card">
+            <span class="hsc-num">55M</span>
+            <span class="hsc-label">people worldwide currently live with dementia &mdash; a number projected to triple by 2050 as metabolic disease continues spreading unchecked</span>
+          </div>
+          <div class="hero-stat-card">
+            <span class="hsc-num">20 yrs</span>
+            <span class="hsc-label">before any symptom appears &mdash; the metabolic changes that produce Alzheimer&rsquo;s begin silently, two full decades before cognitive decline is noticed</span>
+          </div>
+          <div class="hero-stat-card">
+            <span class="hsc-num">3&times;</span>
+            <span class="hsc-label">higher Alzheimer&rsquo;s risk in people with Type 2 diabetes &mdash; the strongest single modifiable risk factor in the entire evidence base</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="what-section">
+    <div class="container">
+      <div class="what-grid">
+        <div class="what-text">
+          <span class="page-label">What Is Actually Happening</span>
+          <h2>Your brain is not ageing.<br>It is starving.</h2>
+          <p>For most of medical history, Alzheimer&rsquo;s was framed as a mystery &mdash; a cruel lottery of genetics and age that medicine could not predict, prevent, or treat. Patients were told nothing could be done. Families were told to prepare. Research chased a pharmaceutical cure that, after hundreds of failed drug trials and hundreds of billions of dollars, still has not arrived.</p>
+          <p>What the pharmaceutical approach missed is what metabolic researchers have been demonstrating for over a decade: the primary driver of Alzheimer&rsquo;s pathology is not a mysterious protein accumulation. It is an energy crisis. The neurons dying in Alzheimer&rsquo;s are dying because they cannot access the fuel they need. They are insulin-resistant. And insulin resistance is something we know how to address.</p>
+          <div class="what-quote">
+            <p>&ldquo;The brain of an Alzheimer&rsquo;s patient is not broken. It is starving. The neurons exist. Much of the circuitry is intact. What has failed is the metabolic machinery powering them. Restore the fuel supply &mdash; and some of that function can return. This is what the evidence shows. This is what patients are not being told.&rdquo;</p>
+          </div>
+          <p>The term Type 3 Diabetes was coined by researchers who found Alzheimer&rsquo;s brains show the same metabolic pattern as insulin-resistant tissue elsewhere in the body &mdash; impaired glucose uptake, reduced insulin signalling, and cellular energy starvation. The mechanism is the same. And crucially, the dietary interventions that address it are the same.</p>
+        </div>
+        <div class="progression-visual">
+          <div class="pv-title">How Alzheimer&rsquo;s actually develops &mdash; the timeline nobody shows you</div>
+          <div class="pv-items">
+            <div class="pv-item">
+              <div class="pv-stage" style="background:#059669;">1</div>
+              <div class="pv-body">
+                <h6>Years 1&ndash;10 &mdash; Silent insulin resistance builds</h6>
+                <p>Systemic insulin resistance develops in the body. Brain glucose uptake begins declining imperceptibly. No symptoms. No warnings. Standard tests appear completely normal.</p>
+              </div>
+            </div>
+            <div class="pv-item">
+              <div class="pv-stage" style="background:#F59E0B;">2</div>
+              <div class="pv-body">
+                <h6>Years 10&ndash;15 &mdash; Neuronal energy starvation begins</h6>
+                <p>Brain insulin resistance deepens. Neurons begin producing amyloid beta as a stress response. Tau proteins start misfolding. Glymphatic clearance during sleep becomes impaired.</p>
+              </div>
+            </div>
+            <div class="pv-item">
+              <div class="pv-stage" style="background:#EF4444;">3</div>
+              <div class="pv-body">
+                <h6>Years 15&ndash;20 &mdash; Plaques accumulate silently</h6>
+                <p>Amyloid plaques and tau tangles accumulate. Neuroinflammation accelerates damage. Synaptic connections weaken. Still no symptoms visible to the patient or their doctor.</p>
+              </div>
+            </div>
+            <div class="pv-item">
+              <div class="pv-stage" style="background:#7C3AED;">4</div>
+              <div class="pv-body">
+                <h6>Year 20+ &mdash; Symptoms finally surface</h6>
+                <p>Memory lapses. Word-finding difficulty. Confusion. By the time any diagnosis is confirmed, decades of silent, cumulative damage have already occurred. This is why acting early is everything.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="type3-section">
+    <div class="container">
+      <div class="type3-grid">
+        <div class="type3-text">
+          <span class="page-label">Type 3 Diabetes &mdash; The Brain Connection</span>
+          <h2 style="color:white;">What if everything you feared<br><em style="color:#D1FAE5;">was actually preventable?</em></h2>
+          <p>Researchers studying Alzheimer&rsquo;s brains made a discovery that changed the field: the neurons dying in Alzheimer&rsquo;s are not simply old and failing. They are insulin-resistant. They have lost the molecular machinery to respond to insulin&rsquo;s signal &mdash; and as a result, cannot take up the glucose they need to function and survive.</p>
+          <p>But here is what makes this so significant: ketones &mdash; the alternative fuel produced during fasting and low-carbohydrate eating &mdash; do not require insulin to enter neurons. Even the most insulin-resistant brain cell can still use ketones. Providing the brain with a ketone-based energy supply bypasses the metabolic block entirely. Energy-starved neurons receive fuel they can actually use.</p>
+          <p>This is not theoretical. Multiple clinical trials now demonstrate measurable cognitive improvement in early-stage Alzheimer&rsquo;s patients following ketogenic dietary protocols. For those not yet symptomatic, the preventive potential is even greater. The window is open. The question is whether you will act while it is.</p>
+          <div class="type3-points">
+            <div class="type3-point">
+              <div class="tp-icon">&#129514;</div>
+              <div class="tp-body">
+                <h6>Amyloid plaques form from energy-stressed neurons</h6>
+                <p>Metabolically starved neurons produce excess amyloid beta as a distress signal &mdash; accumulating into the plaques characteristic of Alzheimer&rsquo;s pathology. Restore energy; reduce the stress.</p>
+              </div>
+            </div>
+            <div class="type3-point">
+              <div class="tp-icon">&#128267;</div>
+              <div class="tp-body">
+                <h6>Ketones bypass insulin resistance &mdash; reaching every neuron</h6>
+                <p>Unlike glucose, ketones enter brain cells without insulin signalling. Even severely insulin-resistant neurons can receive life-sustaining energy through this alternative route.</p>
+              </div>
+            </div>
+            <div class="type3-point">
+              <div class="tp-icon">&#9876;</div>
+              <div class="tp-body">
+                <h6>Early metabolic intervention stops the cascade before it starts</h6>
+                <p>Addressing systemic insulin resistance before it reaches the brain is the most powerful preventive action available &mdash; and it is available to you right now.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="type3-stats">
+          <div class="t3-stat"><span class="t3-num">3&times;</span><span class="t3-label">higher Alzheimer&rsquo;s risk in Type 2 diabetics &mdash; the most powerful modifiable risk factor in the entire evidence base</span></div>
+          <div class="t3-stat"><span class="t3-num">65%</span><span class="t3-label">of Alzheimer&rsquo;s patients show measurable brain insulin resistance. This is not coincidence. It is mechanism.</span></div>
+          <div class="t3-stat"><span class="t3-num">Preserved</span><span class="t3-label">ketone uptake in Alzheimer&rsquo;s brains &mdash; even when glucose uptake is severely impaired. This is the metabolic key.</span></div>
+          <div class="t3-stat"><span class="t3-num">MCT</span><span class="t3-label">medium-chain triglyceride supplementation rapidly raises ketone levels &mdash; showing measurable cognitive improvement in early Alzheimer&rsquo;s clinical trials</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="risks-section">
+    <div class="container">
+      <div class="risks-header">
+        <span class="page-label">What You Can Actually Change</span>
+        <h2>The Alzheimer&rsquo;s risk factors<br>medicine forgets to mention</h2>
+        <p style="max-width:620px; margin-top:0.8rem; color:var(--ink-lt);">Genetics matters &mdash; but it is not destiny. The majority of Alzheimer&rsquo;s risk is metabolic and modifiable. Every one of these factors responds directly to correcting insulin resistance and restoring metabolic health.</p>
+      </div>
+      <div class="risks-grid">
+        <div class="risk-card"><span class="risk-icon">&#129656;</span><h5>Insulin Resistance &amp; Type 2 Diabetes</h5><p>The strongest modifiable Alzheimer&rsquo;s risk factor. Systemic insulin resistance precedes and directly produces brain insulin resistance. Correcting it is primary prevention of cognitive decline &mdash; full stop.</p></div>
+        <div class="risk-card"><span class="risk-icon">&#9878;&#65039;</span><h5>Obesity &amp; Visceral Fat</h5><p>Visceral fat produces inflammatory cytokines that cross the blood-brain barrier and damage neural tissue directly. Metabolic weight loss is among the most powerful brain-protective interventions available.</p></div>
+        <div class="risk-card"><span class="risk-icon">&#10084;&#65039;</span><h5>Cardiovascular Disease</h5><p>Vascular damage from metabolic syndrome impairs blood flow to the brain &mdash; accelerating both vascular dementia and Alzheimer&rsquo;s progression through oxygen and nutrient deprivation to neural tissue.</p></div>
+        <div class="risk-card"><span class="risk-icon">&#128564;</span><h5>Chronic Poor Sleep</h5><p>During deep sleep, the brain&rsquo;s glymphatic system flushes amyloid beta and tau proteins. Chronic poor sleep &mdash; often driven by metabolic dysfunction &mdash; allows toxic proteins to accumulate unchecked, year after year.</p></div>
+        <div class="risk-card"><span class="risk-icon">&#128293;</span><h5>Chronic Systemic Inflammation</h5><p>Neuroinflammation dramatically accelerates Alzheimer&rsquo;s pathology. It is driven by the same systemic inflammatory processes producing metabolic syndrome, fatty liver, and joint disease. One root. Many symptoms.</p></div>
+        <div class="risk-card"><span class="risk-icon">&#129516;</span><h5>Mitochondrial Dysfunction</h5><p>The neurons most vulnerable in Alzheimer&rsquo;s have the highest energy demands &mdash; and the greatest dependence on healthy mitochondrial function. Metabolic intervention protects mitochondrial integrity directly.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="solution-section">
+    <div class="container">
+      <div class="solution-grid">
+        <div class="solution-text">
+          <span class="page-label">The Nutrivae Approach</span>
+          <h2>We do not wait for symptoms.<br>We act on the cause &mdash; now.</h2>
+          <p>Our approach to Alzheimer&rsquo;s is entirely preventive and metabolic &mdash; targeting the insulin resistance, mitochondrial dysfunction, chronic inflammation, and sleep impairment that collectively build toward neurodegeneration over decades. We are not offering a cure for advanced Alzheimer&rsquo;s. We are offering the most evidence-based early-intervention and prevention strategy currently available &mdash; delivered before it is too late to matter.</p>
+          <p>The most compelling development in brain health research right now is the therapeutic power of nutritional ketosis. When the brain receives ketones &mdash; through low-carbohydrate nutrition or therapeutic fasting &mdash; it gains an energy source that requires no insulin whatsoever. Patients in early stages of Alzheimer&rsquo;s have shown measurable cognitive improvement through this approach. For those not yet symptomatic, the preventive potential is extraordinary.</p>
+          <div class="solution-steps">
+            <div class="solution-step">
+              <div class="ss-icon">&#129656;</div>
+              <div class="ss-body">
+                <h6>Step 1 &mdash; Reverse systemic insulin resistance before it reaches your brain</h6>
+                <p>The earlier you correct insulin resistance in the body, the less likely it is to progress to brain-specific insulin resistance. This single intervention reduces Alzheimer&rsquo;s risk more than any drug yet tested.</p>
+              </div>
+            </div>
+            <div class="solution-step">
+              <div class="ss-icon">&#128267;</div>
+              <div class="ss-body">
+                <h6>Step 2 &mdash; Supply your brain with fuel it can actually use</h6>
+                <p>A ketogenic dietary approach and strategic fasting raise circulating ketone levels &mdash; delivering insulin-independent energy directly to neurons. Even insulin-resistant brain cells can still access this fuel.</p>
+              </div>
+            </div>
+            <div class="solution-step">
+              <div class="ss-icon">&#128293;</div>
+              <div class="ss-body">
+                <h6>Step 3 &mdash; Extinguish the neuroinflammation accelerating decline</h6>
+                <p>Anti-inflammatory metabolic intervention reduces both systemic and neurological inflammation &mdash; the same inflammation driving amyloid accumulation, tau pathology, and accelerated neuronal death.</p>
+              </div>
+            </div>
+            <div class="solution-step">
+              <div class="ss-icon">&#128564;</div>
+              <div class="ss-body">
+                <h6>Step 4 &mdash; Restore the deep sleep that clears your brain every night</h6>
+                <p>Improving sleep architecture through metabolic correction maximises glymphatic clearance of toxic proteins during deep sleep &mdash; your brain&rsquo;s primary self-cleaning mechanism, and one that cannot be replaced.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="results-card">
+          <div class="rc-title">What patients experience with Nutrivae</div>
+          <div class="rc-items">
+            <div class="rc-item"><span class="rc-num">2&ndash;4 wks</span><span class="rc-label">Initial improvements in mental clarity, focus, and cognitive energy as ketones begin reaching insulin-starved brain cells</span></div>
+            <div class="rc-item"><span class="rc-num">1&ndash;3 mo</span><span class="rc-label">Measurable improvements in memory, word-finding, and processing speed in early cognitive decline patients on structured ketogenic protocols</span></div>
+            <div class="rc-item"><span class="rc-num">Prevention</span><span class="rc-label">Addressing insulin resistance decades before symptoms appear is the most powerful Alzheimer&rsquo;s prevention strategy the evidence currently supports</span></div>
+            <div class="rc-item"><span class="rc-num">Family</span><span class="rc-label">If a parent has Alzheimer&rsquo;s, your metabolic health is your most critical modifiable risk factor. Act now &mdash; the window is open</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="faq-section">
+    <div class="container">
+      <div class="faq-header">
+        <span class="page-label">Questions &amp; Answers</span>
+        <h2>The questions you need answered</h2>
+        <p style="max-width:540px;margin:0.8rem auto 0;">The ones rarely asked &mdash; and almost never answered &mdash; in a standard medical appointment.</p>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">Can Alzheimer&rsquo;s really be prevented through diet?<span class="faq-icon">+</span></button>
+          <div class="faq-answer"><div class="faq-answer-inner">The evidence increasingly says yes &mdash; particularly for the large proportion of Alzheimer&rsquo;s cases driven by metabolic dysfunction rather than rare genetic mutations. Studies consistently show that Type 2 diabetes triples risk; that obesity and insulin resistance in midlife strongly predict late-life cognitive decline; and that metabolic interventions produce measurable improvements in early Alzheimer&rsquo;s patients. Prevention through addressing metabolic risk factors decades before symptoms appear is not alternative medicine. It is the most evidence-based strategy currently available &mdash; and the one most doctors are not yet offering their patients.</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">My parent has Alzheimer&rsquo;s. Does this mean I will get it?<span class="faq-icon">+</span></button>
+          <div class="faq-answer"><div class="faq-answer-inner">Having a first-degree relative with Alzheimer&rsquo;s increases your risk &mdash; but it absolutely does not make it inevitable. The majority of Alzheimer&rsquo;s cases do not arise from deterministic genetic mutations. They arise from the interaction of genetic susceptibility with metabolic risk factors &mdash; nearly all of which are modifiable. If a parent has Alzheimer&rsquo;s, your most urgent action is to optimise your metabolic health now: correct insulin resistance, address visceral fat, prioritise deep sleep, and reduce chronic inflammation. These interventions directly target the most significant modifiable risk factors. This is the most important thing you can do &mdash; and you can start today.</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">What is the APOE4 gene &mdash; and does diet specifically help carriers?<span class="faq-icon">+</span></button>
+          <div class="faq-answer"><div class="faq-answer-inner">APOE4 is the strongest genetic risk factor for late-onset Alzheimer&rsquo;s &mdash; carrying one copy approximately triples risk; two copies increases it substantially further. Critically, APOE4 carriers appear to have a particularly impaired ability to use glucose in the brain &mdash; making them more vulnerable to brain energy starvation and more responsive to ketone-based nutritional interventions. Research suggests ketogenic dietary approaches may be especially beneficial for APOE4 carriers precisely because they bypass the glucose metabolism impairment the gene produces. If you carry APOE4, a metabolic approach to brain protection is not optional &mdash; it is the most targeted preventive strategy available to you.</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">Can ketones really help a brain already showing Alzheimer&rsquo;s symptoms?<span class="faq-icon">+</span></button>
+          <div class="faq-answer"><div class="faq-answer-inner">This is one of the most promising areas in current Alzheimer&rsquo;s research &mdash; and the results are striking. Multiple clinical trials demonstrate that ketone supplementation through MCT oil or ketogenic dietary protocols produces measurable cognitive improvement in early to moderate Alzheimer&rsquo;s patients. The mechanism is clear: insulin-resistant neurons cannot use glucose &mdash; but ketone uptake in the brain is preserved even in Alzheimer&rsquo;s. Supplying ketones bypasses the insulin resistance and gives energy-starved neurons an alternative fuel they can still use. Results are most significant in earlier-stage patients where greater neuronal function remains. This is precisely why the conversation needs to happen sooner, not later.</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">At what age should I seriously start protecting my brain?<span class="faq-icon">+</span></button>
+          <div class="faq-answer"><div class="faq-answer-inner">If the damaging metabolic processes begin 20 years before symptoms &mdash; which the research clearly and consistently shows &mdash; then for most patients, those processes are already underway in their 40s, or even their 30s. There is no safe age to delay this. The best time to address metabolic brain health is right now &mdash; whatever your age. The younger you are when you correct insulin resistance and chronic inflammation, the more neuronal tissue you protect. Brain health is not a concern for later in life. It is a direct consequence of metabolic choices made throughout life. The choice you make today will determine the mind you have in your 70s and 80s.</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="condition-cta">
+    <div class="container">
+      <span class="page-label" style="color:var(--orange);display:block;text-align:center;margin-bottom:1rem;">The Window Is Open. Act Now.</span>
+      <h2>Your brain is making decisions<br><em style="font-style:italic;color:#D1FAE5;">your future self cannot undo.</em></h2>
+      <p>Book your free 15-minute discovery call. We will map your current metabolic brain health picture &mdash; including the risk factors most likely shaping your future cognitive trajectory &mdash; and build a personalised protocol to protect what matters most. It is free. It is fifteen minutes. And for some people, it is the most important call they will ever make.</p>
+      <div class="cta-buttons">
+        <a href="https://wa.me/256782239258?text=Hello%20Nutrivae%2C%20I%20am%20concerned%20about%20Alzheimer%27s%20risk%20and%20want%20to%20protect%20my%20brain%20health." target="_blank" class="btn-white">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="#047857"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+          Protect My Brain &mdash; Free Consultation
+        </a>
+        <a href="conditions.html" class="btn-outline-white">View All Conditions &rarr;</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="other-conditions">
+    <div class="container">
+      <h3 style="text-align:center;margin-bottom:2rem;font-family:var(--serif);">Other conditions we treat</h3>
+      <div class="other-grid">
+        <a href="diabetes.html" class="other-card"><span>&#129656;</span><p>Type 2 Diabetes</p></a>
+        <a href="obesity.html" class="other-card"><span>&#9878;&#65039;</span><p>Obesity &amp; Weight Gain</p></a>
+        <a href="hypertension.html" class="other-card"><span>&#10084;&#65039;</span><p>High Blood Pressure</p></a>
+        <a href="fatty-liver.html" class="other-card"><span>&#129761;</span><p>Fatty Liver Disease</p></a>
+        <a href="metabolic-syndrome.html" class="other-card"><span>&#127756;</span><p>Metabolic Syndrome</p></a>
+        <a href="fatigue.html" class="other-card"><span>&#128267;</span><p>Chronic Fatigue</p></a>
+        <a href="cholesterol.html" class="other-card"><span>&#128138;</span><p>High Cholesterol</p></a>
+        <a href="depression.html" class="other-card"><span>&#127769;</span><p>Depression &amp; Anxiety</p></a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-logo">Nutri<span>vae</span></div>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="conditions.html">Conditions</a></li>
+          <li><a href="get-started.html">Get Started</a></li>
+        </ul>
+      </div>
+      <p class="footer-copy">&copy; 2025 Nutrivae &middot; Kampala, Uganda &middot; Serving patients worldwide &middot; Educational purposes only &mdash; always consult a qualified healthcare professional.</p>
+    </div>
+  </footer>
+
+  <script>
+    const nav = document.getElementById('mainNav');
+    window.addEventListener('scroll', () => { nav.classList.toggle('scrolled', window.scrollY > 50); }, { passive: true });
+    function toggleFaq(button) {
+      const item = button.parentElement;
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+      if (!isOpen) item.classList.add('open');
+    }
+    const hamburger = document.getElementById('navHamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+    hamburger.addEventListener('click', () => { hamburger.classList.toggle('open'); mobileMenu.classList.toggle('open'); });
+    mobileMenu.querySelectorAll('a').forEach(link => { link.addEventListener('click', () => { hamburger.classList.remove('open'); mobileMenu.classList.remove('open'); }); });
+    window.addEventListener('scroll', () => { hamburger.classList.remove('open'); mobileMenu.classList.remove('open'); }, { passive: true });
+  </script>
+</body>
+</html>

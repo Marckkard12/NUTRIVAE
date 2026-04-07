@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sleep Disorders — Stop Surviving on Bad Sleep | Nutrivae</title>
+  <meta name="description" content="Every night you spend exhausted, wired, or waking at 3am is another night your body is breaking down. Nutrivae finds the metabolic root of your sleep disorder — and fixes it. Book a free call today.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    :root {
+      --green-deep:#047857; --green-mid:#059669; --green-lt:#10B981;
+      --green-mist:#D1FAE5; --orange:#F97316; --orange-pale:#FFEDD5;
+      --cream:#F0FFF4; --white:#FFFFFF; --ink:#0D1F11; --ink-lt:#2C6E49;
+      --border:rgba(4,120,87,0.12); --shadow:0 4px 24px rgba(13,31,17,0.08);
+      --shadow-lg:0 12px 48px rgba(13,31,17,0.12);
+      --serif:'Cormorant Garamond',Georgia,serif;
+      --sans:'Plus Jakarta Sans',system-ui,sans-serif;
+      --radius:12px; --radius-lg:24px;
+      --forest:linear-gradient(135deg,#059669 0%,#047857 35%,#034D37 65%,#022C20 100%);
+    }
+    html { scroll-behavior:smooth; }
+    body { background:var(--cream); color:var(--ink); font-family:var(--sans); line-height:1.7; overflow-x:hidden; }
+    h1,h2,h3,h4 { font-family:var(--serif); line-height:1.15; color:var(--ink); }
+    h1 { font-size:clamp(2.4rem,5vw,4rem); font-weight:700; letter-spacing:-0.025em; }
+    h2 { font-size:clamp(1.7rem,3vw,2.6rem); font-weight:700; letter-spacing:-0.02em; }
+    h3 { font-size:clamp(1.2rem,2.5vw,1.9rem); font-weight:700; }
+    p  { color:var(--ink-lt); line-height:1.8; font-size:1rem; }
+    a  { text-decoration:none; }
+    .container { max-width:1200px; margin:0 auto; padding:0 4%; }
+    .page-label { display:inline-block; font-size:0.72rem; font-weight:700; letter-spacing:0.2em; text-transform:uppercase; color:var(--orange); margin-bottom:1rem; }
+
+    /* ── NAV ── */
+    .navbar { position:fixed; top:0; left:0; right:0; z-index:999; height:80px; display:flex; align-items:center; background:rgba(240,255,244,0.96); backdrop-filter:blur(18px); border-bottom:1px solid var(--border); transition:box-shadow 0.3s; }
+    .navbar.scrolled { box-shadow:0 4px 24px rgba(13,31,17,0.08); }
+    .navbar .container { width:100%; display:flex; align-items:center; justify-content:space-between; gap:2rem; }
+    .nav-logo { font-family:var(--serif); font-size:1.65rem; font-weight:700; display:flex; align-items:center; gap:10px; text-decoration:none; flex-shrink:0; }
+    .logo-badge { width:44px; height:44px; background:var(--green-deep); border-radius:12px; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0; }
+    .logo-text { background:linear-gradient(to right,#022C20 0%,#034D37 20%,#047857 40%,#F59E0B 65%,#F97316 85%,#F97316 100%); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; display:inline-block; font-weight:800; font-style:normal; padding-left:10px; padding-right:4px; }
+    .nav-links { flex:1; display:flex; justify-content:center; align-items:center; gap:0.2rem; list-style:none; padding:0; margin:0; white-space:nowrap; }
+    .nav-links a { font-size:0.9rem; font-weight:700; padding:8px 12px; border-radius:10px; transition:all 0.2s; background:linear-gradient(to right,#022C20,#047857,#10B981); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; text-decoration:underline; text-decoration-color:#047857; text-underline-offset:3px; display:inline-block; }
+    .nav-links a:hover,.nav-links a.active { background:var(--green-mist); -webkit-text-fill-color:var(--green-deep); }
+    .nav-book-btn { display:inline-flex; align-items:center; gap:6px; font-size:0.88rem; font-weight:700; padding:10px 20px; background:linear-gradient(135deg,#059669 0%,#047857 50%,#034D37 100%); color:white; border-radius:100px; text-decoration:none; white-space:nowrap; transition:all 0.25s; box-shadow:0 4px 16px rgba(4,120,87,0.3); }
+    .nav-book-btn:hover { transform:translateY(-2px); box-shadow:0 8px 24px rgba(4,120,87,0.4); }
+
+    /* ── HAMBURGER ── */
+    .nav-hamburger { display:none; flex-direction:column; gap:5px; cursor:pointer; padding:8px; border:none; background:transparent; flex-shrink:0; }
+    .nav-hamburger span { display:block; width:24px; height:2px; background:var(--green-deep); border-radius:2px; transition:all 0.3s ease; }
+    .nav-hamburger.open span:nth-child(1) { transform:translateY(7px) rotate(45deg); }
+    .nav-hamburger.open span:nth-child(2) { opacity:0; }
+    .nav-hamburger.open span:nth-child(3) { transform:translateY(-7px) rotate(-45deg); }
+    .mobile-menu { display:none; position:fixed; top:80px; left:0; right:0; background:rgba(240,255,244,0.98); backdrop-filter:blur(20px); border-bottom:1px solid var(--border); padding:1.5rem; z-index:998; flex-direction:column; gap:0.5rem; box-shadow:0 8px 32px rgba(13,31,17,0.12); }
+    .mobile-menu.open { display:flex; }
+    .mobile-menu a { display:block; padding:12px 16px; font-size:1rem; font-weight:700; color:var(--green-deep); border-radius:var(--radius); transition:background 0.2s; text-decoration:none; -webkit-text-fill-color:var(--green-deep); }
+    .mobile-menu a:hover,.mobile-menu a.active { background:var(--green-mist); }
+    .mobile-menu .mobile-wa-btn { display:flex; align-items:center; justify-content:center; gap:8px; padding:14px; background:linear-gradient(135deg,#059669 0%,#047857 50%,#034d37 100%); color:white; border-radius:100px; font-size:0.92rem; font-weight:700; margin-top:0.5rem; -webkit-text-fill-color:white; text-decoration:none; }
+
+    /* ── BREADCRUMB ── */
+    .breadcrumb { padding:80px 0 0; background:var(--white); }
+    .breadcrumb-inner { display:flex; align-items:center; gap:8px; font-size:0.8rem; color:var(--ink-lt); padding:16px 0; border-bottom:1px solid var(--border); flex-wrap:wrap; }
+    .breadcrumb-inner a { color:var(--green-deep); text-decoration:none; font-weight:600; }
+    .breadcrumb-inner a:hover { color:var(--orange); }
+    .breadcrumb-current { font-weight:600; color:var(--ink); }
+
+    /* ── HERO ── */
+    .condition-hero { padding:52px 0 80px; background:var(--white); position:relative; overflow:hidden; }
+    .condition-hero::before { content:''; position:absolute; top:-80px; right:-80px; width:400px; height:400px; background:radial-gradient(circle,var(--green-mist),transparent 65%); border-radius:50%; opacity:0.4; pointer-events:none; }
+    .condition-hero-grid { display:grid; grid-template-columns:1.2fr 1fr; gap:5rem; align-items:center; position:relative; z-index:1; }
+    .condition-hero h1 { margin-bottom:1.2rem; }
+    .condition-hero p { font-size:1.05rem; margin-bottom:1.2rem; }
+    .urgency-badge { display:inline-flex; align-items:center; gap:8px; background:#FEF3C7; border:1px solid #F59E0B; border-radius:var(--radius); padding:10px 16px; margin:1.2rem 0; }
+    .urgency-badge-text { font-size:0.88rem; font-weight:700; color:#92400E; }
+    .condition-verdict { display:flex; align-items:center; gap:10px; padding:12px 18px; background:var(--green-mist); border:1px solid rgba(4,120,87,0.2); border-radius:var(--radius); margin:1.2rem 0; }
+    .condition-verdict-text { font-size:0.9rem; font-weight:700; color:var(--green-deep); }
+    .hero-cta-wrap { display:flex; gap:1rem; flex-wrap:wrap; margin-top:1.8rem; }
+    .btn-primary { display:inline-flex; align-items:center; gap:8px; padding:14px 28px; background:var(--green-deep); color:white; border-radius:100px; font-size:0.92rem; font-weight:700; transition:all 0.25s; }
+    .btn-primary:hover { background:var(--green-mid); transform:translateY(-2px); box-shadow:0 8px 24px rgba(4,120,87,0.35); }
+    .btn-ghost { display:inline-flex; align-items:center; gap:8px; padding:13px 28px; background:transparent; color:var(--green-deep); border:2px solid var(--green-deep); border-radius:100px; font-size:0.92rem; font-weight:700; transition:all 0.25s; }
+    .btn-ghost:hover { background:var(--green-deep); color:white; transform:translateY(-2px); }
+    .hero-stat-cards { display:flex; flex-direction:column; gap:1rem; }
+    .hero-stat-card { background:var(--cream); border:1px solid var(--border); border-radius:var(--radius); padding:1.2rem 1.5rem; display:flex; align-items:center; gap:1rem; transition:all 0.25s; }
+    .hero-stat-card:hover { background:white; box-shadow:var(--shadow); }
+    .hsc-num { font-family:var(--serif); font-size:2rem; font-weight:700; color:var(--green-deep); line-height:1; flex-shrink:0; min-width:70px; }
+    .hsc-label { font-size:0.82rem; color:var(--ink-lt); line-height:1.5; }
+
+    /* ── PAIN SECTION ── */
+    .pain-section { padding:80px 0; background:linear-gradient(135deg,#022C20,#034D37); }
+    .pain-header { text-align:center; max-width:720px; margin:0 auto 3.5rem; }
+    .pain-header h2 { color:white; margin-bottom:1rem; }
+    .pain-header p { color:rgba(255,255,255,0.72); font-size:1.05rem; }
+    .pain-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.2rem; }
+    .pain-card { background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.1); border-radius:var(--radius-lg); padding:1.8rem; transition:background 0.25s; }
+    .pain-card:hover { background:rgba(255,255,255,0.1); }
+    .pain-icon { font-size:1.8rem; display:block; margin-bottom:1rem; }
+    .pain-card h5 { font-size:0.95rem; font-weight:700; color:white; margin-bottom:0.5rem; font-family:var(--sans); }
+    .pain-card p { font-size:0.82rem; color:rgba(255,255,255,0.65); line-height:1.6; margin:0; }
+    .pain-cta-bar { text-align:center; margin-top:3rem; }
+    .pain-cta-bar p { color:rgba(255,255,255,0.6); font-size:0.9rem; margin-bottom:1.2rem; }
+
+    /* ── WHAT IS IT ── */
+    .what-section { padding:96px 0; background:var(--cream); }
+    .what-grid { display:grid; grid-template-columns:1fr 1fr; gap:5rem; align-items:start; }
+    .what-text h2 { margin-bottom:1.2rem; }
+    .what-text p  { margin-bottom:1.2rem; }
+    .what-quote { border-left:4px solid var(--orange); padding:1.2rem 1.5rem; background:var(--orange-pale); border-radius:0 var(--radius) var(--radius) 0; margin:1.8rem 0; }
+    .what-quote p { font-family:var(--serif); font-size:1.1rem; font-style:italic; color:var(--ink); margin:0; line-height:1.6; }
+    .sleep-visual { background:var(--white); border:1px solid var(--border); border-radius:var(--radius-lg); padding:2rem; box-shadow:var(--shadow); }
+    .slv-title { font-family:var(--sans); font-size:0.68rem; font-weight:700; letter-spacing:0.15em; text-transform:uppercase; color:var(--green-deep); margin-bottom:1.5rem; text-align:center; }
+    .slv-items { display:flex; flex-direction:column; gap:0.8rem; }
+    .slv-item { padding:1rem 1.2rem; border-radius:var(--radius); border:1px solid var(--border); display:flex; align-items:flex-start; gap:0.8rem; }
+    .slv-icon { font-size:1.2rem; flex-shrink:0; margin-top:2px; }
+    .slv-item h6 { font-size:0.85rem; font-weight:700; color:var(--ink); margin-bottom:2px; font-family:var(--sans); }
+    .slv-item p  { font-size:0.78rem; color:var(--ink-lt); line-height:1.5; margin:0; }
+    .slv-item.affected { background:rgba(239,68,68,0.05); border-color:rgba(239,68,68,0.2); }
+    .slv-item.protected { background:var(--green-mist); border-color:rgba(4,120,87,0.2); }
+
+    /* ── METABOLIC DRIVERS ── */
+    .drivers-section { padding:96px 0; background:var(--green-deep); }
+    .drivers-section h2 { color:white; margin-bottom:1rem; }
+    .drivers-grid { display:grid; grid-template-columns:1fr 1fr; gap:5rem; align-items:center; }
+    .drivers-text p { color:rgba(255,255,255,0.75); margin-bottom:1.2rem; }
+    .drivers-points { display:flex; flex-direction:column; gap:1rem; margin-top:2rem; }
+    .driver-point { display:flex; gap:1rem; align-items:flex-start; padding:1rem; background:rgba(255,255,255,0.07); border:1px solid rgba(255,255,255,0.1); border-radius:var(--radius); }
+    .dp-icon { width:36px; height:36px; background:rgba(249,115,22,0.2); border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:1rem; flex-shrink:0; }
+    .dp-body h6 { font-size:0.88rem; font-weight:700; color:white; margin-bottom:2px; font-family:var(--sans); }
+    .dp-body p  { font-size:0.8rem; color:rgba(255,255,255,0.65); margin:0; }
+    .drivers-stats { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+    .ds-stat { background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.12); border-radius:var(--radius-lg); padding:1.8rem; text-align:center; }
+    .ds-num { font-family:var(--serif); font-size:2.2rem; font-weight:700; color:var(--orange); display:block; line-height:1; margin-bottom:0.5rem; }
+    .ds-label { font-size:0.8rem; color:rgba(255,255,255,0.6); line-height:1.4; }
+
+    /* ── CONSEQUENCES ── */
+    .consequences-section { padding:96px 0; background:var(--white); }
+    .consequences-header { margin-bottom:3.5rem; }
+    .consequences-header h2 { margin-bottom:1rem; }
+    .consequences-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.2rem; }
+    .consequence-card { background:var(--cream); border:1px solid var(--border); border-radius:var(--radius); padding:1.5rem; transition:all 0.25s; }
+    .consequence-card:hover { border-color:rgba(239,68,68,0.4); background:#FFF5F5; transform:translateY(-3px); }
+    .consequence-icon { font-size:1.5rem; display:block; margin-bottom:0.8rem; }
+    .consequence-card h5 { font-size:0.92rem; font-weight:700; color:var(--ink); margin-bottom:0.4rem; font-family:var(--sans); }
+    .consequence-card p { font-size:0.8rem; line-height:1.6; margin:0; }
+    .consequences-warning { margin-top:2.5rem; background:#FEF3C7; border:1px solid #F59E0B; border-radius:var(--radius); padding:1.2rem 1.5rem; display:flex; align-items:flex-start; gap:12px; }
+    .consequences-warning p { color:#92400E; font-size:0.88rem; font-weight:600; margin:0; }
+
+    /* ── SOLUTION ── */
+    .solution-section { padding:96px 0; background:var(--cream); }
+    .solution-grid { display:grid; grid-template-columns:1fr 1fr; gap:5rem; align-items:start; }
+    .solution-text h2 { margin-bottom:1.2rem; }
+    .solution-text p  { margin-bottom:1.2rem; }
+    .solution-steps { display:flex; flex-direction:column; gap:1rem; margin-top:1.5rem; }
+    .solution-step { display:flex; gap:1rem; align-items:flex-start; padding:1.2rem; background:var(--white); border:1px solid var(--border); border-radius:var(--radius); transition:border-color 0.25s; }
+    .solution-step:hover { border-color:var(--green-lt); }
+    .ss-icon { width:40px; height:40px; background:var(--green-mist); border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:1rem; flex-shrink:0; }
+    .ss-body h6 { font-size:0.9rem; font-weight:700; color:var(--ink); margin-bottom:3px; font-family:var(--sans); }
+    .ss-body p  { font-size:0.82rem; line-height:1.55; margin:0; }
+    .results-card { background:var(--green-deep); border-radius:var(--radius-lg); padding:2.5rem; }
+    .rc-title { font-family:var(--sans); font-size:0.68rem; font-weight:700; letter-spacing:0.15em; text-transform:uppercase; color:rgba(255,255,255,0.5); margin-bottom:1.5rem; text-align:center; }
+    .rc-items { display:flex; flex-direction:column; gap:1rem; }
+    .rc-item { display:flex; align-items:center; gap:1rem; padding:1rem; background:rgba(255,255,255,0.08); border-radius:var(--radius); }
+    .rc-num { font-family:var(--serif); font-size:1.8rem; font-weight:700; color:var(--orange); flex-shrink:0; min-width:80px; line-height:1; }
+    .rc-label { font-size:0.82rem; color:rgba(255,255,255,0.75); line-height:1.5; }
+
+    /* ── TESTIMONIAL STRIP ── */
+    .testimonial-strip { padding:80px 0; background:var(--white); }
+    .ts-header { text-align:center; margin-bottom:3rem; }
+    .ts-header h2 { margin-bottom:0.8rem; }
+    .ts-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.5rem; }
+    .ts-card { background:var(--cream); border:1px solid var(--border); border-radius:var(--radius-lg); padding:2rem; display:flex; flex-direction:column; position:relative; overflow:hidden; transition:all 0.3s; }
+    .ts-card::before { content:'"'; position:absolute; top:-10px; right:14px; font-family:var(--serif); font-size:6rem; color:rgba(4,120,87,0.07); line-height:1; pointer-events:none; }
+    .ts-card:hover { transform:translateY(-6px); box-shadow:var(--shadow-lg); border-color:var(--green-lt); }
+    .ts-stars { color:#F59E0B; font-size:0.82rem; margin-bottom:0.8rem; letter-spacing:2px; }
+    .ts-quote { font-size:0.88rem; color:var(--ink-lt); line-height:1.75; flex:1; font-style:italic; margin-bottom:1.2rem; }
+    .ts-result { display:flex; align-items:center; gap:8px; padding:0.7rem 1rem; background:var(--green-mist); border-radius:var(--radius); margin-bottom:1.2rem; }
+    .ts-result-text { font-size:0.78rem; font-weight:700; color:var(--green-deep); }
+    .ts-author { display:flex; align-items:center; gap:10px; padding-top:1rem; border-top:1px solid var(--border); }
+    .ts-avatar { width:38px; height:38px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-family:var(--serif); font-size:0.95rem; font-weight:700; color:white; flex-shrink:0; }
+    .ts-name { font-size:0.88rem; font-weight:700; color:var(--ink); }
+    .ts-meta { font-size:0.75rem; color:var(--ink-lt); }
+
+    /* ── FAQ ── */
+    .faq-section { padding:96px 0; background:var(--white); }
+    .faq-header { text-align:center; margin-bottom:3.5rem; }
+    .faq-header h2 { margin-bottom:0.8rem; }
+    .faq-list { max-width:820px; margin:0 auto; display:flex; flex-direction:column; gap:1rem; }
+    .faq-item { border:1px solid var(--border); border-radius:var(--radius); overflow:hidden; background:var(--white); }
+    .faq-item:hover { border-color:var(--green-lt); }
+    .faq-question { width:100%; background:none; border:none; padding:1.2rem 1.4rem; text-align:left; display:flex; justify-content:space-between; align-items:center; gap:1rem; cursor:pointer; font-family:var(--sans); font-size:0.95rem; font-weight:700; color:var(--ink); transition:background 0.2s; }
+    .faq-question:hover { background:var(--cream); }
+    .faq-icon { width:24px; height:24px; background:var(--green-mist); border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:0.75rem; color:var(--green-deep); font-weight:700; flex-shrink:0; transition:transform 0.25s,background 0.25s; }
+    .faq-item.open .faq-icon { transform:rotate(45deg); background:var(--green-deep); color:white; }
+    .faq-answer { max-height:0; overflow:hidden; transition:max-height 0.35s ease; }
+    .faq-item.open .faq-answer { max-height:400px; }
+    .faq-answer-inner { padding:0 1.4rem 1.2rem; font-size:0.9rem; color:var(--ink-lt); line-height:1.75; border-top:1px solid var(--border); padding-top:1rem; }
+
+    /* ── CTA ── */
+    .condition-cta { padding:96px 0; background:var(--forest); text-align:center; position:relative; overflow:hidden; }
+    .condition-cta::before { content:''; position:absolute; top:-80px; left:50%; transform:translateX(-50%); width:500px; height:500px; background:rgba(255,255,255,0.03); border-radius:50%; pointer-events:none; }
+    .condition-cta h2 { color:white; max-width:600px; margin:0 auto 1.2rem; position:relative; z-index:1; }
+    .condition-cta p { color:rgba(255,255,255,0.72); max-width:500px; margin:0 auto 2.5rem; font-size:1.05rem; position:relative; z-index:1; }
+    .cta-buttons { display:flex; gap:1rem; justify-content:center; flex-wrap:wrap; position:relative; z-index:1; }
+    .btn-white { display:inline-flex; align-items:center; gap:8px; padding:14px 32px; background:white; color:var(--green-deep); border-radius:100px; font-size:0.92rem; font-weight:700; text-decoration:none; transition:all 0.25s; }
+    .btn-white:hover { background:var(--green-mist); transform:translateY(-2px); }
+    .btn-outline-white { display:inline-flex; align-items:center; padding:13px 32px; background:transparent; color:white; border:2px solid rgba(255,255,255,0.4); border-radius:100px; font-size:0.92rem; font-weight:700; text-decoration:none; transition:all 0.25s; }
+    .btn-outline-white:hover { border-color:white; background:rgba(255,255,255,0.1); transform:translateY(-2px); }
+    .cta-urgency { display:inline-flex; align-items:center; gap:8px; background:rgba(249,115,22,0.2); border:1px solid rgba(249,115,22,0.4); border-radius:100px; padding:8px 20px; margin-bottom:1.5rem; position:relative; z-index:1; }
+    .cta-urgency span { font-size:0.78rem; font-weight:700; color:#FED7AA; letter-spacing:0.05em; }
+
+    /* ── OTHER CONDITIONS ── */
+    .other-conditions { padding:80px 0; background:var(--cream); }
+    .other-conditions h3 { text-align:center; margin-bottom:2rem; }
+    .other-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:1rem; }
+    .other-card { background:var(--white); border:1px solid var(--border); border-radius:var(--radius); padding:1.2rem; text-align:center; text-decoration:none; transition:all 0.25s; }
+    .other-card:hover { border-color:var(--green-lt); background:var(--green-mist); transform:translateY(-3px); }
+    .other-card span { font-size:1.4rem; display:block; margin-bottom:0.5rem; }
+    .other-card p { font-size:0.8rem; font-weight:600; color:var(--ink-lt); margin:0; }
+
+    /* ── FOOTER ── */
+    .footer { background:#0A2E1A; padding:48px 0 24px; }
+    .footer-inner { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1.5rem; padding-bottom:1.5rem; border-bottom:1px solid rgba(255,255,255,0.07); margin-bottom:1.5rem; }
+    .footer-logo { font-family:var(--serif); font-size:1.4rem; font-weight:700; color:white; }
+    .footer-logo span { color:var(--orange); }
+    .footer-links { display:flex; gap:1.5rem; list-style:none; flex-wrap:wrap; }
+    .footer-links a { font-size:0.84rem; color:rgba(255,255,255,0.5); text-decoration:none; transition:color 0.2s; }
+    .footer-links a:hover { color:white; }
+    .footer-copy { font-size:0.75rem; color:rgba(255,255,255,0.25); text-align:center; }
+
+    /* ── TABLET (≤960px) ── */
+    @media(max-width:960px) {
+      .nav-links { display:none !important; }
+      .nav-hamburger { display:flex; }
+      .nav-book-btn { display:none; }
+      .container { padding:0 5% !important; }
+      section, .what-section, .drivers-section, .consequences-section,
+      .solution-section, .faq-section, .condition-cta, .pain-section,
+      .testimonial-strip { padding:64px 0 !important; }
+      h1 { font-size:clamp(2rem,8vw,3rem) !important; }
+      h2 { font-size:clamp(1.5rem,6vw,2.2rem) !important; }
+      .condition-hero-grid,
+      .what-grid,
+      .drivers-grid,
+      .solution-grid { grid-template-columns:1fr !important; gap:2.5rem !important; }
+      .hero-cta-wrap,.cta-buttons { flex-direction:column !important; align-items:stretch !important; }
+      .hero-cta-wrap a,.cta-buttons a { text-align:center !important; justify-content:center !important; }
+      .consequences-grid { grid-template-columns:repeat(2,1fr) !important; }
+      .drivers-stats { grid-template-columns:1fr 1fr !important; }
+      .pain-grid { grid-template-columns:repeat(2,1fr) !important; }
+      .ts-grid { grid-template-columns:1fr !important; }
+      .other-grid { grid-template-columns:repeat(2,1fr) !important; }
+      .footer-links { gap:1rem !important; }
+    }
+
+    /* ── MOBILE (≤600px) ── */
+    @media(max-width:600px) {
+      /* nav */
+      .navbar { height:68px; }
+      .mobile-menu { top:68px; }
+      .nav-logo { font-size:1.3rem !important; }
+      .logo-badge { width:36px !important; height:36px !important; }
+
+      /* typography */
+      h1 { font-size:clamp(1.8rem,7vw,2.4rem) !important; }
+      h2 { font-size:clamp(1.4rem,5.5vw,1.9rem) !important; }
+      p  { font-size:0.95rem !important; }
+
+      /* hero */
+      .breadcrumb { padding:68px 0 0; }
+      .condition-hero { padding:40px 0 60px !important; }
+      .hsc-num { font-size:1.6rem !important; min-width:auto !important; }
+      .hero-cta-wrap { gap:0.75rem !important; }
+      .btn-primary,.btn-ghost { width:100%; justify-content:center; padding:14px 20px; }
+
+      /* pain section */
+      .pain-grid { grid-template-columns:1fr !important; gap:1rem !important; }
+
+      /* what section */
+      .what-section { padding:60px 0 !important; }
+      .what-quote p { font-size:1rem !important; }
+
+      /* drivers */
+      .drivers-section { padding:60px 0 !important; }
+      .drivers-stats { grid-template-columns:1fr 1fr !important; gap:0.8rem !important; }
+      .ds-stat { padding:1.2rem !important; }
+      .ds-num { font-size:1.8rem !important; }
+
+      /* consequences */
+      .consequences-section { padding:60px 0 !important; }
+      .consequences-grid { grid-template-columns:1fr !important; gap:0.8rem !important; }
+
+      /* solution */
+      .solution-section { padding:60px 0 !important; }
+      .rc-num { font-size:1.4rem !important; min-width:64px !important; }
+      .rc-item { padding:0.8rem !important; }
+
+      /* testimonials */
+      .testimonial-strip { padding:60px 0 !important; }
+      .ts-grid { gap:1rem !important; }
+
+      /* faq */
+      .faq-section { padding:60px 0 !important; }
+      .faq-question { font-size:0.88rem !important; padding:1rem !important; }
+
+      /* cta */
+      .condition-cta { padding:60px 0 !important; }
+      .btn-white,.btn-outline-white { width:100%; justify-content:center; padding:14px 20px; }
+
+      /* other conditions */
+      .other-conditions { padding:60px 0 !important; }
+      .other-grid { grid-template-columns:repeat(2,1fr) !important; }
+
+      /* footer */
+      .footer-inner { flex-direction:column; align-items:flex-start; }
+      .footer-links { flex-direction:column; gap:0.8rem !important; }
+    }
+
+    /* ── SMALL PHONES (≤380px) ── */
+    @media(max-width:380px) {
+      .container { padding:0 4% !important; }
+      h1 { font-size:1.65rem !important; }
+      .drivers-stats,.other-grid { grid-template-columns:1fr !important; }
+      .btn-white,.btn-outline-white,.btn-primary,.btn-ghost { font-size:0.85rem !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="navbar" id="mainNav">
+    <div class="container">
+      <a href="index.html" class="nav-logo">
+        <span class="logo-badge">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+            <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+          </svg>
+        </span>
+        <span class="logo-text">Nutrivae</span>
+      </a>
+      <button class="nav-hamburger" id="navHamburger" aria-label="menu">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links">
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="conditions.html" class="active">Conditions</a></li>
+        <li><a href="evidence.html">Evidence</a></li>
+        <li><a href="get-started.html">Get Started</a></li>
+        <li><a href="blog.html">Blog</a></li>
+      </ul>
+      <a href="https://wa.me/256782239258?text=Hello%20Nutrivae%2C%20I%20have%20sleep%20problems%20and%20would%20like%20help." target="_blank" class="nav-book-btn">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+        Book Free Consultation
+      </a>
+    </div>
+  </nav>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="about.html">About Us</a>
+    <a href="services.html">Services</a>
+    <a href="conditions.html" class="active">Conditions</a>
+    <a href="evidence.html">Evidence</a>
+    <a href="get-started.html">Get Started</a>
+    <a href="blog.html">Blog</a>
+    <a href="https://wa.me/256782239258?text=Hello%20Nutrivae%2C%20I%20have%20sleep%20problems%20and%20would%20like%20help." target="_blank" class="mobile-wa-btn">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+      Book Free Consultation
+    </a>
+  </div>
+
+  <!-- BREADCRUMB -->
+  <div class="breadcrumb">
+    <div class="container">
+      <div class="breadcrumb-inner">
+        <a href="index.html">Home</a>
+        <span>›</span>
+        <a href="conditions.html">Conditions</a>
+        <span>›</span>
+        <span class="breadcrumb-current">Sleep Disorders</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <section class="condition-hero">
+    <div class="container">
+      <div class="condition-hero-grid">
+        <div>
+          <span class="page-label">Sleep Disorders</span>
+          <h1>You are not sleeping badly.<br>Your body is<br><em style="color:#047857;">sending you a warning.</em></h1>
+          <p>Every sleepless night, every 3am wake-up, every morning you drag yourself out of bed exhausted — your body is not broken. It is screaming that something metabolic is wrong. And that something has a name, a cause, and — if you act now — a cure.</p>
+          <div class="urgency-badge">
+            <span>⚠️</span>
+            <span class="urgency-badge-text">Every year of disrupted sleep accelerates disease. The cost of waiting is real.</span>
+          </div>
+          <div class="condition-verdict">
+            <span style="font-size:1.2rem;">✅</span>
+            <span class="condition-verdict-text">Nutrivae verdict: Fully reversible — most patients sleep measurably better within 2 weeks.</span>
+          </div>
+          <p>Sleep pills mask the symptom. Nutrivae finds what is causing it. The difference is everything — and you could begin resolving it this week with a free 15-minute call.</p>
+          <div class="hero-cta-wrap">
+            <a href="https://wa.me/256782239258?text=Hello%20Nutrivae%2C%20I%20have%20sleep%20problems%20and%20want%20to%20find%20the%20root%20cause." target="_blank" class="btn-primary">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+              Fix My Sleep — Free Call
+            </a>
+            <a href="#why-it-matters" class="btn-ghost">See What Bad Sleep Costs ↓</a>
+          </div>
+        </div>
+        <div class="hero-stat-cards">
+          <div class="hero-stat-card">
+            <span class="hsc-num">1 in 3</span>
+            <span class="hsc-label">adults are chronically sleep-deprived — and most have never been told it could be metabolic</span>
+          </div>
+          <div class="hero-stat-card">
+            <span class="hsc-num">55%</span>
+            <span class="hsc-label">of people with Type 2 diabetes also have sleep disorders. It is not a coincidence. It is the same root cause.</span>
+          </div>
+          <div class="hero-stat-card">
+            <span class="hsc-num">↑28%</span>
+            <span class="hsc-label">increase in diabetes risk from just sleeping under 6 hours. Your sleep problem and your metabolic health are the same problem.</span>
+          </div>
+          <div class="hero-stat-card">
+            <span class="hsc-num">2 wks</span>
+            <span class="hsc-label">Most Nutrivae patients notice measurable sleep improvement within 2 weeks of starting the metabolic protocol.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAIN SECTION -->
+  <section class="pain-section">
+    <div class="container">
+      <div class="pain-header">
+        <span class="page-label" style="color:var(--orange);">Sound Familiar?</span>
+        <h2 style="color:white;">If any of this describes your nights,<br><em style="color:#D1FAE5;">your body is calling for help right now.</em></h2>
+        <p>These are not normal. They are not just "stress." And they are not going away on their own without addressing the metabolic disruption driving them.</p>
+      </div>
+      <div class="pain-grid">
+        <div class="pain-card">
+          <span class="pain-icon">🕒</span>
+          <h5>You wake at 2–4am — every night</h5>
+          <p>That is not anxiety. That is your blood sugar crashing. Your brain detects the drop and fires cortisol to wake you up. It will keep happening until the metabolic cause is addressed.</p>
+        </div>
+        <div class="pain-card">
+          <span class="pain-icon">😩</span>
+          <h5>You sleep 8 hours and still wake exhausted</h5>
+          <p>Adequate hours mean nothing if your sleep architecture is shattered. Metabolic dysfunction prevents you from reaching the deep, restorative sleep stages that actually repair your body.</p>
+        </div>
+        <div class="pain-card">
+          <span class="pain-icon">💊</span>
+          <h5>Sleep pills stop working — or you're afraid to stop them</h5>
+          <p>Sleeping pills sedate. They do not restore natural sleep. And they do nothing for the metabolic dysfunction destroying your sleep architecture night after night.</p>
+        </div>
+        <div class="pain-card">
+          <span class="pain-icon">🍬</span>
+          <h5>You crave sugar and carbs the morning after a bad night</h5>
+          <p>That is not weakness. It is biology. Poor sleep spikes the hunger hormone and crashes the fullness hormone — driving you straight toward the foods that will make tomorrow's sleep worse.</p>
+        </div>
+        <div class="pain-card">
+          <span class="pain-icon">😮‍💨</span>
+          <h5>Your partner says you stop breathing in the night</h5>
+          <p>Sleep apnoea is not just a mechanical problem. It is metabolic. Excess airway fat from insulin-driven weight gain is a primary driver — and metabolic intervention resolves it for many patients.</p>
+        </div>
+        <div class="pain-card">
+          <span class="pain-icon">🧠</span>
+          <h5>You're foggy, slow, and increasingly forgetful</h5>
+          <p>Your brain clears its toxic waste during deep sleep. Without it, amyloid proteins accumulate — the same proteins linked to Alzheimer's disease. This is not a future problem. It is happening now.</p>
+        </div>
+      </div>
+      <div class="pain-cta-bar">
+        <p>Recognise yourself? The longer you wait, the more damage compounds. Your free consultation takes 15 minutes.</p>
+        <a href="https://wa.me/256782239258?text=Hello%20Nutrivae%2C%20I%20have%20sleep%20problems%20and%20would%20like%20a%20free%20consultation." target="_blank" class="btn-white" style="display:inline-flex;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="#047857"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+          I Want My Sleep Back — Book Now
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHAT IS IT -->
+  <section class="what-section" id="why-it-matters">
+    <div class="container">
+      <div class="what-grid">
+        <div class="what-text">
+          <span class="page-label">The Real Diagnosis</span>
+          <h2>Why your sleep apps, melatonin, and bedtime routines are not working</h2>
+          <p>You have tried everything the internet recommends — blue-light glasses, chamomile tea, no screens after 9pm. And still you lie awake, or still you wake at 3am, or still you drag yourself out of bed every morning feeling like you have not slept at all.</p>
+          <p>Here is what nobody has told you: if blood sugar is crashing during the night, no amount of sleep hygiene will fix it. Your brain will keep triggering a stress response — cortisol, adrenaline — to rescue you from the hypoglycaemia. And that stress response will shatter your sleep architecture every single night until the metabolic root is addressed.</p>
+          <div class="what-quote">
+            <p>"Poor sleep and metabolic disease form one of medicine's most destructive cycles. Poor sleep worsens insulin resistance. Insulin resistance destroys sleep quality. Break the cycle at the metabolic root — or watch both get worse, indefinitely."</p>
+          </div>
+          <p>For patients with sleep apnoea — the most serious sleep disorder — metabolic weight loss is among the most effective interventions available. Studies show that 10% body weight loss reduces sleep apnoea severity by 50% on average. Many patients achieve complete resolution without CPAP. The question is whether you are addressing the metabolic cause — or just strapping on a machine every night.</p>
+        </div>
+        <div class="sleep-visual">
+          <div class="slv-title">What metabolic dysfunction does to your sleep — every single night</div>
+          <div class="slv-items">
+            <div class="slv-item affected">
+              <span class="slv-icon">🔴</span>
+              <div>
+                <h6>Deep Sleep — Stolen Every Night</h6>
+                <p>Blood sugar crashes fire cortisol that yanks you out of deep sleep. Physical restoration, immune repair, and growth hormone release never happen at the level they should.</p>
+              </div>
+            </div>
+            <div class="slv-item affected">
+              <span class="slv-icon">🔴</span>
+              <div>
+                <h6>REM Sleep — Severely Disrupted</h6>
+                <p>Insulin resistance impairs the hormonal regulation of REM sleep. Memory consolidation, emotional processing, and brain detoxification are all compromised — nightly.</p>
+              </div>
+            </div>
+            <div class="slv-item affected">
+              <span class="slv-icon">🟡</span>
+              <div>
+                <h6>Sleep Continuity — Shattered</h6>
+                <p>Nocturnal blood sugar swings cause micro-awakenings you may not even remember. You "sleep" 8 hours and wake exhausted because you never completed a full restorative cycle.</p>
+              </div>
+            </div>
+            <div class="slv-item protected">
+              <span class="slv-icon">✅</span>
+              <div>
+                <h6>After Metabolic Correction — Full Restoration</h6>
+                <p>Stable blood sugar. Lower insulin. Reduced inflammation. All sleep stages function as they should — and you wake genuinely refreshed, possibly for the first time in years.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- METABOLIC DRIVERS -->
+  <section class="drivers-section">
+    <div class="container">
+      <div class="drivers-grid">
+        <div class="drivers-text">
+          <span class="page-label" style="color:var(--orange);">What Is Actually Happening</span>
+          <h2>The four metabolic mechanisms destroying your sleep tonight</h2>
+          <p>Understanding exactly how your metabolism is attacking your sleep is the first step to stopping it. These are not abstract theories — they are the specific, measurable biological processes that conventional sleep medicine routinely misses and that Nutrivae directly targets.</p>
+          <div class="drivers-points">
+            <div class="driver-point">
+              <div class="dp-icon">🩸</div>
+              <div class="dp-body">
+                <h6>Nocturnal blood sugar crashes — the most common cause you have never been told about</h6>
+                <p>A high-carbohydrate dinner causes a blood sugar spike — then a crash at 2–4am. Your brain activates the emergency stress response, flooding your system with cortisol and adrenaline. You wake up. Every night.</p>
+              </div>
+            </div>
+            <div class="driver-point">
+              <div class="dp-icon">🌙</div>
+              <div class="dp-body">
+                <h6>Melatonin disruption — your sleep signal is being blocked</h6>
+                <p>Insulin resistance directly impairs the pathway that produces and regulates melatonin — your body's sleep signal. You cannot fall asleep easily because your body is struggling to produce the hormone that says it is time.</p>
+              </div>
+            </div>
+            <div class="driver-point">
+              <div class="dp-icon">🔥</div>
+              <div class="dp-body">
+                <h6>Chronic inflammation — scrambling your body clock</h6>
+                <p>Metabolic inflammation directly disrupts the circadian clock genes that govern the sleep-wake cycle. Your body loses the ability to know when to sleep and when to wake — producing the persistent exhaustion that never fully resolves with rest.</p>
+              </div>
+            </div>
+            <div class="driver-point">
+              <div class="dp-icon">😴</div>
+              <div class="dp-body">
+                <h6>Airway fat and sleep apnoea — stopping your breathing every night</h6>
+                <p>Insulin-driven fat deposits in the neck and throat collapse your airway during sleep. Oxygen drops. The brain triggers emergency arousal. This can happen hundreds of times a night — and you may not know it is happening at all.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="drivers-stats">
+          <div class="ds-stat">
+            <span class="ds-num">55%</span>
+            <span class="ds-label">of Type 2 diabetics have clinically significant sleep disorders. Same root. Same solution.</span>
+          </div>
+          <div class="ds-stat">
+            <span class="ds-num">↑28%</span>
+            <span class="ds-label">diabetes risk from chronic short sleep. Your bad sleep is making your metabolism worse — right now.</span>
+          </div>
+          <div class="ds-stat">
+            <span class="ds-num">↓50%</span>
+            <span class="ds-label">sleep apnoea severity reduction achievable with just 10% body weight loss through metabolic intervention.</span>
+          </div>
+          <div class="ds-stat">
+            <span class="ds-num">2–4 wks</span>
+            <span class="ds-label">for most patients to notice measurable sleep improvement after starting blood sugar stabilisation.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONSEQUENCES -->
+  <section class="consequences-section" id="why-it-matters">
+    <div class="container">
+      <div class="consequences-header">
+        <span class="page-label">The Cost of Waiting</span>
+        <h2>What every additional year of disrupted sleep<br>is doing to your body</h2>
+        <p style="max-width:640px;margin-top:0.8rem;">Sleep deprivation is not just tiring. It is a medical emergency unfolding in slow motion. Every night of poor sleep is building disease — silently, measurably, compoundingly.</p>
+      </div>
+      <div class="consequences-grid">
+        <div class="consequence-card">
+          <span class="consequence-icon">🧠</span>
+          <h5>Alzheimer's Disease Risk — Rising Right Now</h5>
+          <p>Deep sleep is when your brain clears amyloid beta and tau — the proteins that accumulate in Alzheimer's. Without deep sleep, these toxins build up every night. This is not a future risk. It is happening tonight.</p>
+        </div>
+        <div class="consequence-card">
+          <span class="consequence-icon">🩸</span>
+          <h5>Your Diabetes Risk Is Increasing With Every Bad Night</h5>
+          <p>Even one night of poor sleep measurably reduces insulin sensitivity the next day. If your sleep has been disrupted for months or years, the metabolic damage is already significant — and compounding.</p>
+        </div>
+        <div class="consequence-card">
+          <span class="consequence-icon">❤️</span>
+          <h5>Heart Attack Risk Climbs With Every Sleepless Year</h5>
+          <p>Chronic sleep deprivation raises blood pressure, increases inflammatory markers, and significantly elevates cardiovascular event risk. Sleep is not a luxury your heart can afford to skip.</p>
+        </div>
+        <div class="consequence-card">
+          <span class="consequence-icon">⚖️</span>
+          <h5>Weight Gain That Refuses to Respond to Dieting</h5>
+          <p>Poor sleep spikes ghrelin — the hunger hormone — and crashes leptin — the fullness hormone. You eat more, crave carbohydrates, and gain weight that worsens the very metabolic problem destroying your sleep. The cycle tightens.</p>
+        </div>
+        <div class="consequence-card">
+          <span class="consequence-icon">😔</span>
+          <h5>Depression and Anxiety That Medication Cannot Fix</h5>
+          <p>Sleep deprivation is one of the most powerful known triggers of mood disorders. If you are treating depression or anxiety without addressing the sleep disruption driving it, you are fighting with one hand tied behind your back.</p>
+        </div>
+        <div class="consequence-card">
+          <span class="consequence-icon">🦠</span>
+          <h5>An Immune System That Has Stopped Protecting You</h5>
+          <p>Critical immune repair happens during sleep. Chronic deprivation leaves you measurably more vulnerable to infection, slower to recover, and less protected by any vaccines you have taken.</p>
+        </div>
+      </div>
+      <div class="consequences-warning">
+        <span style="font-size:1.4rem;flex-shrink:0;">⚠️</span>
+        <p>Every single one of these consequences is reversible — if the metabolic root is addressed before permanent damage is done. There is a window. It is open right now. But it does not stay open forever.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOLUTION -->
+  <section class="solution-section">
+    <div class="container">
+      <div class="solution-grid">
+        <div class="solution-text">
+          <span class="page-label">What Nutrivae Does Differently</span>
+          <h2>We do not prescribe better sleep. We restore it — from the inside out.</h2>
+          <p>Sleeping pills produce sedation — not sleep. They suppress your brain activity without restoring a single aspect of the sleep architecture your body actually needs. They do not touch the blood sugar instability, the melatonin disruption, or the chronic inflammation that is destroying your nights.</p>
+          <p>Nutrivae targets the metabolic root directly. When your blood sugar is stable, your melatonin pathway is restored, your inflammation is reduced, and your circadian rhythm is reestablished — your sleep improves naturally and completely. No dependence. No side effects. No ceiling.</p>
+          <div class="solution-steps">
+            <div class="solution-step">
+              <div class="ss-icon">🩸</div>
+              <div class="ss-body">
+                <h6>Step 1 — Stop the 3am cortisol crash immediately</h6>
+                <p>Reducing evening carbohydrates eliminates the nocturnal blood sugar drop that is firing your stress response and waking you up. Most patients notice the difference within days — not months.</p>
+              </div>
+            </div>
+            <div class="solution-step">
+              <div class="ss-icon">📉</div>
+              <div class="ss-body">
+                <h6>Step 2 — Restore the melatonin signal your body has lost</h6>
+                <p>A consistent low-carbohydrate protocol reduces insulin resistance, directly restoring the melatonin production pathway and rebuilding the sleep-onset signal your body has been missing.</p>
+              </div>
+            </div>
+            <div class="solution-step">
+              <div class="ss-icon">⏱️</div>
+              <div class="ss-body">
+                <h6>Step 3 — Align your eating with your biology</h6>
+                <p>Time-restricted eating — finishing your last meal 3–4 hours before sleep — resets your circadian biology, improves melatonin timing, and dramatically accelerates sleep quality recovery.</p>
+              </div>
+            </div>
+            <div class="solution-step">
+              <div class="ss-icon">⚖️</div>
+              <div class="ss-body">
+                <h6>Step 4 — For sleep apnoea: metabolic weight loss changes everything</h6>
+                <p>For patients using CPAP or told surgery is the only option — metabolic weight loss reduces upper airway fat and inflammation. Many patients significantly reduce or eliminate CPAP requirements within months.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="results-card">
+          <div class="rc-title">What our patients actually experience — and when</div>
+          <div class="rc-items">
+            <div class="rc-item">
+              <span class="rc-num">Days 3–7</span>
+              <span class="rc-label">First nights without the 3am wake-up. Blood sugar is stabilising and the cortisol alarm is quietening for the first time.</span>
+            </div>
+            <div class="rc-item">
+              <span class="rc-num">1–2 wks</span>
+              <span class="rc-label">Deeper sleep, fewer awakenings, and the first mornings in months — or years — of waking feeling genuinely rested.</span>
+            </div>
+            <div class="rc-item">
+              <span class="rc-num">1–3 mo</span>
+              <span class="rc-label">Consistent deep and REM sleep restored. Daytime energy, concentration, and mood all improve as the sleep architecture rebuilds.</span>
+            </div>
+            <div class="rc-item">
+              <span class="rc-num">3–6 mo</span>
+              <span class="rc-label">Full natural sleep restoration — complete sleep cycles, no pharmaceutical assistance, and measurable improvements in metabolic markers across the board.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIAL STRIP -->
+  <section class="testimonial-strip">
+    <div class="container">
+      <div class="ts-header">
+        <span class="page-label">Real Patients. Real Nights. Real Change.</span>
+        <h2>They were where you are now.<br><em style="color:var(--green-deep);">Here is where they are now.</em></h2>
+        <p style="max-width:560px;margin:0 auto;">Names changed to protect patient privacy. Results vary by individual.</p>
+      </div>
+      <div class="ts-grid">
+        <div class="ts-card">
+          <div class="ts-stars">★★★★★</div>
+          <p class="ts-quote">"I had not slept through the night in four years. My doctor prescribed melatonin, then Valium, then told me to try a sleep clinic. None of it worked. Within ten days of starting the Nutrivae protocol, I slept seven hours straight for the first time since 2020. I sat in bed and cried."</p>
+          <div class="ts-result"><span>😴</span><span class="ts-result-text">Sleeping through the night — within 10 days</span></div>
+          <div class="ts-author">
+            <div class="ts-avatar" style="background:#047857;">MN</div>
+            <div>
+              <div class="ts-name">Mary N.</div>
+              <div class="ts-meta">Kampala, Uganda · Age 48</div>
+            </div>
+          </div>
+        </div>
+        <div class="ts-card">
+          <div class="ts-stars">★★★★★</div>
+          <p class="ts-quote">"I had been on CPAP for three years and hated every night of it. Nobody told me the weight driving my sleep apnoea was metabolic. After five months with Nutrivae, I had lost 14kg. My sleep specialist halved my CPAP pressure. She said she had never seen improvement that fast."</p>
+          <div class="ts-result"><span>💨</span><span class="ts-result-text">CPAP pressure halved in 5 months</span></div>
+          <div class="ts-author">
+            <div class="ts-avatar" style="background:#F97316;">RO</div>
+            <div>
+              <div class="ts-name">Robert O.</div>
+              <div class="ts-meta">Entebbe, Uganda · Age 56</div>
+            </div>
+          </div>
+        </div>
+        <div class="ts-card">
+          <div class="ts-stars">★★★★★</div>
+          <p class="ts-quote">"I was waking at 3am every single night, completely wide awake. I thought it was anxiety. Nutrivae explained it was blood sugar — and changed what I ate in the evenings. Three nights later I slept until 6am. I could not believe food was the answer the whole time."</p>
+          <div class="ts-result"><span>🌙</span><span class="ts-result-text">3am wake-ups gone within 3 nights</span></div>
+          <div class="ts-author">
+            <div class="ts-avatar" style="background:#7C3AED;">AK</div>
+            <div>
+              <div class="ts-name">Agnes K.</div>
+              <div class="ts-meta">Jinja, Uganda · Age 39</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq-section">
+    <div class="container">
+      <div class="faq-header">
+        <span class="page-label">Questions & Answers</span>
+        <h2>What every bad sleeper asks us — answered honestly</h2>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            Can changing my diet really make me sleep better — or is that too simple?
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">It sounds simple because the mechanism is direct. If blood sugar instability during the night is causing your brain to fire a stress response that wakes you up — and that is the case for a large proportion of people with chronic sleep problems — then stabilising blood sugar eliminates the trigger. Most patients with metabolically-driven sleep disorders notice measurable improvement within 1–2 weeks. The reason it seems too simple is that most people have never been told that their food choices are directly controlling their sleep chemistry.</div>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            How do I know if my sleep problem is metabolic — and not just stress or anxiety?
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">The classic signs of metabolically-driven sleep disorders: waking consistently between 2–4am (the window of nocturnal blood sugar drop); sleeping adequate hours but waking unrefreshed regardless; strong carbohydrate cravings after a bad night; sleep quality that has worsened alongside weight gain; known insulin resistance, prediabetes, or Type 2 diabetes; or sleep problems that have never responded to standard sleep hygiene advice. If any of these resonate — and they will resonate for most people reading this — a metabolic assessment is the missing piece. Your free discovery call will tell you within 15 minutes whether this applies to you.</div>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            I am on sleeping tablets. Can I still start the Nutrivae protocol?
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">Yes — and in fact, addressing the metabolic root is the most sustainable path to coming off medication safely. Never stop any sleep medication abruptly without your doctor's guidance — these drugs require careful tapering. What Nutrivae does is address the underlying cause so that, as your sleep quality naturally improves, you and your prescribing doctor can discuss reducing medication gradually. The goal is natural sleep that makes the medication unnecessary — not abrupt withdrawal.</div>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            I have been told my sleep apnoea requires a CPAP machine for life. Is that true?
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">For many patients — particularly those who are overweight — it does not have to be. Studies demonstrate that 10% body weight loss reduces sleep apnoea severity by approximately 50% on average, with some patients achieving complete resolution of mild to moderate sleep apnoea through metabolic weight loss alone. The anti-inflammatory effect of metabolic dietary intervention also reduces upper airway tissue inflammation that contributes to airway collapse. CPAP is an important and valuable intervention — but for patients whose sleep apnoea is metabolically driven, addressing the metabolic root is the most powerful long-term strategy available.</div>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            Does poor sleep cause metabolic disease, or does metabolic disease cause poor sleep?
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">Both — and this is exactly what makes it so destructive if left unaddressed. Poor sleep measurably worsens insulin resistance — even a single night of sleep deprivation reduces insulin sensitivity significantly the next day. Insulin resistance disrupts sleep through blood sugar instability, melatonin impairment, and inflammatory circadian disruption. Each condition feeds the other in a tightening spiral that progressively worsens both. This is why addressing the metabolic root resolves both simultaneously — and why managing one in isolation consistently fails.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="condition-cta">
+    <div class="container">
+      <div class="cta-urgency">
+        <span>🕐</span>
+        <span>Tonight will be another bad night — unless something changes.</span>
+      </div>
+      <h2>You have spent long enough<br><em style="color:#D1FAE5;">surviving on broken sleep.</em></h2>
+      <p>Every night you wait is another night of damage — to your brain, your metabolism, your heart, and your mood. The metabolic root of your sleep disorder is findable, fixable, and reversible. Your free 15-minute call costs nothing. The cost of another year without acting is significant.</p>
+      <div class="cta-buttons">
+        <a href="https://wa.me/256782239258?text=Hello%20Nutrivae%2C%20I%20have%20sleep%20problems%20and%20want%20to%20find%20and%20fix%20the%20root%20cause." target="_blank" class="btn-white">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="#047857"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+          I Want My Sleep Back — Book Free Call
+        </a>
+        <a href="get-started.html" class="btn-outline-white">How It Works — See The Process →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- OTHER CONDITIONS -->
+  <section class="other-conditions">
+    <div class="container">
+      <h3>Other conditions we reverse at the metabolic root</h3>
+      <div class="other-grid">
+        <a href="diabetes.html" class="other-card"><span>🩸</span><p>Type 2 Diabetes</p></a>
+        <a href="obesity.html" class="other-card"><span>⚖️</span><p>Obesity & Weight Gain</p></a>
+        <a href="fatigue.html" class="other-card"><span>🔋</span><p>Chronic Fatigue</p></a>
+        <a href="hypertension.html" class="other-card"><span>❤️</span><p>High Blood Pressure</p></a>
+        <a href="metabolic-syndrome.html" class="other-card"><span>🌀</span><p>Metabolic Syndrome</p></a>
+        <a href="pcos.html" class="other-card"><span>💧</span><p>PCOS</p></a>
+        <a href="alzheimers.html" class="other-card"><span>🧠</span><p>Alzheimer's & Dementia</p></a>
+        <a href="depression.html" class="other-card"><span>🌙</span><p>Depression & Anxiety</p></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-logo">Nutri<span>vae</span></div>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="conditions.html">Conditions</a></li>
+          <li><a href="get-started.html">Get Started</a></li>
+        </ul>
+      </div>
+      <p class="footer-copy">© 2025 Nutrivae · Kampala, Uganda · Serving patients worldwide · Educational purposes only — always consult a qualified healthcare professional.</p>
+    </div>
+  </footer>
+
+  <script>
+    const nav = document.getElementById('mainNav');
+    window.addEventListener('scroll', () => { nav.classList.toggle('scrolled', window.scrollY > 50); });
+
+    function toggleFaq(button) {
+      const item = button.parentElement;
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+      if (!isOpen) item.classList.add('open');
+    }
+
+    const hamburger = document.getElementById('navHamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('open');
+      mobileMenu.classList.toggle('open');
+    });
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        hamburger.classList.remove('open');
+        mobileMenu.classList.remove('open');
+      });
+    });
+    window.addEventListener('scroll', () => {
+      hamburger.classList.remove('open');
+      mobileMenu.classList.remove('open');
+    });
+  </script>
+</body>
+</html>

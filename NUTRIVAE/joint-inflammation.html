@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Joint Inflammation — Nutrivae</title>
+  <meta name="description" content="Joint inflammation and chronic pain are driven by systemic metabolic inflammation — not just wear and tear. Nutrivae addresses the dietary and metabolic root cause.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    :root {
+      --green-deep:#047857; --green-mid:#059669; --green-lt:#10B981;
+      --green-mist:#D1FAE5; --orange:#F97316; --orange-pale:#FFEDD5;
+      --cream:#F0FFF4; --white:#FFFFFF; --ink:#0D1F11; --ink-lt:#2C6E49;
+      --border:rgba(4,120,87,0.12); --shadow:0 4px 24px rgba(13,31,17,0.08);
+      --shadow-lg:0 12px 48px rgba(13,31,17,0.12);
+      --serif:'Cormorant Garamond',Georgia,serif;
+      --sans:'Plus Jakarta Sans',system-ui,sans-serif;
+      --radius:12px; --radius-lg:24px;
+    }
+    html { scroll-behavior:smooth; scroll-padding-top:90px; }
+    body { background:var(--cream); color:var(--ink); font-family:var(--sans); line-height:1.7; overflow-x:hidden; }
+    h1,h2,h3,h4 { font-family:var(--serif); line-height:1.15; color:var(--ink); }
+    h1 { font-size:clamp(2.6rem,5vw,4.2rem); font-weight:700; letter-spacing:-0.025em; }
+    h2 { font-size:clamp(1.8rem,3vw,2.8rem); font-weight:700; letter-spacing:-0.02em; }
+    p  { color:var(--ink-lt); line-height:1.8; font-size:1rem; }
+    .container { max-width:1200px; margin:0 auto; padding:0 4%; }
+
+    /* NAV */
+    .navbar { position:fixed; top:0; left:0; right:0; z-index:999; height:80px; display:flex; align-items:center; background:rgba(240,255,244,0.96); backdrop-filter:blur(18px); border-bottom:1px solid var(--border); }
+    .navbar .container { width:100%; display:flex; align-items:center; justify-content:space-between; gap:2rem; }
+    .nav-logo { font-family:var(--serif); font-size:1.65rem; font-weight:700; display:flex; align-items:center; gap:10px; text-decoration:none; flex-shrink:0; }
+    .logo-badge { width:44px; height:44px; background:var(--green-deep); border-radius:12px; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0; }
+    .logo-text { background:linear-gradient(to right,#022C20 0%,#034D37 20%,#047857 40%,#F59E0B 65%,#F97316 85%,#F97316 100%); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; display:inline-block; font-weight:800; font-style:normal; padding-left:10px; padding-right:4px; }
+    .nav-links { flex:1; display:flex; justify-content:center; align-items:center; gap:1.2rem; list-style:none; padding:0; margin:0; white-space:nowrap; }
+    .nav-links a { font-size:0.9rem; font-weight:700; padding:8px 12px; border-radius:10px; transition:all 0.2s; background:linear-gradient(to right,#022C20,#047857,#10B981); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+    .nav-links a:hover,.nav-links a.active { background:var(--green-mist); -webkit-text-fill-color:var(--green-deep); }
+    .nav-book-btn { display:inline-flex; align-items:center; gap:6px; font-size:0.88rem; font-weight:700; padding:10px 20px; background:linear-gradient(135deg,#059669 0%,#047857 50%,#034D37 100%); color:white; border-radius:100px; text-decoration:none; white-space:nowrap; transition:all 0.25s; box-shadow:0 4px 16px rgba(4,120,87,0.3); }
+    .nav-book-btn:hover { background:linear-gradient(135deg,#034D37 0%,#047857 50%,#059669 100%); transform:translateY(-2px); box-shadow:0 8px 24px rgba(4,120,87,0.4); }
+
+    /* BREADCRUMB */
+    .breadcrumb { padding:100px 0 0; background:var(--white); }
+    .breadcrumb-inner { display:flex; align-items:center; gap:8px; font-size:0.8rem; color:var(--ink-lt); padding:16px 0; border-bottom:1px solid var(--border); }
+    .breadcrumb-inner a { color:var(--green-deep); text-decoration:none; font-weight:600; }
+    .breadcrumb-inner a:hover { color:var(--orange); }
+    .breadcrumb-current { font-weight:600; color:var(--ink); }
+    .page-label { display:inline-block; font-size:0.72rem; font-weight:700; letter-spacing:0.2em; text-transform:uppercase; color:var(--orange); margin-bottom:1rem; }
+
+    /* HERO */
+    .condition-hero { padding:60px 0 80px; background:var(--white); position:relative; overflow:hidden; }
+    .condition-hero::before { content:''; position:absolute; top:-80px; right:-80px; width:400px; height:400px; background:radial-gradient(circle,var(--green-mist),transparent 65%); border-radius:50%; opacity:0.4; pointer-events:none; }
+    .condition-hero-grid { display:grid; grid-template-columns:1.2fr 1fr; gap:5rem; align-items:center; position:relative; z-index:1; }
+    .condition-hero h1 { margin-bottom:1.5rem; }
+    .condition-hero p { font-size:1.1rem; margin-bottom:1.2rem; }
+    .condition-verdict { display:flex; align-items:center; gap:10px; padding:12px 18px; background:var(--green-mist); border:1px solid rgba(4,120,87,0.2); border-radius:var(--radius); margin:1.5rem 0; }
+    .condition-verdict-text { font-size:0.9rem; font-weight:700; color:var(--green-deep); }
+    .hero-stat-cards { display:flex; flex-direction:column; gap:1rem; }
+    .hero-stat-card { background:var(--cream); border:1px solid var(--border); border-radius:var(--radius); padding:1.2rem 1.5rem; display:flex; align-items:center; gap:1rem; }
+    .hsc-num { font-family:var(--serif); font-size:2rem; font-weight:700; color:var(--green-deep); line-height:1; flex-shrink:0; min-width:70px; }
+    .hsc-label { font-size:0.82rem; color:var(--ink-lt); line-height:1.5; }
+
+    /* WHAT IS IT */
+    .what-section { padding:96px 0; background:var(--cream); }
+    .what-grid { display:grid; grid-template-columns:1fr 1fr; gap:5rem; align-items:start; }
+    .what-text h2 { margin-bottom:1.5rem; }
+    .what-text p  { margin-bottom:1.2rem; }
+    .what-quote { border-left:4px solid var(--orange); padding:1.2rem 1.5rem; background:var(--orange-pale); border-radius:0 var(--radius) var(--radius) 0; margin:2rem 0; }
+    .what-quote p { font-family:var(--serif); font-size:1.1rem; font-style:italic; color:var(--ink); margin:0; }
+
+    /* INFLAMMATION TYPES */
+    .inflam-visual { background:var(--white); border:1px solid var(--border); border-radius:var(--radius-lg); padding:2rem; box-shadow:var(--shadow); }
+    .iv-title { font-family:var(--sans); font-size:0.68rem; font-weight:700; letter-spacing:0.15em; text-transform:uppercase; color:var(--green-deep); margin-bottom:1.5rem; text-align:center; }
+    .iv-items { display:flex; flex-direction:column; gap:1rem; }
+    .iv-item { padding:1.2rem; border-radius:var(--radius); border:1px solid var(--border); }
+    .iv-item.acute { background:var(--green-mist); border-color:rgba(4,120,87,0.2); }
+    .iv-item.chronic { background:rgba(239,68,68,0.06); border-color:rgba(239,68,68,0.2); }
+    .iv-label { font-size:0.65rem; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; margin-bottom:0.5rem; display:block; }
+    .iv-item.acute .iv-label  { color:var(--green-deep); }
+    .iv-item.chronic .iv-label { color:#EF4444; }
+    .iv-item h6 { font-size:0.9rem; font-weight:700; color:var(--ink); margin-bottom:0.3rem; font-family:var(--sans); }
+    .iv-item p  { font-size:0.8rem; line-height:1.55; }
+
+    /* METABOLIC CONNECTION */
+    .metabolic-section { padding:96px 0; background:var(--green-deep); }
+    .metabolic-section h2 { color:white; margin-bottom:1rem; }
+    .metabolic-section .page-label { color:var(--orange); }
+    .metabolic-grid { display:grid; grid-template-columns:1fr 1fr; gap:5rem; align-items:center; }
+    .metabolic-text p { color:rgba(255,255,255,0.75); margin-bottom:1.2rem; }
+    .metabolic-points { display:flex; flex-direction:column; gap:1rem; margin-top:2rem; }
+    .metabolic-point { display:flex; gap:1rem; align-items:flex-start; padding:1rem; background:rgba(255,255,255,0.07); border:1px solid rgba(255,255,255,0.1); border-radius:var(--radius); }
+    .mp-icon { width:36px; height:36px; background:rgba(249,115,22,0.2); border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:1rem; flex-shrink:0; }
+    .mp-body h6 { font-size:0.88rem; font-weight:700; color:white; margin-bottom:2px; font-family:var(--sans); }
+    .mp-body p  { font-size:0.8rem; color:rgba(255,255,255,0.65); margin:0; }
+    .metabolic-stats { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+    .ms-stat { background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.12); border-radius:var(--radius-lg); padding:1.8rem; text-align:center; }
+    .ms-num { font-family:var(--serif); font-size:2.2rem; font-weight:700; color:var(--orange); display:block; line-height:1; margin-bottom:0.5rem; }
+    .ms-label { font-size:0.8rem; color:rgba(255,255,255,0.6); line-height:1.4; }
+
+    /* CONSEQUENCES */
+    .consequences-section { padding:96px 0; background:var(--white); }
+    .consequences-header { margin-bottom:3.5rem; }
+    .consequences-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.2rem; }
+    .consequence-card { background:var(--cream); border:1px solid var(--border); border-radius:var(--radius); padding:1.5rem; transition:all 0.25s; }
+    .consequence-card:hover { border-color:var(--green-lt); transform:translateY(-3px); }
+    .consequence-icon { font-size:1.5rem; display:block; margin-bottom:0.8rem; }
+    .consequence-card h5 { font-size:0.92rem; font-weight:700; color:var(--ink); margin-bottom:0.4rem; font-family:var(--sans); }
+    .consequence-card p { font-size:0.8rem; line-height:1.55; }
+
+    /* SOLUTION */
+    .solution-section { padding:96px 0; background:var(--cream); }
+    .solution-grid { display:grid; grid-template-columns:1fr 1fr; gap:5rem; align-items:start; }
+    .solution-text h2 { margin-bottom:1.5rem; }
+    .solution-text p  { margin-bottom:1.2rem; }
+    .solution-steps { display:flex; flex-direction:column; gap:1rem; margin-top:2rem; }
+    .solution-step { display:flex; gap:1rem; align-items:flex-start; padding:1.2rem; background:var(--white); border:1px solid var(--border); border-radius:var(--radius); transition:border-color 0.25s; }
+    .solution-step:hover { border-color:var(--green-lt); }
+    .ss-icon { width:40px; height:40px; background:var(--green-mist); border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:1rem; flex-shrink:0; }
+    .ss-body h6 { font-size:0.9rem; font-weight:700; color:var(--ink); margin-bottom:3px; font-family:var(--sans); }
+    .ss-body p  { font-size:0.82rem; line-height:1.55; }
+    .results-card { background:var(--green-deep); border-radius:var(--radius-lg); padding:2.5rem; }
+    .rc-title { font-family:var(--sans); font-size:0.68rem; font-weight:700; letter-spacing:0.15em; text-transform:uppercase; color:rgba(255,255,255,0.5); margin-bottom:1.5rem; text-align:center; }
+    .rc-items { display:flex; flex-direction:column; gap:1rem; }
+    .rc-item { display:flex; align-items:center; gap:1rem; padding:1rem; background:rgba(255,255,255,0.08); border-radius:var(--radius); }
+    .rc-num { font-family:var(--serif); font-size:1.8rem; font-weight:700; color:var(--orange); flex-shrink:0; min-width:80px; line-height:1; }
+    .rc-label { font-size:0.82rem; color:rgba(255,255,255,0.75); line-height:1.5; }
+
+    /* FAQ */
+    .faq-section { padding:96px 0; background:var(--white); }
+    .faq-header { text-align:center; margin-bottom:3.5rem; }
+    .faq-list { max-width:820px; margin:0 auto; display:flex; flex-direction:column; gap:1rem; }
+    .faq-item { border:1px solid var(--border); border-radius:var(--radius); overflow:hidden; }
+    .faq-question { width:100%; background:none; border:none; padding:1.4rem 1.4rem; text-align:left; display:flex; justify-content:space-between; align-items:center; gap:1rem; cursor:pointer; font-family:var(--sans); font-size:0.95rem; font-weight:700; color:var(--ink); transition:background 0.2s; min-height:56px; }
+    .faq-question:hover { background:var(--cream); }
+    .faq-icon { width:24px; height:24px; background:var(--green-mist); border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:0.75rem; color:var(--green-deep); font-weight:700; flex-shrink:0; transition:transform 0.25s,background 0.25s; }
+    .faq-item.open .faq-icon { transform:rotate(45deg); background:var(--green-deep); color:white; }
+    .faq-answer { max-height:0; overflow:hidden; transition:max-height 0.4s ease; }
+    .faq-item.open .faq-answer { max-height:600px; }
+    .faq-answer-inner { padding:0 1.4rem 1.2rem; font-size:0.9rem; color:var(--ink-lt); line-height:1.75; border-top:1px solid var(--border); padding-top:1rem; }
+
+    /* CTA */
+    .condition-cta { padding:96px 0; background:linear-gradient(135deg,var(--green-deep),var(--green-mid)); text-align:center; position:relative; overflow:hidden; }
+    .condition-cta::before { content:''; position:absolute; top:-80px; right:-80px; width:400px; height:400px; background:rgba(255,255,255,0.04); border-radius:50%; }
+    .condition-cta h2 { color:white; max-width:580px; margin:0 auto 1.2rem; }
+    .condition-cta p { color:rgba(255,255,255,0.7); max-width:480px; margin:0 auto 2.5rem; font-size:1.05rem; }
+    .cta-buttons { display:flex; gap:1rem; justify-content:center; flex-wrap:wrap; }
+    .btn-white { display:inline-flex; align-items:center; gap:8px; padding:14px 32px; background:white; color:var(--green-deep); border-radius:100px; font-size:0.92rem; font-weight:700; text-decoration:none; transition:all 0.25s; }
+    .btn-white:hover { background:var(--green-mist); transform:translateY(-2px); }
+    .btn-outline-white { display:inline-flex; align-items:center; padding:13px 32px; background:transparent; color:white; border:2px solid rgba(255,255,255,0.5); border-radius:100px; font-size:0.92rem; font-weight:700; text-decoration:none; transition:all 0.25s; }
+    .btn-outline-white:hover { border-color:white; background:rgba(255,255,255,0.1); transform:translateY(-2px); }
+
+    /* OTHER */
+    .other-conditions { padding:80px 0; background:var(--cream); }
+    .other-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:1rem; }
+    .other-card { background:var(--white); border:1px solid var(--border); border-radius:var(--radius); padding:1.2rem; text-align:center; text-decoration:none; transition:all 0.25s; }
+    .other-card:hover { border-color:var(--green-lt); background:var(--green-mist); transform:translateY(-3px); }
+    .other-card span { font-size:1.4rem; display:block; margin-bottom:0.5rem; }
+    .other-card p { font-size:0.8rem; font-weight:600; color:var(--ink-lt); }
+
+    /* FOOTER */
+    .footer { background:#0A2E1A; padding:48px 0 24px; }
+    .footer-inner { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1.5rem; padding-bottom:1.5rem; border-bottom:1px solid rgba(255,255,255,0.07); margin-bottom:1.5rem; }
+    .footer-logo { font-family:var(--serif); font-size:1.4rem; font-weight:700; color:white; }
+    .footer-logo span { color:var(--orange); }
+    .footer-links { display:flex; gap:1.2rem; list-style:none; flex-wrap:wrap; }
+    .footer-links a { font-size:0.84rem; color:rgba(255,255,255,0.5); text-decoration:none; transition:color 0.2s; padding:4px 0; }
+    .footer-links a:hover { color:white; }
+    .footer-copy { font-size:0.75rem; color:rgba(255,255,255,0.25); text-align:center; }
+
+    @media(max-width:960px) {
+      .condition-hero-grid,.what-grid,.metabolic-grid,.solution-grid { grid-template-columns:1fr; gap:2.5rem; }
+      .consequences-grid { grid-template-columns:repeat(2,1fr); }
+      .metabolic-stats { grid-template-columns:1fr 1fr; }
+      .other-grid { grid-template-columns:repeat(2,1fr); }
+      .nav-links { display:none; }
+      .hero-stat-cards { flex-direction:row; flex-wrap:wrap; }
+      .hero-stat-card { flex:1 1 calc(50% - 0.5rem); min-width:0; }
+    }
+    @media(max-width:600px) {
+      .consequences-grid,.other-grid { grid-template-columns:1fr; }
+      .cta-buttons { flex-direction:column; align-items:center; }
+      .metabolic-stats { grid-template-columns:1fr 1fr; }
+      .hero-stat-cards { flex-direction:column; }
+      .hero-stat-card { flex:1 1 100%; }
+      .footer-inner { flex-direction:column; align-items:flex-start; }
+      .footer-links { gap:0.8rem; }
+    }
+  /* ── hamburger nav ── */
+    .nav-hamburger { display:none; flex-direction:column; gap:5px; cursor:pointer; padding:8px; border:none; background:transparent; flex-shrink:0; }
+    .nav-hamburger span { display:block; width:24px; height:2px; background:var(--green-deep); border-radius:2px; transition:all 0.3s ease; }
+    .nav-hamburger.open span:nth-child(1) { transform:translatey(7px) rotate(45deg); }
+    .nav-hamburger.open span:nth-child(2) { opacity:0; }
+    .nav-hamburger.open span:nth-child(3) { transform:translatey(-7px) rotate(-45deg); }
+    .mobile-menu { position:fixed; top:80px; left:0; right:0; background:rgba(240,255,244,0.98); backdrop-filter:blur(20px); border-bottom:1px solid var(--border); padding:1.5rem; z-index:998; display:flex; flex-direction:column; gap:0.5rem; box-shadow:0 8px 32px rgba(13,31,17,0.12); max-height:0; overflow:hidden; padding:0 1.5rem; transition:max-height 0.35s ease, padding 0.35s ease; }
+    .mobile-menu.open { max-height:520px; padding:1.5rem; }
+    .mobile-menu a { display:block; padding:14px 16px; font-size:1rem; font-weight:700; color:var(--green-deep); border-radius:var(--radius); transition:background 0.2s; text-decoration:none; -webkit-text-fill-color:var(--green-deep); background:none; min-height:44px; display:flex; align-items:center; }
+    .mobile-menu a:hover,.mobile-menu a.active { background:var(--green-mist); }
+    .mobile-menu .mobile-wa-btn { display:flex; align-items:center; justify-content:center; gap:8px; padding:14px; background:linear-gradient(135deg,#059669 0%,#047857 50%,#034d37 100%); color:white; border-radius:100px; font-size:0.92rem; font-weight:700; margin-top:0.5rem; -webkit-text-fill-color:white; text-decoration:none; min-height:48px; }
+
+    @media(max-width:960px) {
+      .nav-links { display:none !important; }
+      .nav-hamburger { display:flex; }
+      .nav-book-btn { display:none; }
+      .section, section { padding:60px 0 !important; }
+      .container { padding:0 5% !important; }
+      h1 { font-size:clamp(2rem,8vw,3rem) !important; }
+      h2 { font-size:clamp(1.5rem,6vw,2.2rem) !important; }
+      h3 { font-size:clamp(1.2rem,5vw,1.6rem) !important; }
+      .hero { min-height:auto !important; padding:100px 0 60px !important; }
+      .hero .container,.page-hero-grid,.problem-grid,.different-grid,.about-grid,.expect-grid,.philosophy-grid,.fs-inner,.service-block,.service-block.reverse { grid-template-columns:1fr !important; direction:ltr !important; gap:2rem !important; }
+      .hero-btns,.hero-cta-wrap,.cta-buttons,.cta-btns { flex-direction:column !important; align-items:stretch !important; }
+      .hero-btns a,.hero-cta-wrap a,.cta-buttons a,.cta-btns a { text-align:center !important; justify-content:center !important; }
+      .conditions-grid { grid-template-columns:repeat(2,1fr) !important; }
+      .services-grid { grid-template-columns:repeat(2,1fr) !important; }
+      .evidence-grid,.featured-grid,.more-grid { grid-template-columns:1fr !important; }
+      .results-grid,.why-grid,.process-grid,.get-grid { grid-template-columns:repeat(2,1fr) !important; }
+      .stats-inner { grid-template-columns:repeat(2,1fr) !important; }
+      .packages-grid { grid-template-columns:1fr !important; }
+      .pkg-featured { transform:scale(1) !important; }
+      .articles-grid { grid-template-columns:1fr !important; }
+      .article-card.featured { grid-column:span 1 !important; grid-template-columns:1fr !important; }
+      .one-time-banner { grid-template-columns:1fr !important; text-align:center !important; }
+      .otb-includes { justify-content:center !important; }
+      .compare-table { overflow-x:auto !important; }
+      .carousel-slide { height:320px !important; }
+      .footer-top { grid-template-columns:1fr 1fr !important; }
+      .process-step::after { display:none !important; }
+      .featured-service { padding:2rem !important; }
+    }
+
+    @media(max-width:600px) {
+      h1 { font-size:clamp(1.8rem,7vw,2.5rem) !important; }
+      h2 { font-size:clamp(1.4rem,5.5vw,1.9rem) !important; }
+      .conditions-grid,.services-grid,.results-grid,.why-grid,.process-grid,.get-grid,.packages-grid,.footer-top,.stats-inner { grid-template-columns:1fr !important; }
+      .carousel-slide { height:240px !important; }
+      .carousel-btn { width:36px !important; height:36px !important; }
+      .trust-inner { flex-direction:column !important; gap:1rem !important; }
+      .hero-proof { flex-wrap:wrap !important; }
+      .service-visual { min-height:auto !important; padding:1.5rem !important; }
+      .nav-logo { font-size:1.3rem !important; }
+      .logo-badge { width:36px !important; height:36px !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="navbar" id="mainNav">
+    <div class="container">
+      <a href="index.html" class="nav-logo">
+        <span class="logo-badge">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+            <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+          </svg>
+        </span>
+        <span class="logo-text">Nutrivae</span>
+      </a>
+      <button class="nav-hamburger" id="navHamburger" aria-label="menu">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links">
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="conditions.html" class="active">Conditions</a></li>
+        <li><a href="evidence.html">Evidence</a></li>
+        <li><a href="get-started.html">Get Started</a></li>
+        <li><a href="blog.html">Blog</a></li>
+      </ul>
+      <a href="https://wa.me/256782239258?text=Hello%20Nutrivae%2C%20I%20have%20joint%20inflammation%20and%20would%20like%20help."
+         target="_blank" class="nav-book-btn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="white">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+        </svg>
+        Book Free Consultation
+      </a>
+    </div>
+  </nav>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="about.html">About Us</a>
+    <a href="services.html">Services</a>
+    <a href="conditions.html">Conditions</a>
+    <a href="evidence.html">Evidence</a>
+    <a href="get-started.html">Get Started</a>
+    <a href="blog.html">Blog</a>
+    <a href="https://wa.me/256782239258?text=Hello%20Nutrivae%2C%20I%20would%20like%20to%20book%20a%20free%20consultation." target="_blank" class="mobile-wa-btn">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+      Book Free Consultation
+    </a>
+  </div>
+
+  <!-- BREADCRUMB -->
+  <div class="breadcrumb">
+    <div class="container">
+      <div class="breadcrumb-inner">
+        <a href="index.html">Home</a>
+        <span style="color:var(--border)">›</span>
+        <a href="conditions.html">Conditions</a>
+        <span style="color:var(--border)">›</span>
+        <span class="breadcrumb-current">Joint Inflammation</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <section class="condition-hero">
+    <div class="container">
+      <div class="condition-hero-grid">
+        <div>
+          <span class="page-label">Joint Inflammation & Chronic Pain</span>
+          <h1>Your joint pain is not<br>just wear and tear.<br><em style="color:#047857;">It is systemic.</em></h1>
+          <p>
+            Millions of people with chronic joint pain are told it is
+            simply the result of ageing, overuse, or structural damage —
+            and prescribed anti-inflammatory drugs to manage it
+            indefinitely. What they are rarely told is that chronic
+            joint inflammation is almost always driven by a systemic
+            metabolic process — and that addressing that process
+            dramatically reduces pain, swelling, and stiffness.
+          </p>
+          <div class="condition-verdict">
+            <span style="font-size:1.2rem;">✅</span>
+            <span class="condition-verdict-text">
+              Nutrivae classification: Fully reversible through systemic inflammation reduction and metabolic correction
+            </span>
+          </div>
+          <p>
+            Chronic systemic inflammation — driven by metabolic
+            dysfunction, insulin resistance, and a pro-inflammatory
+            diet — settles preferentially in joints and connective
+            tissue. When the systemic inflammation is reduced through
+            metabolic intervention, joint pain, swelling, and
+            stiffness reduce dramatically — often without the
+            need for ongoing medication.
+          </p>
+        </div>
+        <div class="hero-stat-cards">
+          <div class="hero-stat-card">
+            <span class="hsc-num">528M</span>
+            <span class="hsc-label">people worldwide live with osteoarthritis alone — making joint disease one of the most prevalent chronic conditions globally</span>
+          </div>
+          <div class="hero-stat-card">
+            <span class="hsc-num">4×</span>
+            <span class="hsc-label">additional force placed on knee joints for every kilogram of excess body weight — driven by the same insulin resistance producing joint inflammation</span>
+          </div>
+          <div class="hero-stat-card">
+            <span class="hsc-num">↓40%</span>
+            <span class="hsc-label">average reduction in inflammatory markers achievable through low-carbohydrate dietary intervention — directly reducing joint inflammation</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHAT IS IT -->
+  <section class="what-section">
+    <div class="container">
+      <div class="what-grid">
+        <div class="what-text">
+          <span class="page-label">Understanding Joint Inflammation</span>
+          <h2>The difference between acute and chronic joint inflammation</h2>
+          <p>
+            Inflammation is not inherently bad — it is the body's
+            primary healing mechanism. Acute inflammation following
+            an injury is protective, purposeful, and self-limiting.
+            It brings immune cells to the site of damage, clears
+            debris, and initiates repair. Without it, wounds would
+            not heal and infections would be uncontrolled.
+          </p>
+          <p>
+            Chronic inflammation is a fundamentally different
+            process. It is not purposeful — it is a low-grade,
+            persistent activation of inflammatory pathways throughout
+            the body, driven by metabolic dysfunction, excess
+            adipose tissue, insulin resistance, and a diet rich in
+            refined carbohydrates and seed oils. This systemic
+            inflammation circulates throughout the body and settles
+            in tissues that are already stressed — most commonly
+            the joints.
+          </p>
+          <div class="what-quote">
+            <p>
+              "Joint pain is often the visible, painful symptom of
+              an invisible systemic process. The inflammation you
+              feel in your knees and hands is the same inflammation
+              silently damaging your arteries, liver, and brain.
+              Treating the joint without treating the system is
+              treating the symptom without the cause."
+            </p>
+          </div>
+          <p>
+            Visceral fat — the metabolically active fat stored around
+            the organs and in the abdominal region — is a major
+            producer of pro-inflammatory cytokines. These molecules
+            circulate in the bloodstream and promote inflammation
+            throughout the body. This is why obesity is so strongly
+            associated with arthritis — not just because of the
+            mechanical load, but because of the inflammatory
+            biochemistry of excess fat tissue itself.
+          </p>
+        </div>
+        <div class="inflam-visual">
+          <div class="iv-title">Acute vs chronic inflammation — a critical distinction</div>
+          <div class="iv-items">
+            <div class="iv-item acute">
+              <span class="iv-label">✓ Acute inflammation — beneficial</span>
+              <h6>Short-term, purposeful, self-limiting</h6>
+              <p>Triggered by injury or infection. Brings healing resources to the site of damage. Resolves naturally within days to weeks. Essential for survival and recovery.</p>
+            </div>
+            <div class="iv-item chronic">
+              <span class="iv-label">❌ Chronic inflammation — damaging</span>
+              <h6>Persistent, systemic, diet-driven</h6>
+              <p>Triggered by metabolic dysfunction, insulin resistance, and pro-inflammatory foods. Circulates throughout the body. Does not resolve without dietary and metabolic intervention. Damages joints, arteries, brain, and liver simultaneously.</p>
+            </div>
+            <div class="iv-item" style="background:var(--orange-pale); border-color:rgba(249,115,22,0.2);">
+              <span class="iv-label" style="color:var(--orange);">→ The Nutrivae target</span>
+              <h6>Reduce systemic inflammation at its metabolic source</h6>
+              <p>By addressing insulin resistance, excess visceral fat, and pro-inflammatory dietary patterns — we reduce the chronic systemic inflammation that is feeding joint pain throughout the body.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- METABOLIC CONNECTION -->
+  <section class="metabolic-section">
+    <div class="container">
+      <div class="metabolic-grid">
+        <div class="metabolic-text">
+          <span class="page-label">The Metabolic Connection</span>
+          <h2 style="color:white;">
+            How metabolic dysfunction<br>
+            <em style="color:#D1FAE5;">drives joint inflammation</em>
+          </h2>
+          <p>
+            The connection between metabolic health and joint
+            inflammation is well-established but rarely communicated
+            to patients living with chronic pain. Understanding it
+            opens up an entirely different and more effective
+            approach to treatment.
+          </p>
+          <p>
+            Insulin resistance and excess visceral fat produce a
+            state of chronic low-grade systemic inflammation through
+            several mechanisms — all of which contribute to joint
+            destruction, pain amplification, and accelerated cartilage
+            degradation. Addressing these mechanisms through dietary
+            intervention reduces joint inflammation at its source —
+            rather than just suppressing the pain signal with drugs.
+          </p>
+          <div class="metabolic-points">
+            <div class="metabolic-point">
+              <div class="mp-icon">🔥</div>
+              <div class="mp-body">
+                <h6>Visceral fat produces inflammatory cytokines</h6>
+                <p>Adipose tissue actively secretes TNF-alpha, IL-6, and other inflammatory molecules that circulate and promote joint inflammation throughout the body.</p>
+              </div>
+            </div>
+            <div class="metabolic-point">
+              <div class="mp-icon">🍞</div>
+              <div class="mp-body">
+                <h6>Refined carbohydrates drive inflammatory pathways</h6>
+                <p>High glycaemic foods activate NF-kB — the master inflammatory signalling pathway — directly promoting inflammatory gene expression throughout the body.</p>
+              </div>
+            </div>
+            <div class="metabolic-point">
+              <div class="mp-icon">🛢️</div>
+              <div class="mp-body">
+                <h6>Seed oils produce pro-inflammatory arachidonic acid</h6>
+                <p>The omega-6 fatty acids in seed oils are metabolised into arachidonic acid — the direct precursor of prostaglandins and leukotrienes that produce inflammation and pain.</p>
+              </div>
+            </div>
+            <div class="metabolic-point">
+              <div class="mp-icon">🩸</div>
+              <div class="mp-body">
+                <h6>High blood sugar glycates joint proteins</h6>
+                <p>Excess blood glucose chemically attaches to collagen and other joint proteins — producing advanced glycation end-products that stiffen and damage cartilage and connective tissue.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="metabolic-stats">
+          <div class="ms-stat">
+            <span class="ms-num">↓CRP</span>
+            <span class="ms-label">C-reactive protein — the primary blood marker of systemic inflammation — falls significantly on low-carbohydrate diets</span>
+          </div>
+          <div class="ms-stat">
+            <span class="ms-num">4×</span>
+            <span class="ms-label">additional joint load per kilogram of excess weight — removed entirely as metabolic weight loss progresses</span>
+          </div>
+          <div class="ms-stat">
+            <span class="ms-num">4–8 wks</span>
+            <span class="ms-label">for measurable reduction in joint pain and stiffness reported by most patients on anti-inflammatory dietary protocols</span>
+          </div>
+          <div class="ms-stat">
+            <span class="ms-num">↓40%</span>
+            <span class="ms-label">average inflammatory marker reduction achievable through low-carbohydrate dietary intervention — without pharmaceutical anti-inflammatories</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONSEQUENCES -->
+  <section class="consequences-section">
+    <div class="container">
+      <div class="consequences-header">
+        <span class="page-label">Why It Must Be Addressed at the Root</span>
+        <h2>What chronic joint inflammation<br>leads to without intervention</h2>
+        <p style="max-width:600px; margin-top:0.8rem;">
+          Anti-inflammatory drugs manage the pain signal.
+          They do not stop the underlying inflammatory process
+          from progressing — and over time, that progression
+          produces serious and irreversible consequences.
+        </p>
+      </div>
+      <div class="consequences-grid">
+        <div class="consequence-card">
+          <span class="consequence-icon">🦴</span>
+          <h5>Progressive Cartilage Destruction</h5>
+          <p>Chronic joint inflammation progressively destroys articular cartilage — the smooth tissue protecting bone ends in joints. Once destroyed, cartilage does not regenerate — leading to bone-on-bone arthritis.</p>
+        </div>
+        <div class="consequence-card">
+          <span class="consequence-icon">🦽</span>
+          <h5>Disability and Loss of Mobility</h5>
+          <p>Advanced joint disease is one of the leading causes of disability worldwide — reducing mobility, independence, and quality of life profoundly. Early metabolic intervention can prevent this trajectory.</p>
+        </div>
+        <div class="consequence-card">
+          <span class="consequence-icon">💊</span>
+          <h5>Long-term NSAID Complications</h5>
+          <p>Chronic use of anti-inflammatory drugs carries serious risks — including gastrointestinal bleeding, kidney damage, cardiovascular events, and liver toxicity. Addressing the cause reduces the need for ongoing medication.</p>
+        </div>
+        <div class="consequence-card">
+          <span class="consequence-icon">❤️</span>
+          <h5>Cardiovascular Disease</h5>
+          <p>The same systemic inflammation driving joint pain is simultaneously damaging arterial walls and promoting atherosclerosis. Chronic joint inflammation is an independent predictor of cardiovascular disease.</p>
+        </div>
+        <div class="consequence-card">
+          <span class="consequence-icon">😔</span>
+          <h5>Depression and Social Isolation</h5>
+          <p>Chronic pain has a profound psychological impact — reducing activity, social participation, and quality of life. The depression that accompanies chronic joint disease is driven by both the pain itself and the underlying inflammation.</p>
+        </div>
+        <div class="consequence-card">
+          <span class="consequence-icon">⚡</span>
+          <h5>Accelerating Metabolic Disease</h5>
+          <p>The reduced mobility caused by joint pain reduces physical activity — worsening insulin resistance, accelerating weight gain, and creating a reinforcing cycle of metabolic deterioration and increasing inflammation.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOLUTION -->
+  <section class="solution-section">
+    <div class="container">
+      <div class="solution-grid">
+        <div class="solution-text">
+          <span class="page-label">The Nutrivae Approach</span>
+          <h2>How we reduce joint inflammation at the systemic root</h2>
+          <p>
+            Our approach to joint inflammation is systemic — targeting
+            the metabolic drivers of chronic inflammation rather than
+            simply suppressing the pain signal. This produces genuine
+            reduction in the inflammatory process — not just symptom
+            management — allowing joints to begin recovering rather
+            than continuing to deteriorate.
+          </p>
+          <p>
+            The anti-inflammatory dietary approach has strong clinical
+            evidence behind it — with low-carbohydrate, anti-inflammatory
+            diets consistently demonstrating reductions in CRP,
+            IL-6, TNF-alpha, and other inflammatory markers. For
+            patients who are also overweight, the additional
+            mechanical benefit of weight reduction compounds the
+            inflammatory reduction — producing dramatic improvements
+            in joint symptoms from two directions simultaneously.
+          </p>
+          <div class="solution-steps">
+            <div class="solution-step">
+              <div class="ss-icon">🔍</div>
+              <div class="ss-body">
+                <h6>Step 1 — Inflammatory marker assessment</h6>
+                <p>We review your CRP, ESR, uric acid, insulin, and metabolic markers to quantify your inflammatory burden and identify the primary drivers in your specific case.</p>
+              </div>
+            </div>
+            <div class="solution-step">
+              <div class="ss-icon">🥗</div>
+              <div class="ss-body">
+                <h6>Step 2 — Anti-inflammatory nutrition protocol</h6>
+                <p>Remove refined carbohydrates, seed oils, and pro-inflammatory foods. Replace with nutrient-dense, anti-inflammatory whole foods that reduce the systemic inflammatory burden directly.</p>
+              </div>
+            </div>
+            <div class="solution-step">
+              <div class="ss-icon">⚖️</div>
+              <div class="ss-body">
+                <h6>Step 3 — Metabolic weight reduction</h6>
+                <p>For overweight patients, every kilogram lost reduces knee joint load by 4 kilograms — producing mechanical relief that compounds the anti-inflammatory dietary benefit significantly.</p>
+              </div>
+            </div>
+            <div class="solution-step">
+              <div class="ss-icon">📊</div>
+              <div class="ss-body">
+                <h6>Step 4 — Monitor inflammatory markers</h6>
+                <p>Regular CRP and other inflammatory marker monitoring confirms that systemic inflammation is reducing — providing objective evidence of healing beyond symptom self-reporting.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="results-card">
+          <div class="rc-title">What patients typically experience</div>
+          <div class="rc-items">
+            <div class="rc-item">
+              <span class="rc-num">2–4 wks</span>
+              <span class="rc-label">Initial reduction in joint swelling, morning stiffness, and pain intensity as systemic inflammation begins to fall</span>
+            </div>
+            <div class="rc-item">
+              <span class="rc-num">4–8 wks</span>
+              <span class="rc-label">Measurable reduction in CRP and inflammatory markers on blood tests — objective confirmation of reduced systemic inflammation</span>
+            </div>
+            <div class="rc-item">
+              <span class="rc-num">3 months</span>
+              <span class="rc-label">Significant improvement in joint mobility, pain levels, and physical capacity — many patients reduce or eliminate pain medication</span>
+            </div>
+            <div class="rc-item">
+              <span class="rc-num">6+ mo</span>
+              <span class="rc-label">Sustained inflammation reduction with continued metabolic restoration — slowing or halting joint deterioration progressively</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq-section">
+    <div class="container">
+      <div class="faq-header">
+        <span class="page-label">Questions & Answers</span>
+        <h2>Everything you need to know</h2>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            Can diet really reduce joint pain significantly?
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              Yes — and this is supported by substantial clinical evidence. Low-carbohydrate and anti-inflammatory diets consistently reduce CRP, IL-6, and other inflammatory markers that directly contribute to joint pain and swelling. Multiple studies in arthritis patients demonstrate meaningful reductions in pain scores, joint stiffness, and anti-inflammatory drug requirements following dietary intervention. The effect is particularly strong in patients with elevated systemic inflammation and overweight — where both the inflammatory and mechanical benefits compound each other.
+            </div>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            Is my arthritis caused by getting older or by inflammation?
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              Both factors contribute — but the inflammatory component is far more modifiable than ageing. Age-related joint changes are real, but the rate and severity of joint deterioration is significantly influenced by the inflammatory environment. Many elderly people have minimal joint symptoms despite years of mechanical use — while younger people with significant metabolic dysfunction experience severe arthritis early. The inflammatory and metabolic component determines how quickly age-related changes translate into pain and disability.
+            </div>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            Should I stop my anti-inflammatory medication?
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              Never stop medication without discussing it with your doctor. We work alongside your existing pain management. As systemic inflammation reduces through dietary intervention, many patients find they need significantly less medication to manage their pain — and some are able to discontinue it entirely under medical supervision. This is always done gradually and in coordination with your prescribing physician based on your improving symptoms and inflammatory markers.
+            </div>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            Which foods are most inflammatory for joints?
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              The most pro-inflammatory dietary elements for joint health are refined carbohydrates and sugars — which activate NF-kB, the master inflammatory pathway; seed and vegetable oils high in omega-6 fatty acids (sunflower, corn, soybean, canola) — which are metabolised into pro-inflammatory arachidonic acid; and ultra-processed foods, which combine multiple inflammatory ingredients. Reducing these while increasing omega-3 fatty acids, polyphenol-rich vegetables, and quality fats produces a significant shift in the systemic inflammatory balance.
+            </div>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            Does losing weight help joint pain even if I am only slightly overweight?
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              Yes — significantly. The relationship between weight and joint load is not linear — it is multiplicative. Every kilogram of body weight produces approximately four kilograms of compressive force on the knee joint during walking, and up to eight kilograms during stair climbing. Even modest weight loss of 5–10 kilograms produces a dramatic reduction in joint stress — equivalent to removing 20–40 kilograms of load from every step. Combined with the anti-inflammatory dietary benefit, the joint pain relief from metabolic weight loss is often immediate and profound.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="condition-cta">
+    <div class="container">
+      <span class="page-label" style="color:var(--orange);display:block;text-align:center;margin-bottom:1rem;">
+        Reduce Your Inflammation Today
+      </span>
+      <h2>
+        Joint pain is manageable.<br>
+        <em style="font-style:italic;color:#D1FAE5;">The inflammation driving it is correctable.</em>
+      </h2>
+      <p>
+        Book your free 15-minute discovery call. We will assess
+        your inflammatory picture and build a plan that reduces
+        joint pain from the inside out.
+      </p>
+      <div class="cta-buttons">
+        <a href="https://wa.me/256782239258?text=Hello%20Nutrivae%2C%20I%20have%20chronic%20joint%20inflammation%20and%20would%20like%20to%20address%20the%20root%20cause."
+           target="_blank" class="btn-white">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="#047857">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+          </svg>
+          Book Free Joint Pain Consultation
+        </a>
+        <a href="conditions.html" class="btn-outline-white">View All Conditions →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- OTHER CONDITIONS -->
+  <section class="other-conditions">
+    <div class="container">
+      <h3 style="text-align:center;margin-bottom:2rem;">Other conditions we treat</h3>
+      <div class="other-grid">
+        <a href="diabetes.html" class="other-card"><span>🩸</span><p>Type 2 Diabetes</p></a>
+        <a href="obesity.html" class="other-card"><span>⚖️</span><p>Obesity & Weight Gain</p></a>
+        <a href="hypertension.html" class="other-card"><span>❤️</span><p>High Blood Pressure</p></a>
+        <a href="fatty-liver.html" class="other-card"><span>🫁</span><p>Fatty Liver Disease</p></a>
+        <a href="metabolic-syndrome.html" class="other-card"><span>🌀</span><p>Metabolic Syndrome</p></a>
+        <a href="fatigue.html" class="other-card"><span>🔋</span><p>Chronic Fatigue</p></a>
+        <a href="alzheimers.html" class="other-card"><span>🧠</span><p>Alzheimer's & Dementia</p></a>
+        <a href="depression.html" class="other-card"><span>🌙</span><p>Depression & Anxiety</p></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-logo">Nutri<span>vae</span></div>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="conditions.html">Conditions</a></li>
+          <li><a href="get-started.html">Get Started</a></li>
+        </ul>
+      </div>
+      <p class="footer-copy">© 2025 Nutrivae · Kampala, Uganda · Serving patients worldwide · Educational purposes only — always consult a qualified healthcare professional.</p>
+    </div>
+  </footer>
+
+  <script>
+    const nav = document.getElementById('mainNav');
+    window.addEventListener('scroll', () => { nav.classList.toggle('scrolled', window.scrollY > 50); });
+    function toggleFaq(button) {
+      const item = button.parentElement;
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+      if (!isOpen) item.classList.add('open');
+    }
+    // Hamburger menu
+    const hamburger = document.getElementById('navHamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('open');
+      mobileMenu.classList.toggle('open');
+    });
+    // Close menu when a link is clicked
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        hamburger.classList.remove('open');
+        mobileMenu.classList.remove('open');
+      });
+    });
+    // Close menu when scrolling
+    window.addEventListener('scroll', () => {
+      hamburger.classList.remove('open');
+      mobileMenu.classList.remove('open');
+    });
+  </script>
+</body>
+</html>

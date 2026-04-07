@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Type 2 Diabetes & Prediabetes — Nutrivae | Stop Managing. Start Reversing.</title>
+  <meta name="description" content="Every day you manage instead of reverse, the damage compounds. Nutrivae has helped hundreds end their diabetes — without surgery, without lifelong pills. Your window is open. Book free today.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+
+  <style>
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+    :root {
+      --g1: #013D20;
+      --g2: #025C30;
+      --g3: #047857;
+      --g4: #059669;
+      --g5: #10B981;
+      --g6: #D1FAE5;
+      --g7: #F0FFF6;
+      --amber: #D97706;
+      --fire: #F97316;
+      --fire-pale: #FFF4ED;
+      --white: #FFFFFF;
+      --ink: #071910;
+      --ink2: #1A4731;
+      --ink3: #3A6B50;
+      --border: rgba(4,120,87,0.13);
+      --serif: 'DM Serif Display', Georgia, serif;
+      --sans: 'DM Sans', system-ui, sans-serif;
+      --r: 14px;
+      --r2: 28px;
+      --sh: 0 4px 28px rgba(1,61,32,0.10);
+      --sh2: 0 16px 56px rgba(1,61,32,0.16);
+    }
+
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body {
+      background: var(--g7);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+    img { max-width:100%; height:auto; display:block; }
+    a { text-decoration: none; }
+
+    h1,h2,h3,h4 { font-family: var(--serif); line-height: 1.12; color: var(--ink); }
+    h1 { font-size: clamp(2.4rem, 6vw, 4rem); letter-spacing: -0.02em; }
+    h2 { font-size: clamp(1.8rem, 4vw, 2.8rem); letter-spacing: -0.02em; }
+    h3 { font-size: clamp(1.3rem, 2.5vw, 1.8rem); }
+    p  { color: var(--ink3); font-size: clamp(0.95rem, 2vw, 1.05rem); line-height: 1.8; }
+
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 clamp(1rem, 5%, 3rem); }
+    .label {
+      display: inline-block; font-size: 0.7rem; font-weight: 700;
+      letter-spacing: 0.22em; text-transform: uppercase;
+      color: var(--fire); margin-bottom: 1rem;
+    }
+
+    /* ── FLOATING CTA BAR (mobile sticky) ── */
+    .sticky-cta {
+      display: none;
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 1000;
+      background: var(--g1); padding: 12px 16px;
+      padding-bottom: max(12px, env(safe-area-inset-bottom));
+      box-shadow: 0 -4px 24px rgba(0,0,0,0.25);
+    }
+    .sticky-cta a {
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      background: linear-gradient(135deg,#F97316,#D97706);
+      color: white; font-family: var(--sans);
+      font-size: 1rem; font-weight: 700;
+      padding: 16px; border-radius: 100px;
+      width: 100%;
+    }
+
+    /* ── NAV ── */
+    .navbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 990;
+      height: 72px; display: flex; align-items: center;
+      background: rgba(240,255,246,0.97);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      transition: box-shadow 0.3s;
+    }
+    .navbar.scrolled { box-shadow: 0 4px 24px rgba(1,61,32,0.10); }
+    .navbar .container { display: flex; align-items: center; justify-content: space-between; gap: 1rem; width: 100%; }
+    .nav-logo {
+      display: flex; align-items: center; gap: 10px;
+      font-family: var(--serif); font-size: 1.55rem; flex-shrink: 0;
+    }
+    .logo-badge {
+      width: 40px; height: 40px; background: var(--g3);
+      border-radius: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .logo-text {
+      background: linear-gradient(to right,#013D20 0%,#025C30 20%,#047857 45%,#F59E0B 70%,#F97316 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+      font-weight: 700; display: inline-block;
+    }
+    .nav-links {
+      flex: 1; display: flex; justify-content: center;
+      align-items: center; gap: 0.2rem; list-style: none;
+    }
+    .nav-links a {
+      font-size: 0.875rem; font-weight: 500; padding: 8px 14px;
+      border-radius: 8px; transition: all 0.2s; color: var(--ink2);
+    }
+    .nav-links a:hover, .nav-links a.active { background: var(--g6); color: var(--g3); }
+    .nav-cta {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 10px 22px; font-size: 0.88rem; font-weight: 700;
+      background: linear-gradient(135deg,var(--g4),var(--g3));
+      color: white; border-radius: 100px; white-space: nowrap;
+      box-shadow: 0 4px 14px rgba(4,120,87,0.35);
+      transition: all 0.25s; flex-shrink: 0;
+    }
+    .nav-cta:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(4,120,87,0.45); }
+    .hamburger {
+      display: none; flex-direction: column; gap: 5px;
+      cursor: pointer; padding: 8px; border: none;
+      background: transparent; flex-shrink: 0;
+    }
+    .hamburger span {
+      display: block; width: 24px; height: 2px;
+      background: var(--g3); border-radius: 2px; transition: all 0.3s;
+    }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+    .mobile-menu {
+      display: none; position: fixed;
+      top: 72px; left: 0; right: 0; z-index: 988;
+      background: rgba(240,255,246,0.99); backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      padding: 1.2rem 1rem; flex-direction: column; gap: 4px;
+      max-height: calc(100dvh - 72px); overflow-y: auto;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      display: block; padding: 14px 16px; font-size: 1rem;
+      font-weight: 600; color: var(--g3); border-radius: var(--r);
+      transition: background 0.2s;
+    }
+    .mobile-menu a:hover { background: var(--g6); }
+    .mobile-wa {
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      margin-top: 8px; padding: 16px; font-size: 1rem; font-weight: 700;
+      background: linear-gradient(135deg,var(--fire),var(--amber));
+      color: white !important; border-radius: 100px;
+    }
+
+    /* ── BREADCRUMB ── */
+    .breadcrumb { padding-top: 72px; background: white; }
+    .bc-inner {
+      display: flex; align-items: center; gap: 7px; flex-wrap: wrap;
+      font-size: 0.78rem; color: var(--ink3); padding: 14px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .bc-inner a { color: var(--g3); font-weight: 600; }
+    .bc-inner a:hover { color: var(--fire); }
+    .bc-cur { font-weight: 700; color: var(--ink); }
+
+    /* ── HERO ── */
+    .hero {
+      padding: clamp(40px,7vw,80px) 0 clamp(52px,8vw,96px);
+      background: white; position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: ''; position: absolute; top: -100px; right: -100px;
+      width: clamp(200px,40vw,450px); height: clamp(200px,40vw,450px);
+      background: radial-gradient(circle, var(--g6), transparent 65%);
+      border-radius: 50%; opacity: 0.5; pointer-events: none;
+    }
+    .hero-grid {
+      display: grid; grid-template-columns: 1.15fr 1fr;
+      gap: clamp(2rem,5vw,5rem); align-items: center; position: relative; z-index: 1;
+    }
+    .hero h1 { margin-bottom: 1.4rem; }
+    .hero p   { font-size: clamp(1rem, 2.5vw, 1.12rem); margin-bottom: 1.2rem; }
+    .urgency-banner {
+      display: flex; align-items: flex-start; gap: 10px;
+      background: #FFF4ED; border: 1.5px solid #F97316;
+      border-radius: var(--r); padding: 12px 16px; margin: 1.5rem 0;
+    }
+    .urgency-banner .ub-icon { font-size: 1.2rem; flex-shrink: 0; margin-top: 2px; }
+    .urgency-banner p { font-size: 0.88rem; font-weight: 600; color: #7C2D12; line-height: 1.5; }
+    .verdict {
+      display: flex; align-items: center; gap: 10px;
+      background: var(--g6); border: 1px solid rgba(4,120,87,0.2);
+      border-radius: var(--r); padding: 12px 16px; margin: 1.2rem 0;
+    }
+    .verdict span { font-size: 0.88rem; font-weight: 700; color: var(--g3); }
+    .hero-cta-row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 1.6rem; }
+    .btn-fire {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 15px 30px; font-size: 0.95rem; font-weight: 700;
+      background: linear-gradient(135deg,var(--fire),var(--amber));
+      color: white; border-radius: 100px;
+      box-shadow: 0 6px 20px rgba(249,115,22,0.4); transition: all 0.25s;
+    }
+    .btn-fire:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(249,115,22,0.5); }
+    .btn-ghost {
+      display: inline-flex; align-items: center;
+      padding: 14px 26px; font-size: 0.88rem; font-weight: 700;
+      color: var(--g3); border: 2px solid var(--g3);
+      border-radius: 100px; transition: all 0.25s;
+    }
+    .btn-ghost:hover { background: var(--g6); }
+    .stat-cards { display: flex; flex-direction: column; gap: 1rem; }
+    .stat-card {
+      background: var(--g7); border: 1px solid var(--border);
+      border-radius: var(--r); padding: 1.1rem 1.4rem;
+      display: flex; align-items: center; gap: 1rem;
+      transition: box-shadow 0.25s;
+    }
+    .stat-card:hover { box-shadow: var(--sh); }
+    .sc-num {
+      font-family: var(--serif); font-size: 1.9rem;
+      color: var(--g3); flex-shrink: 0; min-width: 68px; line-height: 1;
+    }
+    .sc-txt { font-size: 0.82rem; color: var(--ink3); line-height: 1.5; }
+
+    /* ── WHAT IS IT ── */
+    .what { padding: clamp(52px,8vw,96px) 0; background: var(--g7); }
+    .what-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: clamp(2rem,5vw,5rem); align-items: start;
+    }
+    .what-text h2 { margin-bottom: 1.4rem; }
+    .what-text p  { margin-bottom: 1.2rem; }
+    .pullquote {
+      border-left: 4px solid var(--fire); padding: 1.2rem 1.5rem;
+      background: var(--fire-pale); border-radius: 0 var(--r) var(--r) 0; margin: 2rem 0;
+    }
+    .pullquote p {
+      font-family: var(--serif); font-size: 1.05rem; font-style: italic;
+      color: var(--ink); margin: 0; line-height: 1.6;
+    }
+    .overflow-card {
+      background: white; border: 1px solid var(--border);
+      border-radius: var(--r2); padding: clamp(1.2rem,3vw,2rem); box-shadow: var(--sh);
+    }
+    .oc-title {
+      font-size: 0.68rem; font-weight: 700; letter-spacing: 0.15em;
+      text-transform: uppercase; color: var(--g3); margin-bottom: 1.5rem; text-align: center;
+    }
+    .ov-step {
+      display: flex; gap: 1rem; align-items: flex-start;
+      padding: 11px 0; border-bottom: 1px solid var(--border);
+    }
+    .ov-step:last-child { border-bottom: none; }
+    .ov-num {
+      width: 28px; height: 28px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.72rem; font-weight: 700; color: white; flex-shrink: 0;
+    }
+    .ov-body h6 { font-size: 0.88rem; font-weight: 700; color: var(--ink); margin-bottom: 2px; font-family: var(--sans); }
+    .ov-body p  { font-size: 0.78rem; line-height: 1.5; margin: 0; }
+    .ov-arrow   { text-align: center; color: var(--fire); font-size: 0.9rem; padding: 2px 0; }
+
+    /* ── DAMAGE ── */
+    .damage { padding: clamp(52px,8vw,96px) 0; background: var(--g1); }
+    .damage h2 { color: white; margin-bottom: 1rem; }
+    .damage .label { color: var(--fire); }
+    .damage-intro { color: rgba(255,255,255,0.72); max-width: 640px; margin-bottom: 2.5rem; }
+    .damage-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 1rem; }
+    .damage-card {
+      background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
+      border-radius: var(--r); padding: 1.4rem; transition: background 0.25s;
+    }
+    .damage-card:hover { background: rgba(255,255,255,0.10); }
+    .dc-icon { font-size: 1.5rem; display: block; margin-bottom: 0.7rem; }
+    .damage-card h5 { font-size: 0.9rem; font-weight: 700; color: white; margin-bottom: 0.4rem; font-family: var(--sans); }
+    .damage-card p  { font-size: 0.78rem; color: rgba(255,255,255,0.62); line-height: 1.55; margin: 0; }
+
+    /* ── PROOF ── */
+    .proof { padding: clamp(52px,8vw,96px) 0; background: white; }
+    .proof-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem,5vw,5rem); align-items: center; }
+    .proof-text h2 { margin-bottom: 1.4rem; }
+    .proof-text p  { margin-bottom: 1.2rem; }
+    .proof-steps { display: flex; flex-direction: column; gap: 1rem; margin-top: 1.8rem; }
+    .ps {
+      display: flex; gap: 1rem; align-items: flex-start;
+      padding: 1.2rem; background: var(--g7);
+      border: 1px solid var(--border); border-radius: var(--r); transition: border-color 0.25s;
+    }
+    .ps:hover { border-color: var(--g5); }
+    .ps-icon {
+      width: 42px; height: 42px; background: var(--g6);
+      border-radius: 10px; display: flex; align-items: center;
+      justify-content: center; font-size: 1rem; flex-shrink: 0;
+    }
+    .ps-body h6 { font-size: 0.9rem; font-weight: 700; color: var(--ink); margin-bottom: 3px; font-family: var(--sans); }
+    .ps-body p  { font-size: 0.83rem; line-height: 1.55; margin: 0; }
+    .results-panel {
+      background: var(--g1); border-radius: var(--r2); padding: clamp(1.5rem,4vw,2.5rem); color: white;
+    }
+    .rp-title {
+      font-size: 0.68rem; font-weight: 700; letter-spacing: 0.15em;
+      text-transform: uppercase; color: rgba(255,255,255,0.45); margin-bottom: 1.5rem; text-align: center;
+    }
+    .rp-items { display: flex; flex-direction: column; gap: 1rem; }
+    .rp-item {
+      display: flex; align-items: center; gap: 1rem;
+      padding: 1rem; background: rgba(255,255,255,0.07); border-radius: var(--r);
+    }
+    .rp-num { font-family: var(--serif); font-size: 1.75rem; color: var(--fire); flex-shrink: 0; min-width: 70px; line-height: 1; }
+    .rp-lbl { font-size: 0.82rem; color: rgba(255,255,255,0.72); line-height: 1.5; }
+
+    /* ── HOW IT WORKS ── */
+    .how { padding: clamp(52px,8vw,96px) 0; background: var(--g7); }
+    .how-header { text-align: center; max-width: 680px; margin: 0 auto 3.5rem; }
+    .how-header h2 { margin-bottom: 1rem; }
+    .how-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem; }
+    .how-card {
+      background: white; border: 1px solid var(--border);
+      border-radius: var(--r2); padding: clamp(1.4rem,3vw,2rem);
+      box-shadow: var(--sh); transition: transform 0.3s, box-shadow 0.3s; text-align: center;
+    }
+    .how-card:hover { transform: translateY(-6px); box-shadow: var(--sh2); }
+    .how-step {
+      width: 50px; height: 50px; background: var(--g3); color: white;
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      font-family: var(--serif); font-size: 1.4rem; font-weight: 700;
+      margin: 0 auto 1.2rem;
+    }
+    .how-card h4 { font-family: var(--serif); font-size: 1.15rem; margin-bottom: 0.8rem; }
+    .how-card p  { font-size: 0.88rem; line-height: 1.7; }
+
+    /* ── URGENCY STRIP ── */
+    .urgency-strip {
+      background: linear-gradient(135deg,var(--fire),var(--amber));
+      padding: 28px 0; text-align: center;
+    }
+    .urgency-strip p {
+      color: white; font-size: clamp(0.9rem,2.5vw,1.1rem);
+      font-weight: 700; margin: 0; letter-spacing: 0.01em;
+    }
+    .urgency-strip span { opacity: 0.85; font-weight: 400; }
+
+    /* ── FAQ ── */
+    .faq { padding: clamp(52px,8vw,96px) 0; background: white; }
+    .faq-header { text-align: center; margin-bottom: 3rem; }
+    .faq-header h2 { margin-bottom: 0.8rem; }
+    .faq-list { max-width: 820px; margin: 0 auto; display: flex; flex-direction: column; gap: 0.9rem; }
+    .faq-item { border: 1px solid var(--border); border-radius: var(--r); overflow: hidden; }
+    .faq-q {
+      width: 100%; background: none; border: none; padding: clamp(1rem,3vw,1.2rem) clamp(1rem,3vw,1.4rem);
+      text-align: left; display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+      cursor: pointer; font-family: var(--sans); font-size: clamp(0.88rem,2.5vw,0.95rem);
+      font-weight: 700; color: var(--ink); transition: background 0.2s;
+    }
+    .faq-q:hover { background: var(--g7); }
+    .faq-icon {
+      width: 26px; height: 26px; background: var(--g6); border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.75rem; color: var(--g3); font-weight: 700; flex-shrink: 0;
+      transition: transform 0.25s, background 0.25s;
+    }
+    .faq-item.open .faq-icon { transform: rotate(45deg); background: var(--g3); color: white; }
+    .faq-body { max-height: 0; overflow: hidden; transition: max-height 0.35s ease; }
+    .faq-item.open .faq-body { max-height: 500px; }
+    .faq-body-inner {
+      padding: 0 clamp(1rem,3vw,1.4rem) 1.2rem;
+      font-size: clamp(0.86rem,2vw,0.9rem); color: var(--ink3); line-height: 1.8;
+      border-top: 1px solid var(--border); padding-top: 1rem;
+    }
+
+    /* ── CTA ── */
+    .cta-section {
+      padding: clamp(64px,10vw,112px) 0;
+      background: linear-gradient(150deg,var(--g1) 0%,var(--g2) 60%,var(--g3) 100%);
+      text-align: center; position: relative; overflow: hidden;
+    }
+    .cta-section::after {
+      content: ''; position: absolute; bottom: -60px; left: -60px;
+      width: 300px; height: 300px; border-radius: 50%;
+      background: rgba(255,255,255,0.03); pointer-events: none;
+    }
+    .cta-section h2 { color: white; max-width: 600px; margin: 0 auto 1.2rem; }
+    .cta-section p { color: rgba(255,255,255,0.72); max-width: 500px; margin: 0 auto 2.5rem; font-size: 1.05rem; }
+    .cta-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    .btn-white {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 16px 36px; background: white; color: var(--g3);
+      border-radius: 100px; font-size: 0.95rem; font-weight: 700; transition: all 0.25s;
+    }
+    .btn-white:hover { background: var(--g6); transform: translateY(-2px); }
+    .btn-outline-w {
+      display: inline-flex; align-items: center;
+      padding: 15px 32px; background: transparent; color: white;
+      border: 2px solid rgba(255,255,255,0.5); border-radius: 100px;
+      font-size: 0.95rem; font-weight: 700; transition: all 0.25s;
+    }
+    .btn-outline-w:hover { border-color: white; background: rgba(255,255,255,0.1); }
+
+    /* ── OTHER CONDITIONS ── */
+    .other { padding: clamp(52px,8vw,80px) 0; background: var(--g7); }
+    .other h3 { text-align: center; margin-bottom: 2rem; }
+    .other-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 1rem; }
+    .other-card {
+      background: white; border: 1px solid var(--border); border-radius: var(--r);
+      padding: 1.2rem; text-align: center; transition: all 0.25s;
+    }
+    .other-card:hover { border-color: var(--g5); background: var(--g6); transform: translateY(-3px); }
+    .other-card span { font-size: 1.4rem; display: block; margin-bottom: 0.4rem; }
+    .other-card p    { font-size: 0.8rem; font-weight: 600; color: var(--ink3); margin: 0; }
+
+    /* ── FOOTER ── */
+    .footer { background: #031E0E; padding: clamp(32px,5vw,48px) 0 24px; }
+    .footer-inner {
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 1.5rem; padding-bottom: 1.5rem;
+      border-bottom: 1px solid rgba(255,255,255,0.07); margin-bottom: 1.5rem;
+    }
+    .footer-logo { font-family: var(--serif); font-size: 1.4rem; color: white; }
+    .footer-logo span { color: var(--fire); }
+    .footer-links { display: flex; gap: 2rem; list-style: none; flex-wrap: wrap; }
+    .footer-links a { font-size: 0.84rem; color: rgba(255,255,255,0.45); transition: color 0.2s; }
+    .footer-links a:hover { color: white; }
+    .footer-copy { font-size: 0.75rem; color: rgba(255,255,255,0.2); text-align: center; }
+
+    /* ──────────────────────────
+       RESPONSIVE: TABLET ≤960
+    ────────────────────────── */
+    @media (max-width: 960px) {
+      .nav-links { display: none !important; }
+      .nav-cta   { display: none; }
+      .hamburger { display: flex; }
+
+      .hero-grid,
+      .what-grid,
+      .proof-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+
+      .damage-grid { grid-template-columns: repeat(2,1fr); }
+      .how-grid    { grid-template-columns: 1fr; gap: 1.2rem; }
+      .other-grid  { grid-template-columns: repeat(2,1fr); }
+
+      .stat-cards { flex-direction: row; flex-wrap: wrap; }
+      .stat-card  { flex: 1 1 calc(50% - 0.5rem); min-width: 190px; }
+
+      .footer-inner { flex-direction: column; align-items: flex-start; }
+      .footer-links { gap: 1rem; }
+    }
+
+    /* ──────────────────────────
+       RESPONSIVE: MOBILE ≤600
+    ────────────────────────── */
+    @media (max-width: 600px) {
+      .navbar { height: 64px; }
+      .mobile-menu { top: 64px; }
+      .breadcrumb { padding-top: 64px; }
+
+      /* show sticky bottom CTA, offset body for it */
+      .sticky-cta { display: block; }
+      body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
+
+      .hero-cta-row { flex-direction: column; }
+      .hero-cta-row a { width: 100%; justify-content: center; text-align: center; }
+
+      .stat-cards { flex-direction: column; }
+      .stat-card  { flex: 1 1 100%; }
+      .sc-num     { font-size: 1.7rem; min-width: 58px; }
+
+      .damage-grid { grid-template-columns: 1fr; gap: 0.8rem; }
+
+      .how-grid { grid-template-columns: 1fr; }
+
+      .other-grid { grid-template-columns: repeat(2,1fr); gap: 0.7rem; }
+      .other-card { padding: 0.9rem 0.7rem; }
+
+      .cta-btns { flex-direction: column; align-items: center; }
+      .cta-btns a { width: 100%; max-width: 100%; justify-content: center; }
+
+      .footer-links { flex-direction: column; gap: 0.5rem; }
+      .footer-links a { font-size: 0.9rem; }
+
+      .overflow-card { padding: 1.2rem; }
+      .ov-body h6   { font-size: 0.83rem; }
+      .ov-body p    { font-size: 0.75rem; }
+
+      .results-panel { padding: 1.5rem 1.2rem; }
+      .rp-num { font-size: 1.5rem; min-width: 58px; }
+
+      .faq-q { padding: 1rem; font-size: 0.88rem; }
+      .faq-body-inner { padding: 0 1rem 1rem; font-size: 0.84rem; }
+      .faq-item.open .faq-body { max-height: 600px; }
+
+      .urgency-banner p { font-size: 0.84rem; }
+    }
+
+    /* ──────────────────────────
+       RESPONSIVE: VERY SMALL ≤380
+    ────────────────────────── */
+    @media (max-width: 380px) {
+      .other-grid { grid-template-columns: 1fr; }
+      .stat-card  { flex-direction: column; gap: 0.4rem; }
+      .sc-num     { min-width: auto; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── STICKY MOBILE CTA ── -->
+  <div class="sticky-cta">
+    <a href="https://wa.me/256782239258?text=Hello%20Nutrivae%2C%20I%20have%20Type%202%20Diabetes%20and%20would%20like%20to%20start%20my%20reversal." target="_blank">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+      Claim My Free Reversal Call — Right Now
+    </a>
+  </div>
+
+  <!-- ── NAV ── -->
+  <nav class="navbar" id="mainNav">
+    <div class="container">
+      <a href="index.html" class="nav-logo">
+        <span class="logo-badge">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+            <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+          </svg>
+        </span>
+        <span class="logo-text">Nutrivae</span>
+      </a>
+      <button class="hamburger" id="navHamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links">
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="conditions.html" class="active">Conditions</a></li>
+        <li><a href="evidence.html">Evidence</a></li>
+        <li><a href="get-started.html">Get Started</a></li>
+        <li><a href="blog.html">Blog</a></li>
+      </ul>
+      <a href="https://wa.me/256782239258?text=Hello%20Nutrivae%2C%20I%20have%20Type%202%20Diabetes%20and%20would%20like%20to%20start%20my%20reversal." target="_blank" class="nav-cta">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+        Reverse My Diabetes — Free
+      </a>
+    </div>
+  </nav>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="about.html">About Us</a>
+    <a href="services.html">Services</a>
+    <a href="conditions.html">Conditions</a>
+    <a href="evidence.html">Evidence</a>
+    <a href="get-started.html">Get Started</a>
+    <a href="blog.html">Blog</a>
+    <a href="https://wa.me/256782239258?text=Hello%20Nutrivae%2C%20I%20want%20to%20reverse%20my%20diabetes." target="_blank" class="mobile-wa">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+      Claim Free Consultation Now
+    </a>
+  </div>
+
+
+  <!-- ── BREADCRUMB ── -->
+  <div class="breadcrumb">
+    <div class="container">
+      <div class="bc-inner">
+        <a href="index.html">Home</a>
+        <span>›</span>
+        <a href="conditions.html">Conditions</a>
+        <span>›</span>
+        <span class="bc-cur">Type 2 Diabetes & Prediabetes</span>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ── HERO ── -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-grid">
+
+        <div>
+          <span class="label">Type 2 Diabetes & Prediabetes</span>
+          <h1>Your doctor said<br>it's for life.<br><em style="color:var(--g3);">They were wrong.</em></h1>
+
+          <p>
+            Right now, your blood sugar is high — and every passing month on
+            medication, the damage quietly spreads to your eyes, kidneys, heart,
+            and nerves. You deserve to know the truth: <strong style="color:var(--ink);">Type 2 diabetes is
+            reversible.</strong> Not managed. Not suppressed. <em>Reversed.</em>
+          </p>
+
+          <div class="urgency-banner">
+            <span class="ub-icon">⏰</span>
+            <p>Every month you spend only managing your blood sugar — instead of reversing it — the damage to your organs compounds silently. The sooner you act, the more you protect.</p>
+          </div>
+
+          <div class="verdict">
+            <span>✅</span>
+            <span>Nutrivae verdict: Fully reversible through targeted nutrition & therapeutic fasting — no surgery, no lifelong pills.</span>
+          </div>
+
+          <p>
+            Mainstream medicine teaches you to live with diabetes. We teach your
+            body to leave it behind. Our clinical nutrition protocols have helped
+            hundreds of patients reduce — and eliminate — their medication. Yours
+            could be the next success story. But you have to reach out first.
+          </p>
+
+          <div class="hero-cta-row">
+            <a href="https://wa.me/256782239258?text=Hello%20Nutrivae%2C%20I%20have%20Type%202%20Diabetes%20and%20would%20like%20to%20start%20my%20reversal." target="_blank" class="btn-fire">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+              Start My Reversal — It's Free
+            </a>
+            <a href="evidence.html" class="btn-ghost">See the Clinical Evidence →</a>
+          </div>
+        </div>
+
+        <div class="stat-cards">
+          <div class="stat-card">
+            <span class="sc-num">52%</span>
+            <span class="sc-txt">of adults now have diabetes or prediabetes. For the first time in human history, sick is the majority. You are not alone — but you don't have to stay here.</span>
+          </div>
+          <div class="stat-card">
+            <span class="sc-num">1980</span>
+            <span class="sc-txt">is when this epidemic exploded — just one generation ago. Diet changed, not your genetics. That means what diet broke, diet can fix.</span>
+          </div>
+          <div class="stat-card">
+            <span class="sc-num">0</span>
+            <span class="sc-txt">wild animals develop Type 2 diabetes. Zero. This is an entirely modern, human-made disease — which means it is entirely reversible with the right intervention.</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ── WHAT IS IT ── -->
+  <section class="what">
+    <div class="container">
+      <div class="what-grid">
+
+        <div class="what-text">
+          <span class="label">Why Most Treatments Fail You</span>
+          <h2>The truth your prescription never came with</h2>
+          <p>
+            Doctors tell you your blood sugar is too high and prescribe
+            medication to lower the number. But here is what they are rarely
+            trained to explain: the high blood sugar is not the disease — it
+            is the <em>symptom</em> of something happening deeper inside every
+            cell of your body.
+          </p>
+          <p>
+            Type 2 diabetes is an overflow phenomenon. Your body can only
+            store a finite amount of glucose — in the liver, muscles, and cells.
+            When decades of sugar and refined carbohydrates overfill that storage,
+            glucose spills into the bloodstream. The overflow is what registers
+            on your blood test. The real damage is quietly happening everywhere else.
+          </p>
+          <div class="pullquote">
+            <p>
+              "Imagine your body as a bowl. After years of excess sugar, the bowl
+              is full. Every meal causes another spill. High blood sugar is the
+              spill you can measure. But the bowl is full in your liver, your
+              kidneys, your arteries. Medication mops the counter. Nutrivae
+              empties the bowl."
+            </p>
+          </div>
+          <p>
+            When insulin is prescribed to push glucose out of the blood and into
+            already-saturated cells, the test numbers improve — but the glucose
+            is merely hidden in your organs, nerves, and tissues, where it continues
+            its slow, silent destruction. This is why millions of well-managed
+            diabetics still lose their sight, their kidneys, and their limbs.
+            <strong style="color:var(--ink);">Management is not reversal. And you deserve reversal.</strong>
+          </p>
+        </div>
+
+        <div class="overflow-card">
+          <div class="oc-title">The Overflow Model — How Type 2 Develops</div>
+          <div>
+            <div class="ov-step">
+              <div class="ov-num" style="background:#10B981;">1</div>
+              <div class="ov-body">
+                <h6>Years of sugar & refined carbs</h6>
+                <p>Blood glucose rises repeatedly. Insulin floods in to push it into cells.</p>
+              </div>
+            </div>
+            <div class="ov-arrow">↓</div>
+            <div class="ov-step">
+              <div class="ov-num" style="background:#F59E0B;">2</div>
+              <div class="ov-body">
+                <h6>Cells reach capacity — the bowl is full</h6>
+                <p>Cells can't accept more glucose. The body demands ever more insulin to force it in.</p>
+              </div>
+            </div>
+            <div class="ov-arrow">↓</div>
+            <div class="ov-step">
+              <div class="ov-num" style="background:#F97316;">3</div>
+              <div class="ov-body">
+                <h6>Glucose overflows into the bloodstream</h6>
+                <p>The "high blood sugar" your doctor sees is just the visible overflow — the tip of the iceberg.</p>
+              </div>
+            </div>
+            <div class="ov-arrow">↓</div>
+            <div class="ov-step">
+              <div class="ov-num" style="background:#EF4444;">4</div>
+              <div class="ov-body">
+                <h6>Medication hides the numbers — not the damage</h6>
+                <p>Drugs push glucose back into already-saturated cells. The test looks better. The organs keep deteriorating.</p>
+              </div>
+            </div>
+            <div class="ov-arrow">↓</div>
+            <div class="ov-step">
+              <div class="ov-num" style="background:#047857;">5</div>
+              <div class="ov-body">
+                <h6 style="color:#047857;">✦ The Nutrivae Solution — Empty the Bowl</h6>
+                <p>Remove dietary sugar. Fast therapeutically. Drain the excess. Insulin falls. The condition reverses.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ── DAMAGE ── -->
+  <section class="damage">
+    <div class="container">
+      <span class="label">Why Waiting Is the Costliest Decision You Can Make</span>
+      <h2>What unchecked glucose is doing<br>to your body <em style="color:var(--fire);">right now</em></h2>
+      <p class="damage-intro">
+        This is not a future risk. If your HbA1c is elevated today, the damage
+        is happening today — to every organ simultaneously. Managing blood sugar
+        with medication slows some of this. It does not stop it. Only reversal does.
+      </p>
+      <div class="damage-grid">
+        <div class="damage-card">
+          <span class="dc-icon">👁️</span>
+          <h5>Your Eyes</h5>
+          <p>Diabetic retinopathy silently destroys retinal blood vessels. It is the #1 cause of blindness in working-age adults. It gives no warning before vision is gone.</p>
+        </div>
+        <div class="damage-card">
+          <span class="dc-icon">🫘</span>
+          <h5>Your Kidneys</h5>
+          <p>Diabetic nephropathy is the leading cause of kidney failure requiring dialysis worldwide. It develops over 10–15 years of "managed" diabetes — invisibly.</p>
+        </div>
+        <div class="damage-card">
+          <span class="dc-icon">❤️</span>
+          <h5>Your Heart</h5>
+          <p>Diabetes multiplies your heart attack and stroke risk by 2 to 4 times. Cardiovascular disease kills more diabetics than any complication. It is not inevitable.</p>
+        </div>
+        <div class="damage-card">
+          <span class="dc-icon">🧠</span>
+          <h5>Your Brain</h5>
+          <p>Alzheimer's is now called "Type 3 diabetes." Your brain becomes insulin-resistant and loses the ability to use glucose for energy — the same root cause, a different organ.</p>
+        </div>
+        <div class="damage-card">
+          <span class="dc-icon">🦵</span>
+          <h5>Your Nerves</h5>
+          <p>Diabetic neuropathy starts as tingling in the feet and progresses to burning pain, numbness, and loss of sensation as nerve fibres are slowly destroyed by glucose overload.</p>
+        </div>
+        <div class="damage-card">
+          <span class="dc-icon">🦶</span>
+          <h5>Your Legs & Feet</h5>
+          <p>Poor circulation plus nerve damage creates wounds that refuse to heal — leading to the most preventable outcome in modern medicine: limb amputation.</p>
+        </div>
+        <div class="damage-card">
+          <span class="dc-icon">🫀</span>
+          <h5>Your Blood Vessels</h5>
+          <p>Every vessel in your body — from the tiny capillaries in your retina to the arteries feeding your heart — is being damaged by the same excess glucose circulating right now.</p>
+        </div>
+        <div class="damage-card">
+          <span class="dc-icon">🦠</span>
+          <h5>Your Immune System</h5>
+          <p>High glucose impairs the white blood cells that protect you. Infections strike harder, last longer, and are far more dangerous. Your body's defences are compromised daily.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ── PROOF ── -->
+  <section class="proof">
+    <div class="container">
+      <div class="proof-grid">
+
+        <div class="proof-text">
+          <span class="label">The Nutrivae Reversal Method</span>
+          <h2>How we actually end your diabetes — not just manage it</h2>
+          <p>
+            Before pharmaceutical insulin was discovered in the 1920s, dietary
+            restriction was the gold standard treatment for diabetes — because it
+            worked. Then pills became more profitable than food. A century later,
+            the science has returned to the same conclusion: <strong style="color:var(--ink);">the cause is dietary.
+            The cure is dietary.</strong>
+          </p>
+          <p>
+            The solution is not complicated once you understand the cause. If
+            diabetes is excess glucose stored throughout the body, the answer is
+            to stop adding more and burn through what is there. Nutrivae's
+            protocol combines precision low-carbohydrate nutrition with
+            medically supervised therapeutic fasting — the most effective
+            one-two intervention documented in clinical literature.
+          </p>
+          <div class="proof-steps">
+            <div class="ps">
+              <div class="ps-icon">🥗</div>
+              <div class="ps-body">
+                <h6>Step 1 — Cut the glucose supply</h6>
+                <p>A personalised low-carbohydrate plan eliminates the primary driver of chronically elevated blood glucose and insulin — immediately.</p>
+              </div>
+            </div>
+            <div class="ps">
+              <div class="ps-icon">⏱️</div>
+              <div class="ps-body">
+                <h6>Step 2 — Drain the stored excess</h6>
+                <p>Therapeutic fasting protocols allow insulin to fall and your body to burn through decades of stored glucose — emptying the bowl at last.</p>
+              </div>
+            </div>
+            <div class="ps">
+              <div class="ps-icon">📊</div>
+              <div class="ps-body">
+                <h6>Step 3 — Track and confirm reversal</h6>
+                <p>Regular HbA1c monitoring and blood sugar tracking shows you — in real numbers — the reversal happening in your body. No guessing. Proof.</p>
+              </div>
+            </div>
+            <div class="ps">
+              <div class="ps-icon">🔄</div>
+              <div class="ps-body">
+                <h6>Step 4 — Lock in lasting freedom</h6>
+                <p>Long-term lifestyle integration ensures you never slide back. This is not a diet. It is your new normal — and you will love the way it feels.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="results-panel">
+          <div class="rp-title">What Reversal Looks Like — Real Patient Outcomes</div>
+          <div class="rp-items">
+            <div class="rp-item">
+              <span class="rp-num">Week 1</span>
+              <span class="rp-lbl">Most patients notice more stable energy, reduced hunger, and improving blood sugar readings within the very first week of the protocol.</span>
+            </div>
+            <div class="rp-item">
+              <span class="rp-num">↓70%</span>
+              <span class="rp-lbl">average reduction in insulin and oral medication requirements within just the first 3 months — supervised and safe.</span>
+            </div>
+            <div class="rp-item">
+              <span class="rp-num">3–6 mo</span>
+              <span class="rp-lbl">for significant, measurable HbA1c reduction in patients who follow the full protocol. Not years. Months.</span>
+            </div>
+            <div class="rp-item">
+              <span class="rp-num">5.7%</span>
+              <span class="rp-lbl">HbA1c — the full-remission threshold. Our goal for every Type 2 diabetes patient is to get below it and stay there — for good.</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ── HOW IT WORKS ── -->
+  <section class="how">
+    <div class="container">
+      <div class="how-header">
+        <span class="label">Your Reversal Starts Today</span>
+        <h2>Three steps from where you are<br>to where you deserve to be</h2>
+        <p>You don't need to figure this out alone. We have done it hundreds of times. Here is exactly what happens when you reach out.</p>
+      </div>
+      <div class="how-grid">
+        <div class="how-card">
+          <div class="how-step">1</div>
+          <h4>Your Free Discovery Call</h4>
+          <p>A free 15-minute call where we review your HbA1c, your medications, your symptoms, and your goals. We tell you honestly — with no sales pressure — exactly how reversal works for your specific situation. Zero commitment required.</p>
+        </div>
+        <div class="how-card">
+          <div class="how-step">2</div>
+          <h4>Your Personal Reversal Blueprint</h4>
+          <p>A fully bespoke low-carbohydrate nutrition protocol, therapeutic fasting schedule, and blood sugar monitoring plan — built around your body, your life, and your lab results. Not a generic diet. Your plan.</p>
+        </div>
+        <div class="how-card">
+          <div class="how-step">3</div>
+          <h4>Guided Support Until You're Free</h4>
+          <p>Regular check-ins via WhatsApp, video, or phone. We track your markers, adjust as you improve, and celebrate every milestone with you — all the way to full reversal and permanent freedom from medication.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ── URGENCY STRIP ── -->
+  <div class="urgency-strip">
+    <div class="container">
+      <p>
+        🔥 Your first consultation is completely free.
+        <span> Spots are limited each week — the sooner you act, the sooner you heal.</span>
+      </p>
+    </div>
+  </div>
+
+
+  <!-- ── FAQ ── -->
+  <section class="faq">
+    <div class="container">
+      <div class="faq-header">
+        <span class="label">Your Questions, Answered</span>
+        <h2>Still on the fence? Read this first.</h2>
+        <p style="color:var(--ink3); margin-top:0.5rem;">These are the questions every new patient asks. We believe in honest answers.</p>
+      </div>
+      <div class="faq-list">
+
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            Can Type 2 diabetes truly be fully reversed — not just controlled?
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-body">
+            <div class="faq-body-inner">
+              Yes — and this is no longer fringe science. Multiple peer-reviewed clinical trials now confirm full remission of Type 2 diabetes through dietary intervention. Type 2 diabetes is a dietary disease caused by excess stored glucose. Remove the excess — through low-carbohydrate nutrition and therapeutic fasting — and the underlying condition reverses. Not just the blood sugar reading. The condition. Many of our patients achieve full remission with HbA1c below 5.7% within 3–6 months of committing to the protocol.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            Do I need to stop my medication immediately?
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-body">
+            <div class="faq-body-inner">
+              Never stop medication without guidance from your prescribing doctor. We work alongside your existing care — not against it. As your blood sugar improves (and it improves quickly for most patients), your doctor will reduce your medication accordingly. Our role is to guide you to the point where you no longer need it. The reduction is the result of reversal — not something you force before it happens.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            How quickly will I see results?
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-body">
+            <div class="faq-body-inner">
+              Most patients notice meaningful improvements within the first two weeks — more stable energy, reduced cravings, and improving blood sugar readings. Significant HbA1c reduction typically occurs within 3–6 months of consistent application. Full remission — HbA1c below 5.7% without medication — is achievable for most patients within 6–12 months, depending on how long the condition has been present and how closely the protocol is followed.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            Is fasting safe for someone with diabetes?
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-body">
+            <div class="faq-body-inner">
+              Therapeutic fasting, done correctly with proper medical supervision and monitoring, is safe and highly effective for most Type 2 diabetes patients. It is critical to monitor blood sugar closely — especially for patients on insulin or sulphonylureas, where medication dosing must be adjusted to prevent hypoglycaemia. We guide every patient through this carefully and design fasting protocols matched to their individual situation, health status, and medication profile. You are never doing this unsupported.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            What if I have had diabetes for ten or fifteen years?
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-body">
+            <div class="faq-body-inner">
+              Duration affects the pace of reversal — not the possibility of it. Patients who have had Type 2 diabetes for 5, 10, or even 15+ years have achieved significant reversal through dietary intervention. The key factor is whether some pancreatic function remains — which is the case for the vast majority of Type 2 diabetes patients regardless of how long they have had the condition. We assess this during your initial consultation and give you honest, realistic expectations for your specific case.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            What does the Nutrivae programme cost?
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-body">
+            <div class="faq-body-inner">
+              Your first discovery call is completely free — no credit card, no commitment. After that, personalised packages start from $79/month — significantly less than the ongoing cost of diabetes medication, monitoring supplies, and specialist visits. We also offer a Total Transformation package at $179/month for patients who want weekly support and full lab review. When you consider that reversal eliminates those costs permanently, the investment pays for itself. Reach out on WhatsApp and we will walk you through what fits your situation best.
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ── CTA ── -->
+  <section class="cta-section">
+    <div class="container">
+      <span class="label" style="color:var(--fire);">The Decision That Changes Everything</span>
+      <h2>
+        Type 2 diabetes is reversible.<br>
+        <em style="color:var(--g6);">Your reversal starts with one conversation.</em>
+      </h2>
+      <p>
+        Book your free 15-minute discovery call. No pitch. No pressure.
+        We will review your situation and tell you exactly what reversal
+        looks like for your specific case — honestly.
+      </p>
+      <div class="cta-btns">
+        <a href="https://wa.me/256782239258?text=Hello%20Nutrivae%2C%20I%20have%20Type%202%20Diabetes%20and%20would%20like%20to%20start%20my%20reversal." target="_blank" class="btn-white">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="#047857"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+          Book Free Reversal Consultation
+        </a>
+        <a href="conditions.html" class="btn-outline-w">View All Conditions →</a>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ── OTHER CONDITIONS ── -->
+  <section class="other">
+    <div class="container">
+      <h3>Other conditions we reverse</h3>
+      <div class="other-grid">
+        <a href="obesity.html" class="other-card"><span>⚖️</span><p>Obesity & Weight Gain</p></a>
+        <a href="hypertension.html" class="other-card"><span>❤️</span><p>High Blood Pressure</p></a>
+        <a href="fatty-liver.html" class="other-card"><span>🫁</span><p>Fatty Liver Disease</p></a>
+        <a href="metabolic-syndrome.html" class="other-card"><span>🌀</span><p>Metabolic Syndrome</p></a>
+        <a href="fatigue.html" class="other-card"><span>🔋</span><p>Chronic Fatigue</p></a>
+        <a href="pcos.html" class="other-card"><span>💧</span><p>PCOS</p></a>
+        <a href="alzheimers.html" class="other-card"><span>🧠</span><p>Alzheimer's & Dementia</p></a>
+        <a href="depression.html" class="other-card"><span>🌙</span><p>Depression & Anxiety</p></a>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ── FOOTER ── -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-logo">Nutri<span>vae</span></div>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="conditions.html">Conditions</a></li>
+          <li><a href="get-started.html">Get Started</a></li>
+        </ul>
+      </div>
+      <p class="footer-copy">
+        © 2025 Nutrivae · Kampala, Uganda · Serving patients worldwide ·
+        For educational purposes. Always consult a qualified healthcare professional before changing medication.
+      </p>
+    </div>
+  </footer>
+
+
+  <script>
+    // Nav scroll shadow
+    const nav = document.getElementById('mainNav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 50);
+    }, { passive: true });
+
+    // Hamburger menu
+    const burger = document.getElementById('navHamburger');
+    const menu   = document.getElementById('mobileMenu');
+    burger.addEventListener('click', () => {
+      burger.classList.toggle('open');
+      menu.classList.toggle('open');
+    });
+    menu.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => {
+        burger.classList.remove('open');
+        menu.classList.remove('open');
+      });
+    });
+    window.addEventListener('scroll', () => {
+      burger.classList.remove('open');
+      menu.classList.remove('open');
+    }, { passive: true });
+
+    // FAQ accordion
+    function toggleFaq(btn) {
+      const item   = btn.parentElement;
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+      if (!isOpen) item.classList.add('open');
+    }
+  </script>
+
+</body>
+</html>

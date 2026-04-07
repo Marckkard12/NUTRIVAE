@@ -1,0 +1,1162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Services — Nutrivae</title>
+  <meta name="description" content="Seven specialist services built on one truth — chronic disease is reversible when you address the cause. Nutrivae. Where the world comes to reverse chronic disease.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    :root {
+      --green-deep:#047857; --green-mid:#059669; --green-lt:#10B981;
+      --green-mist:#D1FAE5; --orange:#F97316; --orange-pale:#FFEDD5;
+      --cream:#F0FFF4; --white:#FFFFFF; --ink:#0D1F11; --ink-lt:#2C6E49;
+      --border:rgba(4,120,87,0.12); --shadow:0 4px 24px rgba(13,31,17,0.08);
+      --shadow-lg:0 12px 48px rgba(13,31,17,0.12);
+      --serif:'Cormorant Garamond',Georgia,serif;
+      --sans:'Plus Jakarta Sans',system-ui,sans-serif;
+      --radius:12px; --radius-lg:24px;
+      --forest:linear-gradient(135deg,#059669 0%,#047857 35%,#034D37 65%,#022C20 100%);
+    }
+    html { scroll-behavior:smooth; }
+    body { background:var(--cream); color:var(--ink); font-family:var(--sans); line-height:1.7; overflow-x:hidden; }
+    h1,h2,h3,h4 { font-family:var(--serif); line-height:1.15; color:var(--ink); }
+    h1 { font-size:clamp(2.6rem,5vw,4.8rem); font-weight:700; letter-spacing:-0.025em; }
+    h2 { font-size:clamp(1.8rem,3vw,2.8rem); font-weight:700; letter-spacing:-0.02em; }
+    h3 { font-size:clamp(1.4rem,2.5vw,2rem); font-weight:700; }
+    p  { color:var(--ink-lt); line-height:1.8; font-size:1rem; }
+    a  { text-decoration:none; }
+    .container { max-width:1200px; margin:0 auto; padding:0 4%; }
+
+    /* NAV */
+    .navbar { position:fixed; top:0; left:0; right:0; z-index:999; height:80px; display:flex; align-items:center; background:rgba(240,255,244,0.96); backdrop-filter:blur(18px); border-bottom:1px solid var(--border); transition:box-shadow 0.3s; }
+    .navbar.scrolled { box-shadow:0 4px 24px rgba(13,31,17,0.08); }
+    .navbar .container { width:100%; display:flex; align-items:center; justify-content:space-between; gap:2rem; }
+    .nav-logo { font-family:var(--serif); font-size:1.65rem; font-weight:700; display:flex; align-items:center; gap:10px; text-decoration:none; flex-shrink:0; }
+    .logo-badge { width:44px; height:44px; background:var(--green-deep); border-radius:12px; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0; }
+    .logo-text { background:linear-gradient(to right,#022C20 0%,#034D37 20%,#047857 40%,#F59E0B 65%,#F97316 85%,#F97316 100%); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; display:inline-block; font-weight:800; font-style:normal; padding-left:10px; padding-right:4px; }
+    .nav-links { flex:1; display:flex; justify-content:center; align-items:center; gap:0.2rem; list-style:none; padding:0; margin:0; white-space:nowrap; }
+    .nav-links a { font-size:0.9rem; font-weight:700; padding:8px 12px; border-radius:10px; transition:all 0.2s; background:linear-gradient(to right,#022C20,#047857,#10B981); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; text-decoration:underline; text-decoration-color:#047857; text-underline-offset:3px; display:inline-block; }
+    .nav-links a:hover,.nav-links a.active { background:var(--green-mist); -webkit-text-fill-color:var(--green-deep); text-decoration:underline; text-decoration-color:#047857; }
+    .nav-book-btn { display:inline-flex; align-items:center; gap:6px; font-size:0.88rem; font-weight:700; padding:10px 20px; background:linear-gradient(135deg,#059669 0%,#047857 50%,#034D37 100%); color:white; border-radius:100px; text-decoration:none; white-space:nowrap; transition:all 0.25s; box-shadow:0 4px 16px rgba(4,120,87,0.3); }
+    .nav-book-btn:hover { background:linear-gradient(135deg,#034D37 0%,#047857 50%,#059669 100%); transform:translateY(-2px); box-shadow:0 8px 24px rgba(4,120,87,0.4); }
+
+    /* PILL LABEL */
+    .pill { display:inline-block; background:rgba(255,255,255,0.12); padding:8px 20px; border-radius:100px; color:white; letter-spacing:0.18em; font-size:0.75rem; font-weight:700; text-transform:uppercase; margin-bottom:1.5rem; border:1px solid rgba(255,255,255,0.3); }
+    .pill-orange { display:inline-block; background:var(--orange); padding:6px 18px; border-radius:100px; color:white; letter-spacing:0.15em; font-size:0.7rem; font-weight:700; text-transform:uppercase; margin-bottom:1rem; box-shadow:0 2px 8px rgba(249,115,22,0.4); }
+    .pill-green { display:inline-block; background:var(--green-mist); padding:6px 18px; border-radius:100px; color:var(--green-deep); letter-spacing:0.15em; font-size:0.7rem; font-weight:700; text-transform:uppercase; margin-bottom:1rem; }
+
+    /* ─── HERO ─── */
+    .page-hero {
+      padding: 120px 0 100px;
+      background: var(--cream);
+      position: relative;
+      overflow: hidden;
+    }
+    /* Background orbs */
+    .page-hero::before {
+      content:'';
+      position:absolute; top:-140px; right:-140px;
+      width:500px; height:500px;
+      background:rgba(4,120,87,0.05);
+      border-radius:50%; pointer-events:none;
+    }
+    .page-hero::after {
+      content:'';
+      position:absolute; bottom:-80px; left:-80px;
+      width:320px; height:320px;
+      background:rgba(249,115,22,0.05);
+      border-radius:50%; pointer-events:none;
+    }
+
+    /* Two-column hero grid */
+    .page-hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .page-hero-content {}
+    .page-hero-content h1 { color:var(--ink); margin-bottom:1.5rem; }
+    .page-hero-content h1 em { color:var(--orange); font-style:italic; }
+    .page-hero-sub { font-size:1.05rem; color:var(--ink-lt); max-width:540px; line-height:1.85; margin-bottom:2.5rem; }
+    .hero-cta-row { display:flex; gap:1rem; flex-wrap:wrap; }
+    .btn-wa { display:inline-flex; align-items:center; gap:8px; padding:14px 28px; background:var(--forest); color:white; border-radius:100px; font-size:0.92rem; font-weight:700; transition:all 0.25s; box-shadow:0 4px 16px rgba(4,120,87,0.25); }
+    .btn-wa:hover { opacity:0.9; transform:translateY(-2px); box-shadow:0 8px 24px rgba(4,120,87,0.35); }
+    .btn-ghost { display:inline-flex; align-items:center; gap:8px; padding:13px 28px; background:transparent; color:var(--green-deep); border:2px solid rgba(4,120,87,0.3); border-radius:100px; font-size:0.92rem; font-weight:700; transition:all 0.25s; }
+    .btn-ghost:hover { border-color:var(--green-deep); background:var(--green-mist); transform:translateY(-2px); }
+
+    /* Hero right visual card */
+    .hero-visual-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 2.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+      box-shadow: 0 16px 48px rgba(13,31,17,0.08);
+      transform: translateY(0);
+      transition: transform 0.4s ease;
+    }
+    .hero-visual-card:hover { transform: translateY(-6px); }
+
+    .hvc-live {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-lt);
+    }
+    .hvc-live-dot {
+      width: 8px; height: 8px;
+      background: #4ade80;
+      border-radius: 50%;
+      box-shadow: 0 0 0 3px rgba(74,222,128,0.25);
+      animation: pulse-dot 2s infinite;
+    }
+    @keyframes pulse-dot {
+      0%,100% { box-shadow: 0 0 0 3px rgba(74,222,128,0.25); }
+      50%      { box-shadow: 0 0 0 6px rgba(74,222,128,0.1); }
+    }
+
+    .hvc-headline {
+      font-family: var(--serif);
+      font-size: 1.7rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+    .hvc-headline span { color: var(--orange); }
+
+    .hvc-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.8rem;
+    }
+    .hvc-stat {
+      background: var(--cream);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.1rem 1.2rem;
+      transition: background 0.2s;
+    }
+    .hvc-stat:hover { background: var(--green-mist); }
+    .hvc-stat-n {
+      font-family: var(--serif);
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--orange);
+      line-height: 1;
+      display: block;
+      margin-bottom: 0.25rem;
+    }
+    .hvc-stat-l {
+      font-size: 0.73rem;
+      color: var(--ink-lt);
+      font-weight: 500;
+      line-height: 1.4;
+    }
+
+    .hvc-conditions {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    .hvc-cond-label {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-lt);
+      margin-bottom: 0.2rem;
+    }
+    .hvc-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+    .hvc-tag {
+      background: var(--green-mist);
+      border: 1px solid rgba(4,120,87,0.15);
+      border-radius: 100px;
+      padding: 4px 12px;
+      font-size: 0.72rem;
+      color: var(--green-deep);
+      font-weight: 600;
+    }
+
+    .hvc-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 24px;
+      background: var(--forest);
+      color: white;
+      border-radius: 100px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      transition: all 0.25s;
+      box-shadow: 0 4px 16px rgba(4,120,87,0.3);
+      text-decoration: none;
+    }
+    .hvc-cta:hover { opacity:0.9; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(4,120,87,0.4); }
+
+    /* TRUST BAR */
+    .trust-bar { background:var(--white); padding:28px 0; border-bottom:1px solid var(--border); }
+    .trust-inner { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1.5rem; }
+    .trust-item { display:flex; align-items:center; gap:9px; }
+    .trust-icon { font-size:1.1rem; }
+    .trust-text { font-size:0.81rem; font-weight:600; color:var(--ink-lt); }
+
+    /* SERVICES */
+    .services-section { padding:96px 0; background:var(--cream); }
+
+    /* Service block — alternating layout */
+    .service-block { display:grid; grid-template-columns:1fr 1fr; gap:5rem; align-items:center; margin-bottom:80px; padding-bottom:80px; border-bottom:1px solid var(--border); }
+    .service-block:last-child { border-bottom:none; margin-bottom:0; padding-bottom:0; }
+    .service-block.reverse { direction:rtl; }
+    .service-block.reverse > * { direction:ltr; }
+
+    .service-num { font-family:var(--serif); font-size:5rem; font-weight:700; color:var(--green-mist); line-height:1; display:block; margin-bottom:-1rem; }
+    .service-content h3 { font-size:clamp(1.6rem,2.5vw,2.2rem); margin-bottom:1rem; color:var(--ink); }
+    .service-hook { font-size:1.1rem; color:var(--ink); font-weight:600; line-height:1.6; margin-bottom:1.2rem; font-family:var(--serif); font-style:italic; }
+    .service-content p { margin-bottom:1.2rem; }
+    .service-tease { background:var(--orange-pale); border-left:4px solid var(--orange); padding:1rem 1.4rem; border-radius:0 var(--radius) var(--radius) 0; margin:1.5rem 0; font-size:0.92rem; color:var(--ink); font-weight:600; line-height:1.6; }
+    .service-cta { display:inline-flex; align-items:center; gap:8px; padding:12px 24px; background:var(--forest); color:white; border-radius:100px; font-size:0.88rem; font-weight:700; transition:all 0.35s cubic-bezier(0.34,1.56,0.64,1); margin-top:1rem; }
+    .service-cta:hover { transform:translateY(-3px) scale(1.03); box-shadow:0 12px 32px rgba(4,120,87,0.35); }
+
+    /* Service visual card */
+    .service-visual { background:var(--forest); border-radius:var(--radius-lg); padding:3rem 2.5rem; position:relative; overflow:hidden; min-height:360px; display:flex; flex-direction:column; justify-content:space-between; box-shadow:0 24px 60px rgba(13,31,17,0.2); transition:transform 0.35s cubic-bezier(0.34,1.56,0.64,1); }
+    .service-visual:hover { transform:translateY(-8px) scale(1.02); }
+    .service-visual::before { content:''; position:absolute; top:-60px; right:-60px; width:200px; height:200px; background:rgba(255,255,255,0.05); border-radius:50%; }
+    .service-visual::after { content:''; position:absolute; bottom:-40px; left:-40px; width:150px; height:150px; background:rgba(249,115,22,0.08); border-radius:50%; }
+    .sv-icon { font-size:3.5rem; display:block; margin-bottom:1.5rem; position:relative; z-index:1; }
+    .sv-title { font-family:var(--serif); font-size:1.6rem; font-weight:700; color:white; margin-bottom:1rem; line-height:1.2; position:relative; z-index:1; }
+    .sv-points { display:flex; flex-direction:column; gap:0.7rem; position:relative; z-index:1; }
+    .sv-point { display:flex; align-items:center; gap:10px; font-size:0.82rem; color:rgba(255,255,255,0.8); font-weight:500; }
+    .sv-point::before { content:'→'; color:var(--orange); font-weight:700; flex-shrink:0; }
+    .sv-badge { display:inline-block; background:var(--orange); color:white; font-size:0.65rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; padding:5px 14px; border-radius:100px; margin-top:1.5rem; position:relative; z-index:1; align-self:flex-start; }
+
+    /* FEATURED SERVICE — full width */
+    .featured-service { background:var(--forest); border-radius:var(--radius-lg); padding:4rem; margin-bottom:80px; position:relative; overflow:hidden; box-shadow:0 24px 60px rgba(13,31,17,0.2); }
+    .featured-service::before { content:''; position:absolute; top:-100px; right:-100px; width:400px; height:400px; background:rgba(255,255,255,0.04); border-radius:50%; }
+    .featured-service::after { content:''; position:absolute; bottom:-60px; left:-60px; width:250px; height:250px; background:rgba(249,115,22,0.06); border-radius:50%; }
+    .fs-inner { display:grid; grid-template-columns:1fr 1fr; gap:5rem; align-items:center; position:relative; z-index:1; }
+    .fs-num { font-family:var(--serif); font-size:5rem; font-weight:700; color:rgba(255,255,255,0.12); line-height:1; display:block; margin-bottom:-1rem; }
+    .fs-content h3 { font-family:var(--serif); font-size:clamp(1.8rem,3vw,2.6rem); color:white; margin-bottom:1rem; line-height:1.2; }
+    .fs-hook { font-size:1.1rem; color:rgba(255,255,255,0.9); font-weight:600; line-height:1.6; margin-bottom:1.2rem; font-family:var(--serif); font-style:italic; }
+    .fs-content p { color:rgba(255,255,255,0.75); margin-bottom:1.2rem; }
+    .fs-tease { background:rgba(255,255,255,0.08); border-left:4px solid var(--orange); padding:1rem 1.4rem; border-radius:0 var(--radius) var(--radius) 0; margin:1.5rem 0; font-size:0.92rem; color:white; font-weight:600; line-height:1.6; }
+    .fs-cta { display:inline-flex; align-items:center; gap:8px; padding:14px 28px; background:white; color:var(--green-deep); border-radius:100px; font-size:0.92rem; font-weight:700; transition:all 0.35s cubic-bezier(0.34,1.56,0.64,1); margin-top:1rem; }
+    .fs-cta:hover { background:var(--green-mist); transform:translateY(-3px) scale(1.03); box-shadow:0 12px 32px rgba(255,255,255,0.2); }
+    .fs-right { display:flex; flex-direction:column; gap:1rem; }
+    .fs-stat { background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.12); border-radius:var(--radius-lg); padding:1.5rem 2rem; transition:background 0.25s; }
+    .fs-stat:hover { background:rgba(255,255,255,0.13); }
+    .fs-stat-num { font-family:var(--serif); font-size:2.2rem; font-weight:700; color:var(--orange); display:block; line-height:1; margin-bottom:0.4rem; }
+    .fs-stat-label { font-size:0.82rem; color:rgba(255,255,255,0.7); line-height:1.5; }
+
+    /* TOTAL REVERSAL — premium featured service */
+    .total-reversal-service {
+      background: linear-gradient(135deg, #022C20 0%, #034D37 40%, #022C20 100%);
+      border: 1px solid rgba(249,115,22,0.3);
+      border-radius: var(--radius-lg);
+      padding: 4rem;
+      margin-bottom: 80px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(13,31,17,0.3), 0 0 0 1px rgba(249,115,22,0.1);
+    }
+    .total-reversal-service::before {
+      content:'';
+      position:absolute; top:-80px; right:-80px;
+      width:350px; height:350px;
+      background: radial-gradient(circle, rgba(249,115,22,0.12) 0%, transparent 70%);
+      border-radius:50%;
+    }
+    .total-reversal-service::after {
+      content:'';
+      position:absolute; bottom:-60px; left:-60px;
+      width:250px; height:250px;
+      background: radial-gradient(circle, rgba(16,185,129,0.1) 0%, transparent 70%);
+      border-radius:50%;
+    }
+    .tr-corner-badge {
+      position: absolute;
+      top: 2rem; right: 2rem;
+      background: var(--orange);
+      color: white;
+      font-size: 0.65rem;
+      font-weight: 800;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 6px 16px;
+      border-radius: 100px;
+      box-shadow: 0 4px 16px rgba(249,115,22,0.5);
+      z-index: 2;
+    }
+    .tr-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+    .tr-num {
+      font-family: var(--serif);
+      font-size: 5rem;
+      font-weight: 700;
+      color: rgba(255,255,255,0.08);
+      line-height: 1;
+      display: block;
+      margin-bottom: -1rem;
+    }
+    .tr-content h3 {
+      font-family: var(--serif);
+      font-size: clamp(1.8rem,3vw,2.6rem);
+      color: white;
+      margin-bottom: 1rem;
+      line-height: 1.2;
+    }
+    .tr-content h3 em { color: #fbbf24; font-style: italic; }
+    .tr-hook {
+      font-size: 1.1rem;
+      color: rgba(255,255,255,0.88);
+      font-weight: 600;
+      line-height: 1.6;
+      margin-bottom: 1.2rem;
+      font-family: var(--serif);
+      font-style: italic;
+    }
+    .tr-content p { color: rgba(255,255,255,0.72); margin-bottom: 1.2rem; }
+    .tr-tease {
+      background: rgba(249,115,22,0.12);
+      border-left: 4px solid var(--orange);
+      padding: 1rem 1.4rem;
+      border-radius: 0 var(--radius) var(--radius) 0;
+      margin: 1.5rem 0;
+      font-size: 0.92rem;
+      color: white;
+      font-weight: 600;
+      line-height: 1.6;
+    }
+    .tr-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 30px;
+      background: linear-gradient(135deg, var(--orange) 0%, #ea6600 100%);
+      color: white;
+      border-radius: 100px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      transition: all 0.35s cubic-bezier(0.34,1.56,0.64,1);
+      margin-top: 1rem;
+      box-shadow: 0 8px 24px rgba(249,115,22,0.4);
+    }
+    .tr-cta:hover { transform: translateY(-3px) scale(1.03); box-shadow: 0 16px 40px rgba(249,115,22,0.5); }
+    .tr-right { display: flex; flex-direction: column; gap: 0.9rem; }
+    .tr-feature {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: var(--radius);
+      padding: 1.2rem 1.5rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      transition: all 0.25s;
+    }
+    .tr-feature:hover { background: rgba(255,255,255,0.1); border-color: rgba(249,115,22,0.3); }
+    .tr-feature-icon { font-size: 1.4rem; flex-shrink: 0; margin-top: 0.1rem; }
+    .tr-feature-text {}
+    .tr-feature-title { font-size: 0.88rem; font-weight: 700; color: white; margin-bottom: 0.2rem; }
+    .tr-feature-desc { font-size: 0.78rem; color: rgba(255,255,255,0.55); line-height: 1.5; }
+
+    /* WHY SECTION */
+    .why-section { padding:96px 0; background:var(--forest); }
+    .why-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.5rem; margin-top:3rem; }
+    .why-card { background:rgba(255,255,255,0.07); border:1px solid rgba(255,255,255,0.1); border-radius:var(--radius-lg); padding:2rem; transition:all 0.35s cubic-bezier(0.34,1.56,0.64,1); }
+    .why-card:hover { background:rgba(255,255,255,0.12); transform:translateY(-8px) scale(1.02); }
+    .why-icon { font-size:2rem; display:block; margin-bottom:1rem; transition:transform 0.35s cubic-bezier(0.34,1.56,0.64,1); }
+    .why-card:hover .why-icon { transform:rotate(-8deg) scale(1.2); }
+    .why-card h4 { font-family:var(--serif); font-size:1.2rem; color:white; margin-bottom:0.6rem; }
+    .why-card p { font-size:0.85rem; color:rgba(255,255,255,0.7); line-height:1.7; }
+
+    /* PROCESS */
+    .process-section { padding:96px 0; background:var(--white); }
+    .process-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:1.5rem; margin-top:3rem; }
+    .process-step { text-align:center; padding:2rem 1.5rem; background:var(--cream); border:1px solid var(--border); border-radius:var(--radius-lg); transition:all 0.35s cubic-bezier(0.34,1.56,0.64,1); position:relative; }
+    .process-step:hover { transform:translateY(-8px) scale(1.02); box-shadow:var(--shadow-lg); border-color:var(--green-lt); background:var(--green-mist); }
+    .process-step::after { content:'→'; position:absolute; right:-20px; top:50%; transform:translateY(-50%); color:var(--orange); font-size:1.2rem; font-weight:700; }
+    .process-step:last-child::after { display:none; }
+    .ps-num { font-family:var(--serif); font-size:3rem; font-weight:700; color:var(--green-mist); line-height:1; display:block; margin-bottom:0.5rem; }
+    .process-step:hover .ps-num { color:var(--green-deep); }
+    .ps-title { font-size:0.9rem; font-weight:700; color:var(--ink); margin-bottom:0.5rem; }
+    .ps-desc { font-size:0.78rem; color:var(--ink-lt); line-height:1.6; }
+
+    /* CTA */
+    .final-cta { padding:96px 0; background:var(--forest); text-align:center; position:relative; overflow:hidden; }
+    .final-cta::before { content:''; position:absolute; top:-80px; left:50%; transform:translateX(-50%); width:500px; height:500px; background:rgba(255,255,255,0.03); border-radius:50%; pointer-events:none; }
+    .final-cta h2 { color:white; max-width:620px; margin:0 auto 1.2rem; position:relative; z-index:1; }
+    .final-cta p { color:rgba(255,255,255,0.7); max-width:520px; margin:0 auto 2.5rem; font-size:1.05rem; position:relative; z-index:1; }
+    .cta-buttons { display:flex; gap:1rem; justify-content:center; flex-wrap:wrap; position:relative; z-index:1; }
+    .btn-white { display:inline-flex; align-items:center; gap:8px; padding:14px 32px; background:white; color:var(--green-deep); border-radius:100px; font-size:0.92rem; font-weight:700; transition:all 0.25s; }
+    .btn-white:hover { background:var(--green-mist); transform:translateY(-2px); }
+    .btn-outline-white { display:inline-flex; align-items:center; padding:13px 32px; background:transparent; color:white; border:2px solid rgba(255,255,255,0.4); border-radius:100px; font-size:0.92rem; font-weight:700; transition:all 0.25s; }
+    .btn-outline-white:hover { border-color:white; background:rgba(255,255,255,0.1); transform:translateY(-2px); }
+
+    /* FOOTER */
+    .footer { background:#050F08; padding:60px 0 24px; }
+    .footer-top { display:grid; grid-template-columns:1.5fr 1fr 1fr 1fr; gap:3rem; margin-bottom:3rem; padding-bottom:3rem; border-bottom:1px solid rgba(255,255,255,0.06); }
+    .footer-brand .footer-logo { font-family:var(--serif); font-size:1.4rem; font-weight:700; color:white; display:block; margin-bottom:1rem; }
+    .footer-brand .footer-logo span { color:var(--orange); }
+    .footer-brand p { font-size:0.82rem; color:rgba(255,255,255,0.4); line-height:1.7; max-width:260px; }
+    .footer-col h5 { font-size:0.72rem; font-weight:700; letter-spacing:0.15em; text-transform:uppercase; color:rgba(255,255,255,0.3); margin-bottom:1.2rem; }
+    .footer-col a { display:block; font-size:0.84rem; color:rgba(255,255,255,0.5); margin-bottom:0.6rem; transition:color 0.2s; }
+    .footer-col a:hover { color:white; }
+    .footer-bottom { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; }
+    .footer-copy { font-size:0.72rem; color:rgba(255,255,255,0.2); }
+
+    /* LOCKED CARD EFFECT */
+    .sv-points-locked { position:relative; }
+    .sv-points-locked .sv-point { filter:blur(4px); user-select:none; pointer-events:none; opacity:0.6; }
+    .sv-lock-overlay { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:0.6rem; z-index:2; }
+    .sv-lock-icon { font-size:1.5rem; }
+    .sv-lock-label { font-size:0.72rem; color:rgba(255,255,255,0.6); font-weight:600; letter-spacing:0.08em; text-transform:uppercase; }
+    .sv-unlock-btn { display:inline-flex; align-items:center; gap:6px; padding:9px 18px; background:var(--orange); color:white; border-radius:100px; font-size:0.78rem; font-weight:700; text-decoration:none; transition:all 0.25s; border:none; cursor:pointer; }
+    .sv-unlock-btn:hover { background:#ea6600; transform:translateY(-2px); box-shadow:0 6px 20px rgba(249,115,22,0.5); }
+
+    /* EXCLUSIVITY BANNER */
+    .exclusivity-bar { background:linear-gradient(135deg,#022C20,#034D37); border-top:1px solid rgba(255,255,255,0.06); border-bottom:1px solid rgba(255,255,255,0.06); padding:18px 0; text-align:center; }
+    .excl-inner { display:flex; align-items:center; justify-content:center; gap:1.2rem; flex-wrap:wrap; }
+    .excl-badge { display:inline-block; background:var(--orange); color:white; font-size:0.65rem; font-weight:800; letter-spacing:0.12em; text-transform:uppercase; padding:4px 12px; border-radius:100px; }
+    .excl-text { font-size:0.88rem; color:rgba(255,255,255,0.75); font-weight:500; }
+    .excl-text strong { color:white; font-weight:700; }
+    .excl-link { font-size:0.82rem; color:var(--orange); font-weight:700; text-decoration:underline; text-underline-offset:3px; }
+    .excl-link:hover { color:#fb923c; }
+
+    /* ── hamburger nav ── */
+    .nav-hamburger { display:none; flex-direction:column; gap:5px; cursor:pointer; padding:8px; border:none; background:transparent; flex-shrink:0; }
+    .nav-hamburger span { display:block; width:24px; height:2px; background:var(--green-deep); border-radius:2px; transition:all 0.3s ease; }
+    .nav-hamburger.open span:nth-child(1) { transform:translatey(7px) rotate(45deg); }
+    .nav-hamburger.open span:nth-child(2) { opacity:0; }
+    .nav-hamburger.open span:nth-child(3) { transform:translatey(-7px) rotate(-45deg); }
+    .mobile-menu { display:none; position:fixed; top:80px; left:0; right:0; background:rgba(240,255,244,0.98); backdrop-filter:blur(20px); border-bottom:1px solid var(--border); padding:1.5rem; z-index:998; flex-direction:column; gap:0.5rem; box-shadow:0 8px 32px rgba(13,31,17,0.12); }
+    .mobile-menu.open { display:flex; }
+    .mobile-menu a { display:block; padding:12px 16px; font-size:1rem; font-weight:700; color:var(--green-deep); border-radius:var(--radius); transition:background 0.2s; text-decoration:none; -webkit-text-fill-color:var(--green-deep); background:none; }
+    .mobile-menu a:hover,.mobile-menu a.active { background:var(--green-mist); }
+    .mobile-menu .mobile-wa-btn { display:flex; align-items:center; justify-content:center; gap:8px; padding:14px; background:linear-gradient(135deg,#059669 0%,#047857 50%,#034d37 100%); color:white; border-radius:100px; font-size:0.92rem; font-weight:700; margin-top:0.5rem; -webkit-text-fill-color:white; text-decoration:none; }
+
+    /* ── RESPONSIVE ── */
+    @media(max-width:960px) {
+      /* nav */
+      .nav-links { display:none !important; }
+      .nav-hamburger { display:flex; }
+      .nav-book-btn { display:none; }
+      /* typography */
+      h1 { font-size:clamp(2rem,8vw,3rem) !important; }
+      h2 { font-size:clamp(1.5rem,6vw,2.2rem) !important; }
+      h3 { font-size:clamp(1.2rem,5vw,1.6rem) !important; }
+      /* spacing */
+      .page-hero { padding:110px 0 60px !important; }
+      .services-section,.why-section,.process-section,.final-cta { padding:60px 0 !important; }
+      .container { padding:0 5% !important; }
+      /* hero — hide visual card, single column */
+      .page-hero-grid { grid-template-columns:1fr !important; gap:2rem !important; }
+      .hero-visual-card { display:none !important; }
+      /* service blocks — all stack */
+      .service-block,.service-block.reverse { grid-template-columns:1fr !important; direction:ltr !important; gap:2.5rem !important; }
+      .service-block { margin-bottom:48px !important; padding-bottom:48px !important; }
+      /* featured service cards — stack */
+      .fs-inner { grid-template-columns:1fr !important; direction:ltr !important; gap:2rem !important; }
+      .featured-service { padding:2rem !important; }
+      /* total reversal — stack */
+      .tr-inner { grid-template-columns:1fr !important; direction:ltr !important; gap:2rem !important; }
+      .total-reversal-service { padding:2rem !important; }
+      .tr-corner-badge { top:1rem !important; right:1rem !important; }
+      /* service visual card */
+      .service-visual { min-height:auto !important; padding:2rem !important; }
+      /* why & process — 2 columns */
+      .why-grid { grid-template-columns:repeat(2,1fr) !important; }
+      .process-grid { grid-template-columns:repeat(2,1fr) !important; }
+      .process-step::after { display:none !important; }
+      /* footer */
+      .footer-top { grid-template-columns:1fr 1fr !important; }
+      /* trust bar */
+      .trust-inner { flex-wrap:wrap !important; gap:1rem !important; }
+      /* cta buttons */
+      .cta-buttons,.hero-cta-row { flex-direction:column !important; align-items:stretch !important; }
+      .cta-buttons a,.hero-cta-row a { text-align:center !important; justify-content:center !important; min-height:48px !important; }
+    }
+
+    @media(max-width:600px) {
+      h1 { font-size:clamp(1.8rem,7vw,2.5rem) !important; }
+      h2 { font-size:clamp(1.4rem,5.5vw,1.9rem) !important; }
+      /* all grids → 1 column */
+      .why-grid,.process-grid,.footer-top { grid-template-columns:1fr !important; }
+      /* service visual tighter */
+      .service-visual { padding:1.5rem !important; }
+      /* nav logo */
+      .nav-logo { font-size:1.3rem !important; }
+      .logo-badge { width:36px !important; height:36px !important; }
+      /* footer bottom stack */
+      .footer-bottom { flex-direction:column !important; align-items:flex-start !important; gap:0.5rem !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="navbar" id="mainNav">
+    <div class="container">
+      <a href="index.html" class="nav-logo">
+        <span class="logo-badge">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+            <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+          </svg>
+        </span>
+        <span class="logo-text">Nutrivae</span>
+      </a>
+      <button class="nav-hamburger" id="navHamburger" aria-label="menu">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links">
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="services.html" class="active">Services</a></li>
+        <li><a href="conditions.html">Conditions</a></li>
+        <li><a href="evidence.html">Evidence</a></li>
+        <li><a href="get-started.html">Get Started</a></li>
+        <li><a href="blog.html">Blog</a></li>
+      </ul>
+      <a href="https://wa.me/256782239258?text=Hello%20Nutrivae%2C%20I%20would%20like%20to%20find%20out%20more%20about%20your%20services." target="_blank" class="nav-book-btn">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+        Book Free Consultation
+      </a>
+    </div>
+  </nav>
+  <div class="mobile-menu" id="mobilemenu">
+    <a href="about.html">about us</a>
+    <a href="services.html">services</a>
+    <a href="conditions.html">conditions</a>
+    <a href="evidence.html">evidence</a>
+    <a href="get-started.html">get started</a>
+    <a href="blog.html">blog</a>
+    <a href="https://wa.me/256782239258?text=hello%20nutrivae%2c%20i%20would%20like%20to%20book%20a%20free%20consultation." target="_blank" class="mobile-wa-btn">
+      <svg width="16" height="16" viewbox="0 0 24 24" fill="white"><path d="m17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297a11.815 11.815 0 0012.05 0c5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945l.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      book free consultation
+    </a>
+  </div>
+
+
+  <!-- ─── HERO (two-column: text left, visual card right) ─── -->
+  <section class="page-hero">
+    <div class="container">
+      <div class="page-hero-grid">
+
+        <!-- Left: copy -->
+        <div class="page-hero-content">
+          <span class="pill-green">Our Services</span>
+          <h1>
+            There is a reason<br>
+            nothing has worked<br>
+            <em>until now.</em>
+          </h1>
+          <p class="page-hero-sub">
+            You have tried the medication. You have followed the advice.
+            You have managed, monitored, and measured — and the condition
+            is still there. That is not your failure. That is what happens
+            when the treatment never touches the cause. Nutrivae finds
+            the root — and removes it.
+          </p>
+          <div class="hero-cta-row">
+            <a href="https://wa.me/256782239258?text=Hello%20Nutrivae%2C%20I%20want%20to%20find%20out%20which%20service%20is%20right%20for%20me." target="_blank" class="btn-wa">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+              Find My Service — Free Call
+            </a>
+            <a href="#services" class="btn-ghost">See All Services ↓</a>
+          </div>
+        </div>
+
+        <!-- Right: visual stats card -->
+        <div class="hero-visual-card">
+          <div class="hvc-live">
+            <span class="hvc-live-dot"></span>
+            Serving patients globally · 100% online
+          </div>
+
+          <div class="hvc-headline">
+            Where the world comes to<br>
+            <span>reverse chronic disease.</span>
+          </div>
+
+          <div class="hvc-stats">
+            <div class="hvc-stat">
+              <span class="hvc-stat-n">67+</span>
+              <span class="hvc-stat-l">patients helped worldwide</span>
+            </div>
+            <div class="hvc-stat">
+              <span class="hvc-stat-n">8</span>
+              <span class="hvc-stat-l">specialist programmes</span>
+            </div>
+            <div class="hvc-stat">
+              <span class="hvc-stat-n">15 min</span>
+              <span class="hvc-stat-l">free discovery call — no commitment</span>
+            </div>
+            <div class="hvc-stat">
+              <span class="hvc-stat-n">0</span>
+              <span class="hvc-stat-l">contracts — cancel anytime</span>
+            </div>
+          </div>
+
+          <div class="hvc-conditions">
+            <div class="hvc-cond-label">Conditions we reverse</div>
+            <div class="hvc-tags">
+              <span class="hvc-tag">Type 2 Diabetes</span>
+              <span class="hvc-tag">Hypertension</span>
+              <span class="hvc-tag">Fatty Liver</span>
+              <span class="hvc-tag">PCOS</span>
+              <span class="hvc-tag">High Cholesterol</span>
+              <span class="hvc-tag">Obesity</span>
+              <span class="hvc-tag">Metabolic Syndrome</span>
+            </div>
+          </div>
+
+          <a href="https://wa.me/256782239258?text=Hello%20Nutrivae%2C%20I%20want%20to%20find%20out%20which%20service%20is%20right%20for%20me." target="_blank" class="hvc-cta">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+            Start with a free call — 15 minutes
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- TRUST BAR -->
+  <div class="trust-bar">
+    <div class="container">
+      <div class="trust-inner">
+        <div class="trust-item"><span class="trust-icon">🌍</span><span class="trust-text">100% Online — serve from anywhere</span></div>
+        <div class="trust-item"><span class="trust-icon">❌</span><span class="trust-text">No contracts — cancel anytime</span></div>
+        <div class="trust-item"><span class="trust-icon">💬</span><span class="trust-text">Free discovery call — no commitment</span></div>
+        <div class="trust-item"><span class="trust-icon">👨‍👩‍👧</span><span class="trust-text">Family member included on Total Reversal</span></div>
+        <div class="trust-item"><span class="trust-icon">⭐</span><span class="trust-text">67+ patients helped worldwide</span></div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- EXCLUSIVITY BANNER -->
+  <div class="exclusivity-bar">
+    <div class="container">
+      <div class="excl-inner">
+        <span class="excl-badge">Not Published Anywhere</span>
+        <span class="excl-text">The specific protocols we use — the timings, the food combinations, the marker thresholds — are <strong>not on this page.</strong> They are built for you, in your consultation.</span>
+        <a href="https://wa.me/256782239258?text=Hello%20Nutrivae%2C%20I%20want%20to%20know%20what%20is%20in%20the%20protocol." target="_blank" class="excl-link">Find out what's inside →</a>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- SERVICES -->
+  <section class="services-section" id="services">
+    <div class="container">
+
+      <!-- FEATURED — Preventive Health (01) -->
+      <div class="featured-service">
+        <div class="fs-inner">
+          <div class="fs-content">
+            <span class="fs-num">01</span>
+            <span class="pill-orange">Most Overlooked Service</span>
+            <h3>Preventive Health &amp; Wellness Optimisation</h3>
+            <p class="fs-hook">"The best time to treat a disease is twenty years before it appears."</p>
+            <p>By the time your doctor tells you there is a problem, your body has already been signalling for years. Most people never hear those signals — because nobody shows them how to read them. We do.</p>
+            <p>There are specific, measurable patterns in your blood work right now that either confirm you are safe — or reveal something is building. Most clinicians never check them. We check all of them. What we find — and what we do about it — is a conversation we can only have with you directly.</p>
+            <div class="fs-tease">
+              There is one particular marker combination that predicts metabolic disease up to 15 years before diagnosis. Most patients we see already have it. Most have never been told. Book your free call — and we will tell you whether you are one of them.
+            </div>
+            <a href="https://wa.me/256782239258?text=Hello%20Nutrivae%2C%20I%20am%20interested%20in%20preventive%20health%20optimisation." target="_blank" class="fs-cta">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="#047857"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+              Protect Your Future — Book Free Call
+            </a>
+          </div>
+          <div class="fs-right">
+            <div class="fs-stat">
+              <span class="fs-stat-num">20 yrs</span>
+              <span class="fs-stat-label">The average time between metabolic dysfunction starting and a chronic disease diagnosis</span>
+            </div>
+            <div class="fs-stat">
+              <span class="fs-stat-num">93%</span>
+              <span class="fs-stat-label">of adults have at least one impaired metabolic marker — and most have no idea</span>
+            </div>
+            <div class="fs-stat">
+              <span class="fs-stat-num">100%</span>
+              <span class="fs-stat-label">preventable — the metabolic cascade that produces chronic disease can be stopped before it starts</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+      <!-- Service 02 — Metabolic Consultation -->
+      <div class="service-block">
+        <div class="service-content">
+          <span class="service-num">02</span>
+          <span class="pill-green">The Foundation</span>
+          <h3>Metabolic Health Consultation</h3>
+          <p class="service-hook">"You have been told what you have. Nobody has ever told you why."</p>
+          <p>A standard consultation lasts eight minutes, reviews your symptoms, and produces a prescription. What it almost never does is answer the question that actually matters — what is producing all of this?</p>
+          <p>Our consultation is built around that question. What we find — and how we connect the markers, the history, and the pattern — is something most patients tell us they have never been offered before. In one call, the picture changes completely.</p>
+          <div class="service-tease">
+            We cannot tell you in advance what we will find in your case. But we can tell you this — in over 67 patient consultations, not one has ended without a clear answer that changed how the patient understood their own body. Yours will not be the first.
+          </div>
+          <a href="https://wa.me/256782239258?text=Hello%20Nutrivae%2C%20I%20would%20like%20a%20metabolic%20health%20consultation." target="_blank" class="service-cta">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+            Get Your Answers — Book Now
+          </a>
+        </div>
+        <div class="service-visual">
+          <span class="sv-icon">🩺</span>
+          <div class="sv-title">What we uncover in your consultation</div>
+          <div class="sv-points sv-points-locked">
+            <div class="sv-lock-overlay">
+              <span class="sv-lock-icon">🔒</span>
+              <span class="sv-lock-label">Revealed on your free call</span>
+              <a href="https://wa.me/256782239258?text=Hello%20Nutrivae%2C%20I%20would%20like%20a%20metabolic%20health%20consultation." target="_blank" class="sv-unlock-btn">Book Free Call to See Inside</a>
+            </div>
+            <div class="sv-point">The metabolic markers driving your condition</div>
+            <div class="sv-point">Why previous treatments have not worked</div>
+            <div class="sv-point">The dietary inputs producing your symptoms</div>
+            <div class="sv-point">Your personalised reversal roadmap</div>
+            <div class="sv-point">Exactly what to expect and when</div>
+          </div>
+          <span class="sv-badge">Available Worldwide · Online Only</span>
+        </div>
+      </div>
+
+
+      <!-- Service 03 — Diabetes Reversal -->
+      <div class="service-block reverse">
+        <div class="service-content">
+          <span class="service-num">03</span>
+          <span class="pill-orange">Most Life-Changing</span>
+          <h3>Diabetes Reversal Programme</h3>
+          <p class="service-hook">"Your doctor told you it was for life. We have watched patients walk away from it."</p>
+          <p>Type 2 diabetes is not a life sentence — and it is not a permanent condition. What your doctor called "management" is one approach. There is another. One that our patients have walked away from after years of being told reversal was impossible.</p>
+          <p>We will not lay out the full programme here. What we do, how we build it specifically for your case, and what the timeline looks like for your body — that is a conversation. One that takes fifteen minutes and costs nothing to start.</p>
+          <div class="service-tease">
+            The part that surprises most patients is not what we do — it is how quickly the body responds when you finally address the right thing. We will tell you what to expect on your free call. Not before.
+          </div>
+          <a href="https://wa.me/256782239258?text=Hello%20Nutrivae%2C%20I%20would%20like%20to%20know%20more%20about%20the%20diabetes%20reversal%20programme." target="_blank" class="service-cta">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+            Start Your Reversal — Free Call
+          </a>
+        </div>
+        <div class="service-visual">
+          <span class="sv-icon">🩸</span>
+          <div class="sv-title">What the programme delivers</div>
+          <div class="sv-points sv-points-locked">
+            <div class="sv-lock-overlay">
+              <span class="sv-lock-icon">🔒</span>
+              <span class="sv-lock-label">Revealed on your free call</span>
+              <a href="https://wa.me/256782239258?text=Hello%20Nutrivae%2C%20I%20would%20like%20to%20know%20more%20about%20the%20diabetes%20reversal%20programme." target="_blank" class="sv-unlock-btn">Book Free Call to See Inside</a>
+            </div>
+            <div class="sv-point">HbA1c reduction — measurable and consistent</div>
+            <div class="sv-point">Fasting blood glucose normalisation</div>
+            <div class="sv-point">Insulin sensitivity restoration</div>
+            <div class="sv-point">Medication reduction under medical supervision</div>
+            <div class="sv-point">Sustained remission — not just better numbers</div>
+          </div>
+          <span class="sv-badge">Reversible · Evidence-Based · Personalised</span>
+        </div>
+      </div>
+
+
+      <!-- Service 04 — Weight Management -->
+      <div class="service-block">
+        <div class="service-content">
+          <span class="service-num">04</span>
+          <span class="pill-green">Hormonal — Not Caloric</span>
+          <h3>Weight Management Programme</h3>
+          <p class="service-hook">"Every diet you have tried was based on the wrong science."</p>
+          <p>Every diet you have tried was built on a model that is incomplete. You know this — because you tried, and it did not hold. Not because of your willpower. Because the science being applied to your body was missing the most important variable.</p>
+          <p>The variable we address is the reason our patients stop being hungry for the first time. It is also the reason the weight does not return. We will tell you exactly what it is — and what we do about it — on your free call.</p>
+          <div class="service-tease">
+            Our patients consistently report something they have never experienced before — that they are simply not hungry. That is not discipline. That is biology correcting itself. Ask us how on your free call.
+          </div>
+          <a href="https://wa.me/256782239258?text=Hello%20Nutrivae%2C%20I%20would%20like%20to%20know%20more%20about%20the%20weight%20management%20programme." target="_blank" class="service-cta">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+            Unlock Your Fat Loss — Free Call
+          </a>
+        </div>
+        <div class="service-visual">
+          <span class="sv-icon">⚖️</span>
+          <div class="sv-title">What makes this different</div>
+          <div class="sv-points sv-points-locked">
+            <div class="sv-lock-overlay">
+              <span class="sv-lock-icon">🔒</span>
+              <span class="sv-lock-label">Revealed on your free call</span>
+              <a href="https://wa.me/256782239258?text=Hello%20Nutrivae%2C%20I%20would%20like%20to%20know%20more%20about%20the%20weight%20management%20programme." target="_blank" class="sv-unlock-btn">Book Free Call to See Inside</a>
+            </div>
+            <div class="sv-point">Targets insulin — the actual driver of fat storage</div>
+            <div class="sv-point">No hunger — body fuelled by its own fat stores</div>
+            <div class="sv-point">No calorie counting — hormonal correction, not restriction</div>
+            <div class="sv-point">Sustainable — because the cause has been addressed</div>
+            <div class="sv-point">Average 18kg lost — without suffering</div>
+          </div>
+          <span class="sv-badge">Reversible · No Hunger · Sustainable</span>
+        </div>
+      </div>
+
+
+      <!-- Service 05 — Chronic Disease -->
+      <div class="service-block reverse">
+        <div class="service-content">
+          <span class="service-num">05</span>
+          <span class="pill-green">Multiple Conditions · One Root</span>
+          <h3>Chronic Disease Management</h3>
+          <p class="service-hook">"You have four specialists. None of them speak to each other. None of them are treating the same thing."</p>
+          <p>Hypertension. Fatty liver. High cholesterol. PCOS. If you have more than one of these, your specialists have almost certainly never told you what they share. What they share is the reason we treat them all at once — and the reason treating them separately rarely works.</p>
+          <p>We will not lay out the full connection here. But we will tell you, in fifteen minutes, whether your specific combination of conditions points to the same root we have seen in the patients who improved everything simultaneously.</p>
+          <div class="service-tease">
+            When a patient finally understands why their blood pressure, their cholesterol, and their liver results are all connected — the problem suddenly feels smaller. Because it is. One root. One solution. One call to start.
+          </div>
+          <a href="https://wa.me/256782239258?text=Hello%20Nutrivae%2C%20I%20have%20multiple%20chronic%20conditions%20and%20want%20to%20discuss%20treatment." target="_blank" class="service-cta">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+            Treat Everything at Once — Free Call
+          </a>
+        </div>
+        <div class="service-visual">
+          <span class="sv-icon">🌀</span>
+          <div class="sv-title">Conditions treated simultaneously</div>
+          <div class="sv-points sv-points-locked">
+            <div class="sv-lock-overlay">
+              <span class="sv-lock-icon">🔒</span>
+              <span class="sv-lock-label">Revealed on your free call</span>
+              <a href="https://wa.me/256782239258?text=Hello%20Nutrivae%2C%20I%20have%20multiple%20chronic%20conditions%20and%20want%20to%20discuss%20treatment." target="_blank" class="sv-unlock-btn">Book Free Call to See Inside</a>
+            </div>
+            <div class="sv-point">Hypertension — blood pressure normalising</div>
+            <div class="sv-point">Fatty liver — reversing without medication</div>
+            <div class="sv-point">High cholesterol — lipid pattern correcting</div>
+            <div class="sv-point">PCOS — hormonal cascade reversing</div>
+            <div class="sv-point">Metabolic syndrome — all five markers improving</div>
+          </div>
+          <span class="sv-badge">One Root · Multiple Reversals · One Protocol</span>
+        </div>
+      </div>
+
+
+      <!-- Service 06 — Fasting & Nutrition -->
+      <div class="service-block">
+        <div class="service-content">
+          <span class="service-num">06</span>
+          <span class="pill-orange">Most Powerful Tool</span>
+          <h3>Fasting &amp; Nutrition Coaching</h3>
+          <p class="service-hook">"Food is information. Every meal you eat sends instructions to your body. Most people have been sending the wrong ones."</p>
+          <p>Therapeutic fasting is not what you have read about online. What most people call intermittent fasting and what we implement for metabolic reversal are two completely different things — and the difference determines whether anything actually changes in your body.</p>
+          <p>The specific protocol — what you eat, when, how long, and how you break it — is built entirely around your condition. We cannot give you that protocol on a webpage. We can only build it for you, after we understand what is actually happening in your body. That conversation starts with a free call.</p>
+          <div class="service-tease">
+            There is one timing detail in a therapeutic fasting protocol that most practitioners get completely wrong — and it is the reason most people try fasting and see no metabolic change. We will not publish it here. But we will tell you on your call.
+          </div>
+          <a href="https://wa.me/256782239258?text=Hello%20Nutrivae%2C%20I%20want%20to%20know%20more%20about%20therapeutic%20fasting%20and%20nutrition%20coaching." target="_blank" class="service-cta">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+            Get My Personal Protocol — Free Call
+          </a>
+        </div>
+        <div class="service-visual">
+          <span class="sv-icon">🌿</span>
+          <div class="sv-title">What therapeutic fasting actually does</div>
+          <div class="sv-points sv-points-locked">
+            <div class="sv-lock-overlay">
+              <span class="sv-lock-icon">🔒</span>
+              <span class="sv-lock-label">Revealed on your free call</span>
+              <a href="https://wa.me/256782239258?text=Hello%20Nutrivae%2C%20I%20want%20to%20know%20more%20about%20therapeutic%20fasting%20and%20nutrition%20coaching." target="_blank" class="sv-unlock-btn">Book Free Call to See Inside</a>
+            </div>
+            <div class="sv-point">Lowers insulin — the most powerful metabolic lever</div>
+            <div class="sv-point">Activates cellular repair and autophagy</div>
+            <div class="sv-point">Reduces systemic inflammation measurably</div>
+            <div class="sv-point">Accelerates fat loss without muscle loss</div>
+            <div class="sv-point">Reverses insulin resistance at the cellular level</div>
+          </div>
+          <span class="sv-badge">Personalised · Guided · Clinically Grounded</span>
+        </div>
+      </div>
+
+
+      <!-- Service 07 — Full Body Review -->
+      <div class="service-block reverse">
+        <div class="service-content">
+          <span class="service-num">07</span>
+          <span class="pill-green">Full Picture</span>
+          <h3>Full Body Metabolic Review</h3>
+          <p class="service-hook">"You have had dozens of blood tests. Nobody has ever explained what they all mean together."</p>
+          <p>You have had blood tests. Possibly many. And each time, you received results with a tick or a flag — and a prescription, or a reassurance. What you almost certainly never received was the story those results tell when read together.</p>
+          <p>The pattern across your markers tells us things about your metabolic future that individual results cannot. What that pattern says about you specifically — that is something we can only tell you directly. And it is usually the most important health conversation our patients have ever had.</p>
+          <div class="service-tease">
+            Most patients who come for a Full Body Review discover at least one significant finding that their previous clinicians never identified. Not because those clinicians were careless. Because they were not looking at the pattern. We are. Book your call and we will tell you what to bring.
+          </div>
+          <a href="https://wa.me/256782239258?text=Hello%20Nutrivae%2C%20I%20would%20like%20a%20full%20body%20metabolic%20review." target="_blank" class="service-cta">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+            Read My Full Picture — Free Call
+          </a>
+        </div>
+        <div class="service-visual">
+          <span class="sv-icon">🔬</span>
+          <div class="sv-title">What the review uncovers</div>
+          <div class="sv-points sv-points-locked">
+            <div class="sv-lock-overlay">
+              <span class="sv-lock-icon">🔒</span>
+              <span class="sv-lock-label">Revealed on your free call</span>
+              <a href="https://wa.me/256782239258?text=Hello%20Nutrivae%2C%20I%20would%20like%20a%20full%20body%20metabolic%20review." target="_blank" class="sv-unlock-btn">Book Free Call to See Inside</a>
+            </div>
+            <div class="sv-point">Insulin resistance — often before diabetes is diagnosed</div>
+            <div class="sv-point">Inflammatory burden — the silent driver of disease</div>
+            <div class="sv-point">Liver stress — visible in markers most doctors dismiss</div>
+            <div class="sv-point">Cardiovascular risk — the pattern, not just the number</div>
+            <div class="sv-point">Prioritised reversal plan — what to address first and why</div>
+          </div>
+          <span class="sv-badge">Comprehensive · Prioritised · Actionable</span>
+        </div>
+      </div>
+
+
+      <!-- Service 08 — Total Reversal Programme (PREMIUM) -->
+      <div class="total-reversal-service">
+        <span class="tr-corner-badge">✦ Most Comprehensive</span>
+        <div class="tr-inner">
+          <div class="tr-content">
+            <span class="tr-num">08</span>
+            <span class="pill-orange" style="margin-bottom:1rem;">Flagship Programme</span>
+            <h3>Total Reversal <em>Programme</em></h3>
+            <p class="tr-hook">"Everything. Together. For you — and one person you choose."</p>
+            <p>Total Reversal is not a single service. It is everything Nutrivae does, applied simultaneously, sustained over time, and extended to include one family member at no additional cost. It is the programme for patients who are done managing — and ready to finish this.</p>
+            <p>What is inside it, how it is structured, and what you can expect at each stage — that is a conversation built around your specific case. It cannot be summarised on a page because no two Total Reversal programmes look alike. Yours will be built from scratch, with you, on your call.</p>
+            <div class="tr-tease">
+              The one detail most patients find surprising: the family member inclusion is not a bonus. It is structural. The reason why is something we explain on every Total Reversal call. Book yours and we will explain it to you too.
+            </div>
+            <a href="https://wa.me/256782239258?text=Hello%20Nutrivae%2C%20I%20want%20to%20know%20more%20about%20the%20Total%20Reversal%20Programme." target="_blank" class="tr-cta">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+              Build My Total Reversal — Free Call
+            </a>
+          </div>
+          <div class="tr-right">
+            <div class="tr-feature">
+              <span class="tr-feature-icon">🔁</span>
+              <div class="tr-feature-text">
+                <div class="tr-feature-title">All 7 programmes — in one</div>
+                <div class="tr-feature-desc">Every service we offer, activated and sequenced for your specific condition history and goals.</div>
+              </div>
+            </div>
+            <div class="tr-feature">
+              <span class="tr-feature-icon">👨‍👩‍👧</span>
+              <div class="tr-feature-text">
+                <div class="tr-feature-title">One family member included</div>
+                <div class="tr-feature-desc">A second patient — your choice — receives the full programme alongside you at no extra cost. We will explain why on your call.</div>
+              </div>
+            </div>
+            <div class="tr-feature">
+              <span class="tr-feature-icon">📞</span>
+              <div class="tr-feature-text">
+                <div class="tr-feature-title">Priority access &amp; ongoing support</div>
+                <div class="tr-feature-desc">Direct line, faster responses, and real-time protocol adjustments as your results arrive.</div>
+              </div>
+            </div>
+            <div class="tr-feature">
+              <span class="tr-feature-icon">📋</span>
+              <div class="tr-feature-text">
+                <div class="tr-feature-title">Full personalised protocol — built for you</div>
+                <div class="tr-feature-desc">Not a template. A document built specifically for your markers, your conditions, and your daily life. Delivered after your first consultation.</div>
+              </div>
+            </div>
+            <div class="tr-feature">
+              <span class="tr-feature-icon">💰</span>
+              <div class="tr-feature-text">
+                <div class="tr-feature-title">Pricing revealed on your call</div>
+                <div class="tr-feature-desc">We do not publish it here — because we need to understand your case before we can build your programme. Ask us directly.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- WHY NUTRIVAE -->
+  <section class="why-section">
+    <div class="container">
+      <div style="text-align:center; margin-bottom:1rem;">
+        <span class="pill">Why Nutrivae</span>
+        <h2 style="color:white; margin-top:1rem;">What makes every Nutrivae service different</h2>
+      </div>
+      <div class="why-grid">
+        <div class="why-card">
+          <span class="why-icon">🎯</span>
+          <h4>We treat the cause — not the symptom</h4>
+          <p>Every service starts with one question most clinicians never ask. The answer to that question is why our results look so different from what you have experienced before.</p>
+        </div>
+        <div class="why-card">
+          <span class="why-icon">🔬</span>
+          <h4>Evidence-based — not experimental</h4>
+          <p>The mechanisms we apply are documented in peer-reviewed science. What surprises patients is not that it works — it is how long this evidence has existed, and why nobody applied it to them sooner.</p>
+        </div>
+        <div class="why-card">
+          <span class="why-icon">🌍</span>
+          <h4>Built for your life — not a Western template</h4>
+          <p>The food. The schedule. The context. Everything we build is specific to your daily reality. A protocol that does not fit your life is a protocol you will not follow. We know that. So we build differently.</p>
+        </div>
+        <div class="why-card">
+          <span class="why-icon">💬</span>
+          <h4>Real support — not a plan and goodbye</h4>
+          <p>Most health programmes end when the document is delivered. Ours starts there. What happens between consultations — the adjustments, the answers, the real-time guidance — is where the results are actually made.</p>
+        </div>
+        <div class="why-card">
+          <span class="why-icon">❌</span>
+          <h4>No contracts — no risk</h4>
+          <p>We are confident enough in what we do that we will never lock you in. The patients who stay do so because they are getting results — not because they signed something. That is the only retention strategy we need.</p>
+        </div>
+        <div class="why-card">
+          <span class="why-icon">💰</span>
+          <h4>The cost will surprise you</h4>
+          <p>We will not publish our pricing on this page — because pricing without context is meaningless. What we will tell you: most patients spend more every month on medications that manage the condition we are removing. Ask us on your call.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- PROCESS -->
+  <section class="process-section">
+    <div class="container">
+      <div style="text-align:center; margin-bottom:1rem;">
+        <span class="pill-orange">How It Works</span>
+        <h2 style="margin-top:1rem;">From first message to full recovery</h2>
+        <p style="color:var(--ink-lt); max-width:560px; margin:0.8rem auto 0;">Four steps. No waiting rooms. No referrals. Just results.</p>
+      </div>
+        <div class="process-grid">
+          <div class="process-step">
+            <span class="ps-num">01</span>
+            <div class="ps-title">You Reach Out</div>
+            <p class="ps-desc">One message on WhatsApp. Tell us your situation in your own words. No forms. No referrals. No waiting.</p>
+          </div>
+          <div class="process-step">
+            <span class="ps-num">02</span>
+            <div class="ps-title">Free Discovery Call</div>
+            <p class="ps-desc">Fifteen minutes. We listen to everything. Then we tell you honestly whether we can help — and what that looks like for your specific case.</p>
+          </div>
+          <div class="process-step">
+            <span class="ps-num">03</span>
+            <div class="ps-title">Something Gets Built For You</div>
+            <p class="ps-desc">Not a template. Not a generic guide. Something built entirely around your condition, your markers, and your life. The details of what that contains — that is what the call is for.</p>
+          </div>
+          <div class="process-step">
+            <span class="ps-num">04</span>
+            <div class="ps-title">You Stop Managing. You Start Reversing.</div>
+            <p class="ps-desc">Most patients notice something has changed before they expect to. We will tell you what to watch for — and when — on your call.</p>
+          </div>
+        </div>
+    </div>
+  </section>
+
+
+  <!-- FINAL CTA -->
+  <section class="final-cta">
+    <div class="container">
+      <span class="pill" style="display:inline-block; margin-bottom:1.5rem;">The First Step Is Free</span>
+      <h2>
+        You have been managing.<br>
+        <em style="color:#D1FAE5; font-style:italic;">It is time to start reversing.</em>
+      </h2>
+      <p>Everything you want to know about what we do, how we do it, and whether it applies to your specific condition — that is what the free call is for. Fifteen minutes. No commitment. No referral. No waiting list.</p>
+      <p style="color:rgba(255,255,255,0.55); font-size:0.88rem; margin-top:-1rem;">We do not publish our protocols, our pricing, or our patient outcomes on this page. We share them directly — with people who reach out. That is intentional.</p>
+      <div class="cta-buttons">
+        <a href="https://wa.me/256782239258?text=Hello%20Nutrivae%2C%20I%20have%20read%20about%20your%20services%20and%20would%20like%20to%20book%20a%20free%20discovery%20call." target="_blank" class="btn-white">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="#047857"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.755-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+          Book My Free Discovery Call
+        </a>
+        <a href="conditions.html" class="btn-outline-white">See Conditions We Treat →</a>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <span class="footer-logo">Nutri<span>vae</span></span>
+          <p>Where the world comes to reverse chronic disease. A global online metabolic health clinic based in Kampala, Uganda — serving patients worldwide.</p>
+        </div>
+        <div class="footer-col">
+          <h5>Pages</h5>
+          <a href="about.html">About Us</a>
+          <a href="services.html">Services</a>
+          <a href="conditions.html">Conditions</a>
+          <a href="evidence.html">Evidence</a>
+          <a href="get-started.html">Get Started</a>
+          <a href="blog.html">Blog</a>
+        </div>
+        <div class="footer-col">
+          <h5>Services</h5>
+          <a href="services.html#services">Preventive Health</a>
+          <a href="services.html#services">Metabolic Consultation</a>
+          <a href="services.html#services">Diabetes Reversal</a>
+          <a href="services.html#services">Weight Management</a>
+          <a href="services.html#services">Fasting &amp; Nutrition</a>
+          <a href="services.html#services">Full Body Review</a>
+          <a href="services.html#services">Total Reversal</a>
+        </div>
+        <div class="footer-col">
+          <h5>Contact</h5>
+          <a href="https://wa.me/256782239258" target="_blank">WhatsApp Us</a>
+          <a href="get-started.html">Book Free Call</a>
+          <a href="about.html">Our Story</a>
+          <a href="evidence.html">Patient Stories</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span class="footer-copy">© 2025 Nutrivae · Kampala, Uganda · Serving patients worldwide · Educational purposes only — always consult a qualified healthcare professional.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const nav = document.getElementById('mainNav');
+    window.addEventListener('scroll', () => { nav.classList.toggle('scrolled', window.scrollY > 50); });
+  // Hamburger menu
+    const hamburger = document.getElementById('navHamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('open');
+      mobileMenu.classList.toggle('open');
+    });
+    // Close menu when a link is clicked
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        hamburger.classList.remove('open');
+        mobileMenu.classList.remove('open');
+      });
+    });
+    // Close menu when scrolling
+    window.addEventListener('scroll', () => {
+      hamburger.classList.remove('open');
+      mobileMenu.classList.remove('open');
+    });
+  </script>
+
+</body>
+</html>

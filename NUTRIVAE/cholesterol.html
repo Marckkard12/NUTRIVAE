@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>High Cholesterol — Nutrivae</title>
+  <meta name="description" content="Your doctor is watching the wrong numbers. Elevated triglycerides and low HDL are the real danger — and they are driven by insulin resistance, not fat. Nutrivae fixes the root.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    :root {
+      --green-deep:#047857; --green-mid:#059669; --green-lt:#10B981;
+      --green-mist:#D1FAE5; --orange:#F97316; --orange-pale:#FFEDD5;
+      --cream:#F0FFF4; --white:#FFFFFF; --ink:#0D1F11; --ink-lt:#2C6E49;
+      --border:rgba(4,120,87,0.12); --shadow:0 4px 24px rgba(13,31,17,0.08);
+      --serif:'Cormorant Garamond',Georgia,serif;
+      --sans:'Plus Jakarta Sans',system-ui,sans-serif;
+      --radius:12px; --radius-lg:24px;
+    }
+    html { scroll-behavior:smooth; scroll-padding-top:90px; }
+    body { background:var(--cream); color:var(--ink); font-family:var(--sans); line-height:1.7; overflow-x:hidden; }
+    h1,h2,h3,h4 { font-family:var(--serif); line-height:1.15; color:var(--ink); }
+    h1 { font-size:clamp(2.4rem,5vw,4.2rem); font-weight:700; letter-spacing:-0.025em; }
+    h2 { font-size:clamp(1.8rem,3.5vw,2.8rem); font-weight:700; letter-spacing:-0.02em; }
+    p  { color:var(--ink-lt); line-height:1.8; font-size:1rem; }
+    a  { text-decoration:none; }
+    .container { max-width:1200px; margin:0 auto; padding:0 4%; }
+
+    /* NAV */
+    .navbar { position:fixed; top:0; left:0; right:0; z-index:999; height:80px; display:flex; align-items:center; background:rgba(240,255,244,0.96); backdrop-filter:blur(18px); border-bottom:1px solid var(--border); }
+    .navbar .container { width:100%; display:flex; align-items:center; justify-content:space-between; gap:2rem; }
+    .nav-logo { font-family:var(--serif); font-size:1.65rem; font-weight:700; display:flex; align-items:center; gap:10px; text-decoration:none; flex-shrink:0; }
+    .logo-badge { width:44px; height:44px; background:var(--green-deep); border-radius:12px; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0; }
+    .logo-text { background:linear-gradient(to right,#022C20 0%,#034D37 20%,#047857 40%,#F59E0B 65%,#F97316 85%,#F97316 100%); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; display:inline-block; font-weight:800; padding-left:10px; padding-right:4px; }
+    .nav-links { flex:1; display:flex; justify-content:center; align-items:center; gap:1.2rem; list-style:none; padding:0; margin:0; white-space:nowrap; }
+    .nav-links a { font-size:0.9rem; font-weight:700; padding:8px 12px; border-radius:10px; transition:all 0.2s; background:linear-gradient(to right,#022C20,#047857,#10B981); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+    .nav-links a:hover,.nav-links a.active { background:var(--green-mist); -webkit-text-fill-color:var(--green-deep); }
+    .nav-book-btn { display:inline-flex; align-items:center; gap:6px; font-size:0.88rem; font-weight:700; padding:10px 20px; background:linear-gradient(135deg,#059669 0%,#047857 50%,#034D37 100%); color:white; border-radius:100px; text-decoration:none; white-space:nowrap; transition:all 0.25s; box-shadow:0 4px 16px rgba(4,120,87,0.3); }
+    .nav-book-btn:hover { transform:translateY(-2px); box-shadow:0 8px 24px rgba(4,120,87,0.4); }
+
+    /* HAMBURGER */
+    .nav-hamburger { display:none; flex-direction:column; gap:5px; cursor:pointer; padding:8px; border:none; background:transparent; flex-shrink:0; }
+    .nav-hamburger span { display:block; width:24px; height:2px; background:var(--green-deep); border-radius:2px; transition:all 0.3s ease; }
+    .nav-hamburger.open span:nth-child(1) { transform:translateY(7px) rotate(45deg); }
+    .nav-hamburger.open span:nth-child(2) { opacity:0; }
+    .nav-hamburger.open span:nth-child(3) { transform:translateY(-7px) rotate(-45deg); }
+
+    /* MOBILE MENU — smooth slide */
+    .mobile-menu { position:fixed; top:80px; left:0; right:0; background:rgba(240,255,244,0.98); backdrop-filter:blur(20px); border-bottom:1px solid var(--border); z-index:998; display:flex; flex-direction:column; gap:0.5rem; box-shadow:0 8px 32px rgba(13,31,17,0.12); max-height:0; overflow:hidden; padding:0 1.5rem; transition:max-height 0.38s cubic-bezier(.4,0,.2,1), padding 0.38s ease; }
+    .mobile-menu.open { max-height:520px; padding:1.5rem; }
+    .mobile-menu a { display:flex; align-items:center; padding:14px 16px; min-height:48px; font-size:1rem; font-weight:700; color:var(--green-deep); border-radius:var(--radius); transition:background 0.2s; text-decoration:none; -webkit-text-fill-color:var(--green-deep); }
+    .mobile-menu a:hover,.mobile-menu a.active { background:var(--green-mist); }
+    .mobile-menu .mobile-wa-btn { display:flex; align-items:center; justify-content:center; gap:8px; padding:14px; min-height:52px; background:linear-gradient(135deg,#059669 0%,#047857 50%,#034d37 100%); color:white; border-radius:100px; font-size:0.92rem; font-weight:700; margin-top:0.5rem; -webkit-text-fill-color:white; text-decoration:none; }
+
+    /* BREADCRUMB */
+    .breadcrumb { padding:80px 0 0; background:var(--white); }
+    .breadcrumb-inner { display:flex; align-items:center; gap:8px; font-size:0.8rem; color:var(--ink-lt); padding:16px 0; border-bottom:1px solid var(--border); flex-wrap:wrap; }
+    .breadcrumb-inner a { color:var(--green-deep); text-decoration:none; font-weight:600; }
+    .breadcrumb-inner a:hover { color:var(--orange); }
+    .breadcrumb-current { font-weight:600; color:var(--ink); }
+    .page-label { display:inline-block; font-size:0.72rem; font-weight:700; letter-spacing:0.2em; text-transform:uppercase; color:var(--orange); margin-bottom:1rem; }
+
+    /* HERO */
+    .condition-hero { padding:56px 0 80px; background:var(--white); position:relative; overflow:hidden; }
+    .condition-hero::before { content:''; position:absolute; top:-80px; right:-80px; width:500px; height:500px; background:radial-gradient(circle,var(--green-mist),transparent 65%); border-radius:50%; opacity:0.35; pointer-events:none; }
+    .condition-hero-grid { display:grid; grid-template-columns:1.2fr 1fr; gap:5rem; align-items:center; position:relative; z-index:1; }
+    .condition-hero h1 { margin-bottom:1.5rem; }
+    .condition-hero p { font-size:1.05rem; margin-bottom:1.2rem; }
+    .condition-verdict { display:flex; align-items:flex-start; gap:10px; padding:14px 18px; background:var(--green-mist); border:1px solid rgba(4,120,87,0.2); border-radius:var(--radius); margin:1.5rem 0; }
+    .condition-verdict-text { font-size:0.9rem; font-weight:700; color:var(--green-deep); line-height:1.5; }
+    .urgency-strip { display:flex; align-items:flex-start; gap:10px; padding:12px 16px; background:rgba(249,115,22,0.08); border:1px solid rgba(249,115,22,0.25); border-radius:var(--radius); margin-top:1.5rem; }
+    .urgency-strip p { font-size:0.88rem; font-weight:600; color:#C2410C; margin:0; line-height:1.5; }
+    .hero-stat-cards { display:flex; flex-direction:column; gap:1rem; }
+    .hero-stat-card { background:var(--cream); border:1px solid var(--border); border-radius:var(--radius); padding:1.2rem 1.5rem; display:flex; align-items:center; gap:1rem; }
+    .hsc-num { font-family:var(--serif); font-size:2rem; font-weight:700; color:var(--green-deep); line-height:1; flex-shrink:0; min-width:72px; }
+    .hsc-label { font-size:0.82rem; color:var(--ink-lt); line-height:1.5; }
+
+    /* WHAT SECTION */
+    .what-section { padding:96px 0; background:var(--cream); }
+    .what-grid { display:grid; grid-template-columns:1fr 1fr; gap:5rem; align-items:start; }
+    .what-text h2 { margin-bottom:1.5rem; }
+    .what-text p { margin-bottom:1.2rem; }
+    .what-quote { border-left:4px solid var(--orange); padding:1.2rem 1.5rem; background:var(--orange-pale); border-radius:0 var(--radius) var(--radius) 0; margin:2rem 0; }
+    .what-quote p { font-family:var(--serif); font-size:1.1rem; font-style:italic; color:var(--ink); margin:0; line-height:1.6; }
+
+    /* CHOLESTEROL PANEL */
+    .chol-panel { background:var(--white); border:1px solid var(--border); border-radius:var(--radius-lg); padding:2rem; box-shadow:var(--shadow); }
+    .cp-title { font-family:var(--sans); font-size:0.68rem; font-weight:700; letter-spacing:0.15em; text-transform:uppercase; color:var(--green-deep); margin-bottom:1.5rem; text-align:center; }
+    .cp-items { display:flex; flex-direction:column; gap:1rem; }
+    .cp-item { padding:1rem 1.2rem; border-radius:var(--radius); border:1px solid var(--border); }
+    .cp-item.good { background:var(--green-mist); border-color:rgba(4,120,87,0.2); }
+    .cp-item.bad  { background:rgba(239,68,68,0.06); border-color:rgba(239,68,68,0.2); }
+    .cp-item.key  { background:var(--orange-pale); border-color:rgba(249,115,22,0.2); }
+    .cp-marker { display:flex; justify-content:space-between; align-items:center; margin-bottom:0.4rem; gap:0.5rem; flex-wrap:wrap; }
+    .cp-name { font-size:0.85rem; font-weight:700; color:var(--ink); font-family:var(--sans); }
+    .cp-target { font-family:var(--sans); font-size:0.72rem; font-weight:700; padding:2px 10px; border-radius:100px; white-space:nowrap; }
+    .good .cp-target { background:var(--green-deep); color:white; }
+    .bad  .cp-target { background:#EF4444; color:white; }
+    .key  .cp-target { background:var(--orange); color:white; }
+    .cp-desc { font-size:0.78rem; color:var(--ink-lt); line-height:1.55; }
+
+    /* LIE SECTION */
+    .lie-section { padding:96px 0; background:var(--green-deep); }
+    .lie-section h2 { color:white; margin-bottom:1rem; }
+    .lie-section .page-label { color:var(--orange); }
+    .lie-grid { display:grid; grid-template-columns:1fr 1fr; gap:5rem; align-items:center; }
+    .lie-text p { color:rgba(255,255,255,0.78); margin-bottom:1.2rem; }
+    .myth-busters { display:flex; flex-direction:column; gap:1rem; margin-top:2rem; }
+    .myth-buster { border-radius:var(--radius); overflow:hidden; }
+    .myth-side { background:rgba(239,68,68,0.15); padding:1rem 1.2rem; border:1px solid rgba(239,68,68,0.25); border-radius:var(--radius) var(--radius) 0 0; }
+    .fact-side  { background:rgba(16,185,129,0.15); padding:1rem 1.2rem; border:1px solid rgba(16,185,129,0.25); border-radius:0 0 var(--radius) var(--radius); }
+    .side-label { font-size:0.62rem; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; margin-bottom:0.4rem; display:block; }
+    .myth-side .side-label { color:#FCA5A5; }
+    .fact-side  .side-label { color:#6EE7B7; }
+    .myth-side p,.fact-side p { font-size:0.82rem; line-height:1.5; color:rgba(255,255,255,0.85); }
+    .lie-stats { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+    .lie-stat { background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.12); border-radius:var(--radius-lg); padding:1.8rem; text-align:center; }
+    .lie-stat-num { font-family:var(--serif); font-size:2.2rem; font-weight:700; color:var(--orange); display:block; line-height:1; margin-bottom:0.5rem; }
+    .lie-stat-label { font-size:0.78rem; color:rgba(255,255,255,0.6); line-height:1.4; }
+
+    /* SOLUTION */
+    .solution-section { padding:96px 0; background:var(--white); }
+    .solution-grid { display:grid; grid-template-columns:1fr 1fr; gap:5rem; align-items:start; }
+    .solution-text h2 { margin-bottom:1.5rem; }
+    .solution-text p { margin-bottom:1.2rem; }
+    .solution-steps { display:flex; flex-direction:column; gap:1rem; margin-top:2rem; }
+    .solution-step { display:flex; gap:1rem; align-items:flex-start; padding:1.2rem; background:var(--cream); border:1px solid var(--border); border-radius:var(--radius); transition:border-color 0.25s; }
+    .solution-step:hover { border-color:var(--green-lt); }
+    .ss-icon { width:40px; height:40px; background:var(--green-mist); border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:1rem; flex-shrink:0; }
+    .ss-body h6 { font-size:0.9rem; font-weight:700; color:var(--ink); margin-bottom:4px; font-family:var(--sans); }
+    .ss-body p { font-size:0.82rem; line-height:1.55; margin:0; }
+    .results-card { background:var(--green-deep); border-radius:var(--radius-lg); padding:2.5rem; }
+    .rc-title { font-family:var(--sans); font-size:0.68rem; font-weight:700; letter-spacing:0.15em; text-transform:uppercase; color:rgba(255,255,255,0.5); margin-bottom:1.5rem; text-align:center; }
+    .rc-items { display:flex; flex-direction:column; gap:1rem; }
+    .rc-item { display:flex; align-items:center; gap:1rem; padding:1rem; background:rgba(255,255,255,0.08); border-radius:var(--radius); }
+    .rc-num { font-family:var(--serif); font-size:1.7rem; font-weight:700; color:var(--orange); flex-shrink:0; min-width:84px; line-height:1; }
+    .rc-label { font-size:0.82rem; color:rgba(255,255,255,0.78); line-height:1.5; }
+
+    /* FAQ */
+    .faq-section { padding:96px 0; background:var(--cream); }
+    .faq-header { text-align:center; margin-bottom:3.5rem; }
+    .faq-list { max-width:820px; margin:0 auto; display:flex; flex-direction:column; gap:1rem; }
+    .faq-item { border:1px solid var(--border); border-radius:var(--radius); overflow:hidden; }
+    .faq-question { width:100%; background:none; border:none; padding:1.4rem; text-align:left; display:flex; justify-content:space-between; align-items:center; gap:1rem; cursor:pointer; font-family:var(--sans); font-size:0.95rem; font-weight:700; color:var(--ink); transition:background 0.2s; min-height:56px; }
+    .faq-question:hover { background:var(--white); }
+    .faq-icon { width:26px; height:26px; background:var(--green-mist); border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:0.75rem; color:var(--green-deep); font-weight:700; flex-shrink:0; transition:transform 0.25s,background 0.25s; }
+    .faq-item.open .faq-icon { transform:rotate(45deg); background:var(--green-deep); color:white; }
+    .faq-answer { max-height:0; overflow:hidden; transition:max-height 0.4s ease; }
+    .faq-item.open .faq-answer { max-height:600px; }
+    .faq-answer-inner { padding:1rem 1.4rem 1.2rem; font-size:0.92rem; color:var(--ink-lt); line-height:1.8; border-top:1px solid var(--border); }
+
+    /* CTA */
+    .condition-cta { padding:96px 0; background:linear-gradient(135deg,var(--green-deep),var(--green-mid)); text-align:center; position:relative; overflow:hidden; }
+    .condition-cta::before { content:''; position:absolute; top:-80px; right:-80px; width:400px; height:400px; background:rgba(255,255,255,0.04); border-radius:50%; pointer-events:none; }
+    .condition-cta h2 { color:white; max-width:600px; margin:0 auto 1.2rem; }
+    .condition-cta p { color:rgba(255,255,255,0.72); max-width:500px; margin:0 auto 2.5rem; font-size:1.05rem; }
+    .cta-buttons { display:flex; gap:1rem; justify-content:center; flex-wrap:wrap; }
+    .btn-white { display:inline-flex; align-items:center; gap:8px; padding:16px 36px; background:white; color:var(--green-deep); border-radius:100px; font-size:0.95rem; font-weight:700; text-decoration:none; transition:all 0.25s; min-height:52px; }
+    .btn-white:hover { background:var(--green-mist); transform:translateY(-2px); }
+    .btn-outline-white { display:inline-flex; align-items:center; padding:15px 36px; background:transparent; color:white; border:2px solid rgba(255,255,255,0.5); border-radius:100px; font-size:0.95rem; font-weight:700; text-decoration:none; transition:all 0.25s; min-height:52px; }
+    .btn-outline-white:hover { border-color:white; background:rgba(255,255,255,0.1); transform:translateY(-2px); }
+
+    /* OTHER CONDITIONS */
+    .other-conditions { padding:80px 0; background:var(--cream); }
+    .other-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:1rem; }
+    .other-card { background:var(--white); border:1px solid var(--border); border-radius:var(--radius); padding:1.2rem; text-align:center; text-decoration:none; transition:all 0.25s; display:block; }
+    .other-card:hover { border-color:var(--green-lt); background:var(--green-mist); transform:translateY(-3px); }
+    .other-card span { font-size:1.4rem; display:block; margin-bottom:0.5rem; }
+    .other-card p { font-size:0.8rem; font-weight:600; color:var(--ink-lt); margin:0; }
+
+    /* FOOTER */
+    .footer { background:#0A2E1A; padding:48px 0 24px; }
+    .footer-inner { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1.5rem; padding-bottom:1.5rem; border-bottom:1px solid rgba(255,255,255,0.07); margin-bottom:1.5rem; }
+    .footer-logo { font-family:var(--serif); font-size:1.4rem; font-weight:700; color:white; }
+    .footer-logo span { color:var(--orange); }
+    .footer-links { display:flex; gap:1.2rem; list-style:none; flex-wrap:wrap; }
+    .footer-links a { font-size:0.84rem; color:rgba(255,255,255,0.5); text-decoration:none; transition:color 0.2s; padding:4px 0; }
+    .footer-links a:hover { color:white; }
+    .footer-copy { font-size:0.75rem; color:rgba(255,255,255,0.25); text-align:center; line-height:1.7; }
+
+    /* TABLET */
+    @media(max-width:960px) {
+      .nav-links { display:none !important; }
+      .nav-hamburger { display:flex; }
+      .nav-book-btn { display:none; }
+      .condition-hero-grid,.what-grid,.lie-grid,.solution-grid { grid-template-columns:1fr; gap:2.5rem; }
+      .lie-stats { grid-template-columns:1fr 1fr; }
+      .other-grid { grid-template-columns:repeat(2,1fr); }
+      section { padding:64px 0 !important; }
+      .container { padding:0 5% !important; }
+      h1 { font-size:clamp(2rem,8vw,3rem) !important; }
+      h2 { font-size:clamp(1.5rem,6vw,2.2rem) !important; }
+      .hero-stat-cards { flex-direction:row; flex-wrap:wrap; }
+      .hero-stat-card { flex:1 1 calc(50% - 0.5rem); min-width:0; }
+    }
+
+    /* MOBILE */
+    @media(max-width:600px) {
+      h1 { font-size:clamp(1.9rem,7.5vw,2.6rem) !important; }
+      h2 { font-size:clamp(1.4rem,6vw,2rem) !important; }
+      .other-grid { grid-template-columns:repeat(2,1fr); }
+      .cta-buttons { flex-direction:column; align-items:stretch; }
+      .cta-buttons a { text-align:center; justify-content:center; }
+      .lie-stats { grid-template-columns:1fr 1fr; }
+      .hero-stat-cards { flex-direction:column; }
+      .hero-stat-card { flex:1 1 100%; }
+      .footer-inner { flex-direction:column; align-items:flex-start; }
+      .footer-links { gap:0.8rem; }
+      .nav-logo { font-size:1.3rem !important; }
+      .logo-badge { width:36px !important; height:36px !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="navbar" id="mainNav">
+    <div class="container">
+      <a href="index.html" class="nav-logo">
+        <span class="logo-badge">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+            <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+          </svg>
+        </span>
+        <span class="logo-text">Nutrivae</span>
+      </a>
+      <button class="nav-hamburger" id="navHamburger" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links">
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="conditions.html" class="active">Conditions</a></li>
+        <li><a href="evidence.html">Evidence</a></li>
+        <li><a href="get-started.html">Get Started</a></li>
+        <li><a href="blog.html">Blog</a></li>
+      </ul>
+      <a href="https://wa.me/256782239258?text=Hello%20Nutrivae%2C%20I%20have%20high%20cholesterol%20and%20want%20to%20understand%20my%20real%20numbers."
+         target="_blank" class="nav-book-btn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+        Book Free Consultation
+      </a>
+    </div>
+  </nav>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="about.html">About Us</a>
+    <a href="services.html">Services</a>
+    <a href="conditions.html">Conditions</a>
+    <a href="evidence.html">Evidence</a>
+    <a href="get-started.html">Get Started</a>
+    <a href="blog.html">Blog</a>
+    <a href="https://wa.me/256782239258?text=Hello%20Nutrivae%2C%20I%20have%20high%20cholesterol%20and%20want%20to%20understand%20my%20real%20numbers." target="_blank" class="mobile-wa-btn">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+      Book Free Consultation
+    </a>
+  </div>
+
+  <!-- BREADCRUMB -->
+  <div class="breadcrumb">
+    <div class="container">
+      <div class="breadcrumb-inner">
+        <a href="index.html">Home</a>
+        <span style="color:var(--border)">›</span>
+        <a href="conditions.html">Conditions</a>
+        <span style="color:var(--border)">›</span>
+        <span class="breadcrumb-current">High Cholesterol</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <section class="condition-hero">
+    <div class="container">
+      <div class="condition-hero-grid">
+        <div>
+          <span class="page-label">High Cholesterol — Dyslipidaemia</span>
+          <h1>Your doctor is watching<br>the wrong numbers.<br><em style="color:#047857;">Every single day.</em></h1>
+          <p>
+            You were handed a lipid panel. Told your cholesterol is high.
+            Possibly put on a statin — a drug you may now take
+            indefinitely. But here is what nobody explained: the numbers
+            most doctors fixate on are <em>not</em> the ones that predict
+            heart attacks. The numbers that do — your triglycerides and
+            HDL — are almost entirely driven by something you can correct
+            through the right dietary change.
+          </p>
+          <div class="condition-verdict">
+            <span style="font-size:1.2rem; flex-shrink:0;">✅</span>
+            <span class="condition-verdict-text">
+              Nutrivae classification: Fully reversible through dietary correction of insulin resistance — measurable results typically within 4–8 weeks
+            </span>
+          </div>
+          <p>
+            The most dangerous cholesterol pattern — high triglycerides
+            paired with low HDL — is not a fat problem. It is an insulin
+            problem. And insulin responds, rapidly and dramatically,
+            to the right metabolic intervention. You do not have to
+            stay on medication forever. You just need to change
+            the right inputs.
+          </p>
+          <div class="urgency-strip">
+            <span style="font-size:1.3rem; flex-shrink:0;">⚠️</span>
+            <p>Every month managed on the wrong treatment is another month the actual driver continues unchecked — silently worsening. The conversation that changes this starts with one free call.</p>
+          </div>
+        </div>
+        <div class="hero-stat-cards">
+          <div class="hero-stat-card">
+            <span class="hsc-num">38%</span>
+            <span class="hsc-label">of adults worldwide have elevated cholesterol — yet most are managed indefinitely, never reversed. There is a profound difference between the two.</span>
+          </div>
+          <div class="hero-stat-card">
+            <span class="hsc-num">221M</span>
+            <span class="hsc-label">statin prescriptions per year in the US alone — the most prescribed drug class in history, targeting a secondary marker while the root cause continues</span>
+          </div>
+          <div class="hero-stat-card">
+            <span class="hsc-num">↓40%</span>
+            <span class="hsc-label">average triglyceride reduction achievable through dietary intervention alone — in as little as four to eight weeks</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHAT IS IT -->
+  <section class="what-section">
+    <div class="container">
+      <div class="what-grid">
+        <div class="what-text">
+          <span class="page-label">Understanding Cholesterol</span>
+          <h2>The cholesterol conversation you were never given</h2>
+          <p>
+            Cholesterol is not a poison. It is not an enemy to be
+            exterminated. Every single cell membrane in your body
+            requires cholesterol to function. Your brain — 60% fat —
+            depends on it. Your hormones regulating energy, mood, and
+            reproduction are synthesised from it. Your body is so
+            determined to maintain adequate cholesterol that it
+            manufactures its own when dietary intake drops.
+          </p>
+          <p>
+            So why has medicine spent fifty years aggressively lowering it?
+            Because a flawed hypothesis — proposed in the 1960s and never
+            robustly proven — linked dietary fat to heart disease, triggered
+            a global medical consensus, and has been defended ever since.
+            Not because the evidence is strong. Because the momentum is.
+          </p>
+          <div class="what-quote">
+            <p>
+              "You are not being failed by ignorance. You are being failed
+              by a system that measures the convenient number — not the
+              meaningful one. Your triglycerides and HDL ratio tells us
+              everything. Your total cholesterol tells us almost nothing."
+            </p>
+          </div>
+          <p>
+            What your standard lipid panel cannot tell you is whether your
+            LDL particles are large and benign or small, dense, and
+            dangerous — a distinction driven entirely by insulin resistance,
+            not by how much fat you eat. Two people can have identical LDL
+            and radically different cardiovascular risk. The difference is
+            metabolic. And metabolic is correctable.
+          </p>
+        </div>
+        <div class="chol-panel">
+          <div class="cp-title">Your lipid panel — what each number actually means</div>
+          <div class="cp-items">
+            <div class="cp-item bad">
+              <div class="cp-marker">
+                <span class="cp-name">⚠️ Triglycerides — The Real Danger Signal</span>
+                <span class="cp-target" style="background:#EF4444;">Target: &lt;100 mg/dL</span>
+              </div>
+              <p class="cp-desc">Excess dietary carbohydrates converted to fat by the liver under insulin's command. The single most powerful metabolic marker on your lipid panel — and the one most associated with cardiovascular events. It drops dramatically when you address the true cause.</p>
+            </div>
+            <div class="cp-item good">
+              <div class="cp-marker">
+                <span class="cp-name">✓ HDL — Your Protective Shield</span>
+                <span class="cp-target">Target: &gt;60 mg/dL</span>
+              </div>
+              <p class="cp-desc">The cholesterol that carries excess fat back to your liver for safe clearance. Low HDL is a direct fingerprint of insulin resistance. Statins barely move it. The right dietary change raises it significantly — and sustains it.</p>
+            </div>
+            <div class="cp-item bad">
+              <div class="cp-marker">
+                <span class="cp-name">⚠️ LDL — The Misunderstood Marker</span>
+                <span class="cp-target" style="background:#F59E0B;">Context Dependent</span>
+              </div>
+              <p class="cp-desc">LDL particle size matters far more than the total number. Small, dense LDL — the dangerous kind — is produced by insulin resistance and refined carbohydrates. Large, buoyant LDL is predominantly benign. Standard panels do not distinguish them. Your doctor may not know this.</p>
+            </div>
+            <div class="cp-item key">
+              <div class="cp-marker">
+                <span class="cp-name">🔑 TG:HDL Ratio — The Number That Predicts Everything</span>
+                <span class="cp-target" style="background:var(--orange);">Target: below 1.0</span>
+              </div>
+              <p class="cp-desc">Divide your triglycerides by your HDL. A ratio above 3.0 means insulin resistance is almost certainly present — and cardiovascular risk is elevated regardless of what your LDL says. This single ratio tells us more than your entire standard panel combined.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- THE LIE -->
+  <section class="lie-section">
+    <div class="container">
+      <div class="lie-grid">
+        <div class="lie-text">
+          <span class="page-label">The 50-Year Mistake</span>
+          <h2 style="color:white;">
+            The advice that made<br>
+            <em style="color:#D1FAE5;">an entire generation sicker.</em>
+          </h2>
+          <p>
+            In 1961, American medicine decided dietary fat was the enemy.
+            Billions of people were told to eat less fat, more
+            carbohydrates, and replace butter with vegetable oil.
+            Governments rewrote food pyramids. Food companies reformulated
+            products — removing fat and replacing it with sugar.
+            It was declared progress.
+          </p>
+          <p>
+            What followed was not progress. Insulin levels rose across
+            populations. Triglycerides climbed. HDL fell. Obesity rates
+            doubled, then tripled. Type 2 diabetes became a global epidemic.
+            And cardiovascular disease — the exact condition the low-fat
+            revolution was designed to prevent — continued its relentless
+            rise for five more decades.
+          </p>
+          <p>
+            The major scientific reviews of the past fifteen years are
+            unambiguous: there is no robust evidence linking dietary
+            saturated fat to cardiovascular disease. The evidence linking
+            refined carbohydrates, chronically elevated insulin, and
+            cardiovascular disease is overwhelming and consistent.
+            The scientific conversation has shifted.
+            Has the advice you are receiving shifted with it?
+          </p>
+          <div class="myth-busters">
+            <div class="myth-buster">
+              <div class="myth-side">
+                <span class="side-label">❌ What you were told</span>
+                <p>Saturated fat raises LDL and causes heart disease. Eat less fat. More carbohydrates. Take a statin if your numbers are elevated.</p>
+              </div>
+              <div class="fact-side">
+                <span class="side-label">✓ What the evidence shows</span>
+                <p>Refined carbohydrates spike insulin, flood the blood with triglycerides, and suppress HDL — producing the lipid pattern actually associated with heart attacks.</p>
+              </div>
+            </div>
+            <div class="myth-buster">
+              <div class="myth-side">
+                <span class="side-label">❌ The conventional treatment</span>
+                <p>Prescribe a statin to lower LDL. Monitor every 6 months. Increase the dose if numbers rise. Manage indefinitely. Never ask why.</p>
+              </div>
+              <div class="fact-side">
+                <span class="side-label">✓ The Nutrivae approach</span>
+                <p>Correct the insulin resistance producing the dangerous pattern. Watch triglycerides fall and HDL rise — within weeks, not decades. Reversal, not management.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="lie-stats">
+          <div class="lie-stat">
+            <span class="lie-stat-num">221M</span>
+            <span class="lie-stat-label">statin prescriptions per year in the US — treating a secondary marker while the true metabolic driver continues unchecked</span>
+          </div>
+          <div class="lie-stat">
+            <span class="lie-stat-num">↓40%</span>
+            <span class="lie-stat-label">average triglyceride reduction with low-carbohydrate dietary change — no prescription required, no side effects</span>
+          </div>
+          <div class="lie-stat">
+            <span class="lie-stat-num">↑25%</span>
+            <span class="lie-stat-label">typical HDL improvement through metabolic intervention — a number statins, after decades of prescribing, remain largely unable to move</span>
+          </div>
+          <div class="lie-stat">
+            <span class="lie-stat-num">3:1</span>
+            <span class="lie-stat-label">TG:HDL ratio above which insulin resistance is virtually certain — irrespective of your LDL result</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOLUTION -->
+  <section class="solution-section">
+    <div class="container">
+      <div class="solution-grid">
+        <div class="solution-text">
+          <span class="page-label">The Nutrivae Approach</span>
+          <h2>We do not manage your cholesterol.<br>We correct what is producing it.</h2>
+          <p>
+            Every intervention we build targets the root — the insulin
+            resistance driving your triglycerides up and your HDL down.
+            Not the downstream number your doctor monitors.
+            The actual metabolic process generating the danger.
+          </p>
+          <p>
+            The outcome is not a slightly improved number on the same
+            test. It is a fundamentally transformed lipid profile —
+            triglycerides falling, HDL rising, LDL shifting toward the
+            safe particle pattern — within weeks of beginning the right
+            protocol. This is what reversal looks like. Not management.
+          </p>
+          <div class="solution-steps">
+            <div class="solution-step">
+              <div class="ss-icon">🥗</div>
+              <div class="ss-body">
+                <h6>Step 1 — Remove what is driving your triglycerides</h6>
+                <p>Refined carbohydrates, sugars, and fructose are the primary raw materials the liver converts to blood triglycerides. Remove them and triglycerides begin falling — often within days of starting.</p>
+              </div>
+            </div>
+            <div class="solution-step">
+              <div class="ss-icon">🫒</div>
+              <div class="ss-body">
+                <h6>Step 2 — Replace with fats that actually protect you</h6>
+                <p>Quality dietary fats — olive oil, avocado, nuts, animal fats — raise HDL and shift LDL toward the large, benign particle pattern. The opposite of what you were told. And exactly what current evidence supports.</p>
+              </div>
+            </div>
+            <div class="solution-step">
+              <div class="ss-icon">⏱️</div>
+              <div class="ss-body">
+                <h6>Step 3 — Use therapeutic fasting to accelerate results</h6>
+                <p>Strategic fasting periods lower insulin rapidly, allowing the liver to clear accumulated triglycerides efficiently. Patients routinely see their most dramatic lipid panel improvements during structured fasting phases.</p>
+              </div>
+            </div>
+            <div class="solution-step">
+              <div class="ss-icon">📊</div>
+              <div class="ss-body">
+                <h6>Step 4 — Track the numbers that actually matter</h6>
+                <p>We monitor triglycerides, HDL, and the TG:HDL ratio at every stage. When these move — and they will — you and your doctor will see evidence of genuine cardiovascular risk reduction. Not just a cosmetically adjusted number.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="results-card">
+          <div class="rc-title">What patients experience with Nutrivae</div>
+          <div class="rc-items">
+            <div class="rc-item">
+              <span class="rc-num">4–8 wks</span>
+              <span class="rc-label">for measurable triglyceride reduction to appear on a repeat lipid panel — often dramatic improvement within the very first month</span>
+            </div>
+            <div class="rc-item">
+              <span class="rc-num">↓40–60%</span>
+              <span class="rc-label">typical triglyceride reduction in insulin-resistant patients following a consistent low-carbohydrate protocol</span>
+            </div>
+            <div class="rc-item">
+              <span class="rc-num">↑20–30%</span>
+              <span class="rc-label">typical HDL increase — the protective number that statins, after decades of prescribing, remain largely unable to raise</span>
+            </div>
+            <div class="rc-item">
+              <span class="rc-num">&lt;1.0</span>
+              <span class="rc-label">TG:HDL ratio — our target for every patient. This single number below 1.0 signals genuine insulin sensitivity and meaningful cardiovascular protection</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq-section">
+    <div class="container">
+      <div class="faq-header">
+        <span class="page-label">Questions & Answers</span>
+        <h2>The questions worth asking</h2>
+        <p style="max-width:540px;margin:0.8rem auto 0;">The answers your standard appointment may never have offered you.</p>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            Should I stop my statin medication?
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              Never stop any prescribed medication without discussing it directly with your prescribing doctor — and we will never advise you to. Our role is to correct the metabolic root cause of your lipid abnormalities through dietary intervention. As your triglycerides fall and HDL rises, your doctor may choose to reassess your medication needs. Many of our patients find their doctors initiate that conversation themselves when they see the lab results. We work alongside your existing care. The goal is to produce results so clear that the medication conversation becomes medically obvious.
+            </div>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            Won't eating more fat raise my cholesterol further?
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              This is the most persistent misconception in nutrition — and one of the most costly. Dietary fat does not reliably raise dangerous LDL in most people. Even where LDL does rise, it predominantly shifts toward large, buoyant particles that carry little cardiovascular risk. More importantly: replacing carbohydrates with quality fats dramatically lowers triglycerides and raises HDL — producing a lipid profile that is measurably, clinically safer, regardless of what happens to total LDL. The evidence on this has been clear for over a decade.
+            </div>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            My LDL is normal but my triglycerides are high. Should I be concerned?
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              Yes — and this pattern is actually more concerning than elevated LDL alone. High triglycerides paired with low or even normal HDL is the classic lipid signature of insulin resistance. It means your liver is converting excess dietary carbohydrates into blood fat, your insulin is chronically elevated, and visceral fat accumulation is almost certainly underway. This pattern carries significantly elevated cardiovascular risk independent of LDL — and it responds extraordinarily well to the right dietary intervention. If your doctor has not flagged this, it deserves an urgent conversation.
+            </div>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            How quickly will my triglycerides improve?
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              Triglycerides are among the fastest-responding metabolic markers we work with. Most patients on a properly structured low-carbohydrate protocol see meaningful reduction within 4–6 weeks — and sometimes the change is dramatic enough to surprise the reporting lab. We recommend a repeat lipid panel at the 6–8 week mark to capture the evidence and provide you with something concrete to bring to your doctor. HDL improvement typically follows over 3–6 months as deeper metabolic adaptation takes hold — but it comes, and it is sustained.
+            </div>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            Is cholesterol itself dangerous?
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              No. Cholesterol is essential — to every cell membrane, to every steroid hormone, to the myelin sheath protecting every nerve in your body. The body regulates its production so tightly that when you eat more, it produces less, and vice versa. What becomes dangerous is the inflammatory environment created by insulin resistance: it causes LDL particles to oxidise and become embedded in arterial walls, initiating the cascade that leads to atherosclerosis. Addressing insulin resistance interrupts that cascade far more effectively than simply lowering a cholesterol number while leaving the inflammatory environment entirely intact.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="condition-cta">
+    <div class="container">
+      <span class="page-label" style="color:var(--orange);display:block;text-align:center;margin-bottom:1rem;">
+        The Call That Changes Everything
+      </span>
+      <h2>
+        Your triglycerides and HDL<br>
+        <em style="font-style:italic;color:#D1FAE5;">are telling a story. We know how to read it.</em>
+      </h2>
+      <p>
+        Book your free 15-minute discovery call. We will walk through
+        your full lipid panel, show you exactly what your numbers reveal
+        about your metabolic health — and map out a clear path to a
+        cholesterol profile that no longer worries you or your doctor.
+        No obligation. No pressure. Just clarity you have not been given before.
+      </p>
+      <div class="cta-buttons">
+        <a href="https://wa.me/256782239258?text=Hello%20Nutrivae%2C%20I%20have%20high%20cholesterol%20and%20would%20like%20to%20understand%20my%20real%20numbers."
+           target="_blank" class="btn-white">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="#047857"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+          Get My Free Cholesterol Consultation
+        </a>
+        <a href="conditions.html" class="btn-outline-white">View All Conditions →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- OTHER CONDITIONS -->
+  <section class="other-conditions">
+    <div class="container">
+      <h3 style="text-align:center;margin-bottom:2rem;font-family:var(--serif);">Other conditions we treat</h3>
+      <div class="other-grid">
+        <a href="diabetes.html" class="other-card"><span>🩸</span><p>Type 2 Diabetes</p></a>
+        <a href="obesity.html" class="other-card"><span>⚖️</span><p>Obesity & Weight Gain</p></a>
+        <a href="hypertension.html" class="other-card"><span>❤️</span><p>High Blood Pressure</p></a>
+        <a href="fatty-liver.html" class="other-card"><span>🫁</span><p>Fatty Liver Disease</p></a>
+        <a href="metabolic-syndrome.html" class="other-card"><span>🌀</span><p>Metabolic Syndrome</p></a>
+        <a href="fatigue.html" class="other-card"><span>🔋</span><p>Chronic Fatigue</p></a>
+        <a href="alzheimers.html" class="other-card"><span>🧠</span><p>Alzheimer's & Dementia</p></a>
+        <a href="depression.html" class="other-card"><span>🌙</span><p>Depression & Anxiety</p></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-logo">Nutri<span>vae</span></div>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="conditions.html">Conditions</a></li>
+          <li><a href="get-started.html">Get Started</a></li>
+        </ul>
+      </div>
+      <p class="footer-copy">© 2025 Nutrivae · Kampala, Uganda · Serving patients worldwide · Educational purposes only — always consult a qualified healthcare professional.</p>
+    </div>
+  </footer>
+
+  <script>
+    const nav = document.getElementById('mainNav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 50);
+    }, { passive: true });
+
+    function toggleFaq(button) {
+      const item = button.parentElement;
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+      if (!isOpen) item.classList.add('open');
+    }
+
+    const hamburger = document.getElementById('navHamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('open');
+      mobileMenu.classList.toggle('open');
+    });
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        hamburger.classList.remove('open');
+        mobileMenu.classList.remove('open');
+      });
+    });
+    window.addEventListener('scroll', () => {
+      hamburger.classList.remove('open');
+      mobileMenu.classList.remove('open');
+    }, { passive: true });
+  </script>
+</body>
+</html>

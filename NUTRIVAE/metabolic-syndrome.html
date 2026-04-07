@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Metabolic Syndrome — Nutrivae</title>
+  <meta name="description" content="1 in 3 adults already has it. Most don't know. Metabolic syndrome silently destroys your heart, brain, and liver — until you act. Nutrivae reverses all five components at once.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    :root {
+      --green-deep:#047857; --green-mid:#059669; --green-lt:#10B981;
+      --green-mist:#D1FAE5; --orange:#F97316; --orange-pale:#FFEDD5;
+      --cream:#F0FFF4; --white:#FFFFFF; --ink:#0D1F11; --ink-lt:#2C6E49;
+      --border:rgba(4,120,87,0.12); --shadow:0 4px 24px rgba(13,31,17,0.08);
+      --shadow-lg:0 12px 48px rgba(13,31,17,0.12);
+      --serif:'Cormorant Garamond',Georgia,serif;
+      --sans:'Plus Jakarta Sans',system-ui,sans-serif;
+      --radius:12px; --radius-lg:24px;
+    }
+    html { scroll-behavior:smooth; }
+    body { background:var(--cream); color:var(--ink); font-family:var(--sans); line-height:1.7; overflow-x:hidden; }
+    h1,h2,h3,h4 { font-family:var(--serif); line-height:1.15; color:var(--ink); }
+    h1 { font-size:clamp(2.4rem,6vw,4.2rem); font-weight:700; letter-spacing:-0.025em; }
+    h2 { font-size:clamp(1.7rem,4vw,2.8rem); font-weight:700; letter-spacing:-0.02em; }
+    h3 { font-size:clamp(1.3rem,3vw,1.8rem); font-weight:700; }
+    p  { color:var(--ink-lt); line-height:1.8; font-size:1rem; }
+    a  { text-decoration:none; }
+    img { max-width:100%; }
+    .container { max-width:1200px; margin:0 auto; padding:0 5%; }
+
+    /* ── NAVBAR ── */
+    .navbar {
+      position:fixed; top:0; left:0; right:0; z-index:999;
+      height:72px; display:flex; align-items:center;
+      background:rgba(240,255,244,0.96); backdrop-filter:blur(18px);
+      border-bottom:1px solid var(--border);
+    }
+    .navbar .container { width:100%; display:flex; align-items:center; justify-content:space-between; gap:1rem; }
+    .nav-logo { font-family:var(--serif); font-size:1.55rem; font-weight:700; display:flex; align-items:center; gap:10px; text-decoration:none; flex-shrink:0; }
+    .logo-badge { width:40px; height:40px; background:var(--green-deep); border-radius:10px; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0; }
+    .logo-text { background:linear-gradient(to right,#022C20 0%,#034D37 20%,#047857 40%,#F59E0B 65%,#F97316 100%); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; font-weight:800; }
+    .nav-links { flex:1; display:flex; justify-content:center; align-items:center; gap:0.8rem; list-style:none; }
+    .nav-links a { font-size:0.88rem; font-weight:700; padding:7px 11px; border-radius:10px; transition:all 0.2s; background:linear-gradient(to right,#022C20,#047857,#10B981); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+    .nav-links a:hover,.nav-links a.active { background:var(--green-mist); -webkit-text-fill-color:var(--green-deep); }
+    .nav-book-btn { display:inline-flex; align-items:center; gap:6px; font-size:0.85rem; font-weight:700; padding:10px 18px; background:linear-gradient(135deg,#059669 0%,#047857 50%,#034D37 100%); color:white; border-radius:100px; white-space:nowrap; transition:all 0.25s; box-shadow:0 4px 16px rgba(4,120,87,0.3); }
+    .nav-book-btn:hover { transform:translateY(-2px); box-shadow:0 8px 24px rgba(4,120,87,0.4); }
+
+    /* ── HAMBURGER ── */
+    .nav-hamburger { display:none; flex-direction:column; gap:5px; cursor:pointer; padding:8px; border:none; background:transparent; flex-shrink:0; }
+    .nav-hamburger span { display:block; width:24px; height:2px; background:var(--green-deep); border-radius:2px; transition:all 0.3s ease; }
+    .nav-hamburger.open span:nth-child(1) { transform:translateY(7px) rotate(45deg); }
+    .nav-hamburger.open span:nth-child(2) { opacity:0; }
+    .nav-hamburger.open span:nth-child(3) { transform:translateY(-7px) rotate(-45deg); }
+    .mobile-menu { display:none; position:fixed; top:72px; left:0; right:0; background:rgba(240,255,244,0.98); backdrop-filter:blur(20px); border-bottom:1px solid var(--border); padding:1.2rem 5%; z-index:998; flex-direction:column; gap:0.4rem; box-shadow:0 8px 32px rgba(13,31,17,0.12); }
+    .mobile-menu.open { display:flex; }
+    .mobile-menu a { display:block; padding:12px 16px; font-size:1rem; font-weight:700; color:var(--green-deep); border-radius:var(--radius); transition:background 0.2s; -webkit-text-fill-color:var(--green-deep); }
+    .mobile-menu a:hover { background:var(--green-mist); }
+    .mobile-wa-btn { display:flex; align-items:center; justify-content:center; gap:8px; padding:14px; background:linear-gradient(135deg,#059669 0%,#047857 50%,#034d37 100%); color:white !important; border-radius:100px; font-size:0.92rem; font-weight:700; margin-top:0.5rem; -webkit-text-fill-color:white !important; }
+
+    /* ── URGENCY BANNER ── */
+    .urgency-bar { background:linear-gradient(90deg,#D97706,#F97316,#EA580C); color:white; text-align:center; padding:10px 5%; font-size:0.82rem; font-weight:700; letter-spacing:0.02em; position:relative; top:0; z-index:998; }
+    .urgency-bar span { opacity:0.85; font-weight:400; }
+
+    /* ── BREADCRUMB ── */
+    .breadcrumb { padding:calc(72px + 40px) 0 0; background:var(--white); }
+    .breadcrumb-inner { display:flex; align-items:center; gap:8px; font-size:0.78rem; color:var(--ink-lt); padding:14px 0; border-bottom:1px solid var(--border); flex-wrap:wrap; }
+    .breadcrumb-inner a { color:var(--green-deep); font-weight:600; }
+    .breadcrumb-inner a:hover { color:var(--orange); }
+    .breadcrumb-current { font-weight:600; color:var(--ink); }
+    .page-label { display:inline-block; font-size:0.7rem; font-weight:700; letter-spacing:0.2em; text-transform:uppercase; color:var(--orange); margin-bottom:0.9rem; }
+
+    /* ── HERO ── */
+    .condition-hero { padding:56px 0 72px; background:var(--white); position:relative; overflow:hidden; }
+    .condition-hero::before { content:''; position:absolute; top:-80px; right:-80px; width:420px; height:420px; background:radial-gradient(circle,var(--green-mist),transparent 65%); border-radius:50%; opacity:0.4; pointer-events:none; }
+    .condition-hero-grid { display:grid; grid-template-columns:1.2fr 1fr; gap:4rem; align-items:center; position:relative; z-index:1; }
+    .condition-hero h1 { margin-bottom:1.4rem; }
+    .condition-hero p { font-size:1.05rem; margin-bottom:1.1rem; }
+    .condition-verdict { display:flex; align-items:flex-start; gap:10px; padding:14px 18px; background:var(--green-mist); border:1px solid rgba(4,120,87,0.2); border-radius:var(--radius); margin:1.4rem 0; }
+    .condition-verdict-text { font-size:0.88rem; font-weight:700; color:var(--green-deep); line-height:1.5; }
+    .hero-stat-cards { display:flex; flex-direction:column; gap:1rem; }
+    .hero-stat-card { background:var(--cream); border:1px solid var(--border); border-radius:var(--radius); padding:1.2rem 1.4rem; display:flex; align-items:center; gap:1rem; transition:transform 0.25s,box-shadow 0.25s; }
+    .hero-stat-card:hover { transform:translateY(-3px); box-shadow:var(--shadow); }
+    .hsc-num { font-family:var(--serif); font-size:2rem; font-weight:700; color:var(--green-deep); line-height:1; flex-shrink:0; min-width:60px; }
+    .hsc-label { font-size:0.8rem; color:var(--ink-lt); line-height:1.5; }
+
+    /* ── HERO CTA (mobile-visible) ── */
+    .hero-cta-mobile { display:none; margin-top:1.5rem; }
+    .hero-cta-mobile a { display:flex; align-items:center; justify-content:center; gap:8px; padding:16px 24px; background:linear-gradient(135deg,#059669,#047857); color:white; border-radius:100px; font-size:1rem; font-weight:700; width:100%; }
+
+    /* ── FIVE CONDITIONS ── */
+    .five-section { padding:80px 0; background:var(--cream); }
+    .five-header { text-align:center; max-width:700px; margin:0 auto 3.5rem; }
+    .five-header h2 { margin-bottom:1rem; }
+    .five-grid { display:grid; grid-template-columns:repeat(5,1fr); gap:1rem; }
+    .five-card { background:var(--white); border:1px solid var(--border); border-radius:var(--radius-lg); padding:1.4rem; text-align:center; box-shadow:var(--shadow); transition:all 0.3s; position:relative; overflow:hidden; }
+    .five-card::before { content:''; position:absolute; top:0; left:0; right:0; height:4px; }
+    .five-card:nth-child(1)::before { background:#EF4444; }
+    .five-card:nth-child(2)::before { background:#F97316; }
+    .five-card:nth-child(3)::before { background:#F59E0B; }
+    .five-card:nth-child(4)::before { background:#10B981; }
+    .five-card:nth-child(5)::before { background:#3B82F6; }
+    .five-card:hover { transform:translateY(-5px); box-shadow:var(--shadow-lg); }
+    .five-icon { font-size:2rem; display:block; margin-bottom:0.7rem; }
+    .five-card h4 { font-family:var(--sans); font-size:0.85rem; font-weight:700; color:var(--ink); margin-bottom:0.5rem; }
+    .five-card p { font-size:0.75rem; line-height:1.55; }
+    .five-card .threshold { font-size:0.68rem; font-weight:700; color:var(--orange); margin-top:0.8rem; display:block; }
+    .five-connection { max-width:680px; margin:3.5rem auto 0; text-align:center; }
+    .five-connection-text { font-family:var(--serif); font-size:1.25rem; font-style:italic; color:var(--green-deep); line-height:1.6; padding:1.4rem 2rem; background:var(--white); border:1px solid var(--border); border-radius:var(--radius-lg); box-shadow:var(--shadow); }
+
+    /* ── ROOT CAUSE ── */
+    .root-section { padding:80px 0; background:var(--green-deep); }
+    .root-section h2 { color:white; margin-bottom:1rem; }
+    .root-section .page-label { color:var(--orange); }
+    .root-grid { display:grid; grid-template-columns:1fr 1fr; gap:4rem; align-items:center; }
+    .root-text p { color:rgba(255,255,255,0.75); margin-bottom:1.2rem; }
+    .root-quote { border-left:4px solid var(--orange); padding:1.2rem 1.4rem; background:rgba(249,115,22,0.1); border-radius:0 var(--radius) var(--radius) 0; margin:2rem 0; }
+    .root-quote p { font-family:var(--serif); font-size:1.05rem; font-style:italic; color:white; margin:0; }
+    .root-visual { background:rgba(255,255,255,0.07); border:1px solid rgba(255,255,255,0.12); border-radius:var(--radius-lg); padding:2rem; }
+    .rv-title { font-family:var(--sans); font-size:0.66rem; font-weight:700; letter-spacing:0.15em; text-transform:uppercase; color:rgba(255,255,255,0.5); margin-bottom:1.5rem; text-align:center; }
+    .rv-center { text-align:center; padding:1.4rem; background:rgba(249,115,22,0.2); border:2px solid var(--orange); border-radius:var(--radius-lg); margin-bottom:1.5rem; }
+    .rv-center h5 { font-family:var(--serif); font-size:1.3rem; color:var(--orange); margin-bottom:0.3rem; }
+    .rv-center p { font-size:0.78rem; color:rgba(255,255,255,0.7); margin:0; }
+    .rv-arrows { display:grid; grid-template-columns:1fr 1fr; gap:0.8rem; }
+    .rv-arrow-item { background:rgba(255,255,255,0.08); border-radius:var(--radius); padding:0.8rem; text-align:center; }
+    .rv-arrow-item span { font-size:1rem; display:block; margin-bottom:0.3rem; }
+    .rv-arrow-item p { font-size:0.72rem; color:rgba(255,255,255,0.7); margin:0; line-height:1.4; }
+
+    /* ── RISK ── */
+    .risk-section { padding:80px 0; background:var(--white); }
+    .risk-header { margin-bottom:3rem; }
+    .risk-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.2rem; }
+    .risk-card { background:var(--cream); border:1px solid var(--border); border-radius:var(--radius); padding:1.4rem; transition:all 0.25s; }
+    .risk-card:hover { border-color:var(--green-lt); transform:translateY(-3px); box-shadow:var(--shadow); }
+    .risk-icon { font-size:1.5rem; display:block; margin-bottom:0.8rem; }
+    .risk-card h5 { font-size:0.92rem; font-weight:700; color:var(--ink); margin-bottom:0.4rem; font-family:var(--sans); }
+    .risk-card p { font-size:0.8rem; line-height:1.55; }
+
+    /* ── SOLUTION ── */
+    .solution-section { padding:80px 0; background:var(--cream); }
+    .solution-grid { display:grid; grid-template-columns:1fr 1fr; gap:4rem; align-items:start; }
+    .solution-text h2 { margin-bottom:1.4rem; }
+    .solution-text p { margin-bottom:1.1rem; }
+    .solution-steps { display:flex; flex-direction:column; gap:0.9rem; margin-top:2rem; }
+    .solution-step { display:flex; gap:1rem; align-items:flex-start; padding:1.2rem; background:var(--white); border:1px solid var(--border); border-radius:var(--radius); transition:border-color 0.25s; }
+    .solution-step:hover { border-color:var(--green-lt); }
+    .ss-icon { width:40px; height:40px; background:var(--green-mist); border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:1rem; flex-shrink:0; }
+    .ss-body h6 { font-size:0.88rem; font-weight:700; color:var(--ink); margin-bottom:3px; font-family:var(--sans); }
+    .ss-body p { font-size:0.8rem; line-height:1.55; }
+    .results-card { background:var(--green-deep); border-radius:var(--radius-lg); padding:2.2rem; }
+    .rc-title { font-family:var(--sans); font-size:0.66rem; font-weight:700; letter-spacing:0.15em; text-transform:uppercase; color:rgba(255,255,255,0.5); margin-bottom:1.4rem; text-align:center; }
+    .rc-items { display:flex; flex-direction:column; gap:0.9rem; }
+    .rc-item { display:flex; align-items:center; gap:1rem; padding:1rem; background:rgba(255,255,255,0.08); border-radius:var(--radius); }
+    .rc-num { font-family:var(--serif); font-size:1.8rem; font-weight:700; color:var(--orange); flex-shrink:0; min-width:72px; line-height:1; }
+    .rc-label { font-size:0.8rem; color:rgba(255,255,255,0.75); line-height:1.5; }
+
+    /* ── FAQ ── */
+    .faq-section { padding:80px 0; background:var(--white); }
+    .faq-header { text-align:center; margin-bottom:3rem; }
+    .faq-list { max-width:820px; margin:0 auto; display:flex; flex-direction:column; gap:1rem; }
+    .faq-item { border:1px solid var(--border); border-radius:var(--radius); overflow:hidden; }
+    .faq-question { width:100%; background:none; border:none; padding:1.2rem 1.4rem; text-align:left; display:flex; justify-content:space-between; align-items:center; gap:1rem; cursor:pointer; font-family:var(--sans); font-size:0.93rem; font-weight:700; color:var(--ink); transition:background 0.2s; line-height:1.4; }
+    .faq-question:hover { background:var(--cream); }
+    .faq-icon { width:26px; height:26px; min-width:26px; background:var(--green-mist); border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:0.8rem; color:var(--green-deep); font-weight:700; transition:transform 0.25s,background 0.25s; }
+    .faq-item.open .faq-icon { transform:rotate(45deg); background:var(--green-deep); color:white; }
+    .faq-answer { max-height:0; overflow:hidden; transition:max-height 0.35s ease; }
+    .faq-item.open .faq-answer { max-height:400px; }
+    .faq-answer-inner { padding:0 1.4rem 1.2rem; font-size:0.88rem; color:var(--ink-lt); line-height:1.75; border-top:1px solid var(--border); padding-top:1rem; }
+
+    /* ── CTA ── */
+    .condition-cta { padding:80px 0; background:linear-gradient(135deg,var(--green-deep),var(--green-mid)); text-align:center; position:relative; overflow:hidden; }
+    .condition-cta::before { content:''; position:absolute; top:-80px; right:-80px; width:400px; height:400px; background:rgba(255,255,255,0.04); border-radius:50%; pointer-events:none; }
+    .condition-cta h2 { color:white; max-width:580px; margin:0 auto 1.2rem; }
+    .condition-cta p { color:rgba(255,255,255,0.75); max-width:500px; margin:0 auto 2.2rem; font-size:1rem; }
+    .cta-buttons { display:flex; gap:1rem; justify-content:center; flex-wrap:wrap; }
+    .btn-white { display:inline-flex; align-items:center; gap:8px; padding:15px 30px; background:white; color:var(--green-deep); border-radius:100px; font-size:0.92rem; font-weight:700; transition:all 0.25s; }
+    .btn-white:hover { background:var(--green-mist); transform:translateY(-2px); }
+    .btn-outline-white { display:inline-flex; align-items:center; padding:14px 30px; background:transparent; color:white; border:2px solid rgba(255,255,255,0.5); border-radius:100px; font-size:0.92rem; font-weight:700; transition:all 0.25s; }
+    .btn-outline-white:hover { border-color:white; background:rgba(255,255,255,0.1); transform:translateY(-2px); }
+
+    /* ── OTHER CONDITIONS ── */
+    .other-conditions { padding:72px 0; background:var(--cream); }
+    .other-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:1rem; }
+    .other-card { background:var(--white); border:1px solid var(--border); border-radius:var(--radius); padding:1.2rem; text-align:center; transition:all 0.25s; }
+    .other-card:hover { border-color:var(--green-lt); background:var(--green-mist); transform:translateY(-3px); }
+    .other-card span { font-size:1.4rem; display:block; margin-bottom:0.5rem; }
+    .other-card p { font-size:0.8rem; font-weight:600; color:var(--ink-lt); }
+
+    /* ── FOOTER ── */
+    .footer { background:#0A2E1A; padding:48px 0 24px; }
+    .footer-inner { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1.5rem; padding-bottom:1.5rem; border-bottom:1px solid rgba(255,255,255,0.07); margin-bottom:1.5rem; }
+    .footer-logo { font-family:var(--serif); font-size:1.4rem; font-weight:700; color:white; }
+    .footer-logo span { color:var(--orange); }
+    .footer-links { display:flex; gap:1.5rem; list-style:none; flex-wrap:wrap; }
+    .footer-links a { font-size:0.83rem; color:rgba(255,255,255,0.5); transition:color 0.2s; }
+    .footer-links a:hover { color:white; }
+    .footer-copy { font-size:0.74rem; color:rgba(255,255,255,0.25); text-align:center; }
+
+    /* ── STICKY MOBILE CTA ── */
+    .sticky-cta { display:none; position:fixed; bottom:0; left:0; right:0; z-index:997; background:white; border-top:1px solid var(--border); padding:12px 5%; box-shadow:0 -4px 20px rgba(13,31,17,0.12); }
+    .sticky-cta a { display:flex; align-items:center; justify-content:center; gap:8px; padding:15px; background:linear-gradient(135deg,#059669,#047857); color:white; border-radius:100px; font-size:0.95rem; font-weight:700; width:100%; }
+
+    /* ═══════════════════════════════════════
+       RESPONSIVE — TABLET (≤960px)
+    ═══════════════════════════════════════ */
+    @media(max-width:960px) {
+      .nav-links,.nav-book-btn { display:none !important; }
+      .nav-hamburger { display:flex; }
+
+      .condition-hero-grid,
+      .root-grid,
+      .solution-grid { grid-template-columns:1fr; gap:2.5rem; }
+
+      .five-grid { grid-template-columns:repeat(2,1fr); }
+      .five-card:last-child { grid-column:span 2; }
+
+      .risk-grid { grid-template-columns:repeat(2,1fr); }
+      .other-grid { grid-template-columns:repeat(2,1fr); }
+
+      .condition-hero { padding:40px 0 60px; }
+      section,.five-section,.root-section,.risk-section,.solution-section,.faq-section,.condition-cta,.other-conditions { padding:60px 0 !important; }
+
+      .hero-stat-cards { flex-direction:row; flex-wrap:wrap; }
+      .hero-stat-card { flex:1 1 45%; }
+
+      h1 { font-size:clamp(2rem,7vw,3rem) !important; }
+      h2 { font-size:clamp(1.5rem,5.5vw,2.2rem) !important; }
+    }
+
+    /* ═══════════════════════════════════════
+       RESPONSIVE — MOBILE (≤600px)
+    ═══════════════════════════════════════ */
+    @media(max-width:600px) {
+      h1 { font-size:clamp(1.8rem,8vw,2.6rem) !important; }
+      h2 { font-size:clamp(1.4rem,6vw,2rem) !important; }
+      h3 { font-size:clamp(1.2rem,5vw,1.5rem) !important; }
+
+      .navbar { height:64px; }
+      .mobile-menu { top:64px; }
+      .breadcrumb { padding-top:calc(64px + 32px); }
+
+      .urgency-bar { font-size:0.75rem; padding:9px 4%; }
+
+      .five-grid { grid-template-columns:1fr; }
+      .five-card:last-child { grid-column:span 1; }
+      .risk-grid { grid-template-columns:1fr; }
+      .other-grid { grid-template-columns:repeat(2,1fr); }
+
+      .hero-stat-cards { flex-direction:column; }
+      .hero-stat-card { flex:1 1 100%; }
+      .hsc-num { font-size:1.7rem; }
+
+      .rv-arrows { grid-template-columns:1fr; }
+      .rv-arrow-item:last-child { grid-column:span 1; }
+
+      .cta-buttons { flex-direction:column; align-items:stretch; }
+      .btn-white,.btn-outline-white { text-align:center; justify-content:center; }
+
+      .footer-inner { flex-direction:column; align-items:flex-start; gap:1rem; }
+      .footer-links { gap:1rem; }
+
+      .hero-cta-mobile { display:block; }
+      .sticky-cta { display:block; }
+
+      .condition-cta { padding-bottom:100px !important; }
+      .other-conditions { padding-bottom:100px !important; }
+
+      .five-connection-text { font-size:1.05rem; padding:1.2rem; }
+      .root-quote p { font-size:0.95rem; }
+      .condition-verdict { flex-direction:row; align-items:flex-start; }
+
+      .results-card { padding:1.6rem; }
+      .rc-num { font-size:1.5rem; min-width:60px; }
+      .rc-item { flex-direction:column; align-items:flex-start; gap:0.4rem; }
+    }
+
+    /* ═══════════════════════════════════════
+       RESPONSIVE — SMALL MOBILE (≤380px)
+    ═══════════════════════════════════════ */
+    @media(max-width:380px) {
+      .other-grid { grid-template-columns:1fr; }
+      h1 { font-size:1.8rem !important; }
+      .hsc-num { font-size:1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- URGENCY BAR -->
+  <div class="urgency-bar">
+    ⚠️ 1 in 3 adults already has it — most don't know. <span>Don't wait for a crisis to find out.</span>
+  </div>
+
+  <!-- NAV -->
+  <nav class="navbar" id="mainNav">
+    <div class="container">
+      <a href="index.html" class="nav-logo">
+        <span class="logo-badge">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+            <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+          </svg>
+        </span>
+        <span class="logo-text">Nutrivae</span>
+      </a>
+      <button class="nav-hamburger" id="navHamburger" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links">
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="conditions.html" class="active">Conditions</a></li>
+        <li><a href="evidence.html">Evidence</a></li>
+        <li><a href="get-started.html">Get Started</a></li>
+        <li><a href="blog.html">Blog</a></li>
+      </ul>
+      <a href="https://wa.me/256782239258?text=Hello%20Nutrivae%2C%20I%20have%20metabolic%20syndrome%20and%20would%20like%20help." target="_blank" class="nav-book-btn">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+        Book Free Consultation
+      </a>
+    </div>
+  </nav>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="about.html">About Us</a>
+    <a href="services.html">Services</a>
+    <a href="conditions.html">Conditions</a>
+    <a href="evidence.html">Evidence</a>
+    <a href="get-started.html">Get Started</a>
+    <a href="blog.html">Blog</a>
+    <a href="https://wa.me/256782239258?text=Hello%20Nutrivae%2C%20I%20have%20metabolic%20syndrome%20and%20would%20like%20help." target="_blank" class="mobile-wa-btn">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+      Book Your Free Consultation
+    </a>
+  </div>
+
+  <!-- BREADCRUMB -->
+  <div class="breadcrumb">
+    <div class="container">
+      <div class="breadcrumb-inner">
+        <a href="index.html">Home</a>
+        <span style="color:var(--border)">›</span>
+        <a href="conditions.html">Conditions</a>
+        <span style="color:var(--border)">›</span>
+        <span class="breadcrumb-current">Metabolic Syndrome</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <section class="condition-hero">
+    <div class="container">
+      <div class="condition-hero-grid">
+        <div>
+          <span class="page-label">Metabolic Syndrome — The Silent Cluster</span>
+          <h1>Five warnings.<br>One ticking clock.<br><em style="color:#047857;">One window to act.</em></h1>
+          <p>
+            Most people learn they have metabolic syndrome only after a heart attack,
+            a diabetes diagnosis, or a stroke. By then, years of silent damage have
+            already been done. Your body has been sending signals — in your waistline,
+            your blood tests, your blood pressure. The question is whether you act now,
+            or wait until the crisis forces your hand.
+          </p>
+          <div class="condition-verdict">
+            <span style="font-size:1.2rem; flex-shrink:0;">✅</span>
+            <span class="condition-verdict-text">
+              Nutrivae classification: Fully reversible — when the root cause is addressed, all five components improve simultaneously. But only if you act before the damage becomes permanent.
+            </span>
+          </div>
+          <p>
+            When Nutrivae corrects the insulin resistance at the centre of metabolic
+            syndrome, your body responds across all five fronts at once. Blood pressure
+            drops. Blood sugar stabilises. Your waistline shrinks. Triglycerides fall.
+            Protective HDL rises. One expert-guided intervention — five life-changing results.
+            This is what is possible when you stop treating symptoms and start addressing
+            the cause.
+          </p>
+          <!-- MOBILE CTA — shown only on small screens -->
+          <div class="hero-cta-mobile">
+            <a href="https://wa.me/256782239258?text=Hello%20Nutrivae%2C%20I%20have%20metabolic%20syndrome%20and%20would%20like%20help." target="_blank">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+              Speak to a Specialist — It's Free
+            </a>
+          </div>
+        </div>
+        <div class="hero-stat-cards">
+          <div class="hero-stat-card">
+            <span class="hsc-num">33%</span>
+            <span class="hsc-label">of adults worldwide already meet the criteria for metabolic syndrome — the overwhelming majority have no idea</span>
+          </div>
+          <div class="hero-stat-card">
+            <span class="hsc-num">5×</span>
+            <span class="hsc-label">greater risk of Type 2 diabetes — metabolic syndrome is the gateway condition most doctors miss until it's too late</span>
+          </div>
+          <div class="hero-stat-card">
+            <span class="hsc-num">3×</span>
+            <span class="hsc-label">higher risk of heart attack and stroke — the cardiovascular time bomb that silent metabolic syndrome is actively building</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FIVE CONDITIONS -->
+  <section class="five-section">
+    <div class="container">
+      <div class="five-header">
+        <span class="page-label">Do You Recognise Any of These?</span>
+        <h2>Three or more of these signals<br>means metabolic syndrome is already here</h2>
+        <p>Your body has been trying to tell you. Each one looks like a separate problem. Each one is the same alarm — sounding louder.</p>
+      </div>
+      <div class="five-grid">
+        <div class="five-card">
+          <span class="five-icon">📏</span>
+          <h4>Growing Waistline</h4>
+          <p>Visceral fat accumulating around your organs — the most visible warning sign that insulin is trapping fat where it does the most damage.</p>
+          <span class="threshold">Men: &gt;102cm / Women: &gt;88cm</span>
+        </div>
+        <div class="five-card">
+          <span class="five-icon">🧪</span>
+          <h4>High Triglycerides</h4>
+          <p>Your liver converting excess carbohydrates into blood fat — a direct signal that your metabolism is overwhelmed and insulin resistance has taken hold.</p>
+          <span class="threshold">≥150 mg/dL (1.7 mmol/L)</span>
+        </div>
+        <div class="five-card">
+          <span class="five-icon">💛</span>
+          <h4>Low Protective Cholesterol</h4>
+          <p>HDL being suppressed — your body's natural cardiovascular shield is being dismantled by chronically elevated insulin every single day.</p>
+          <span class="threshold">Men: &lt;40 / Women: &lt;50 mg/dL</span>
+        </div>
+        <div class="five-card">
+          <span class="five-icon">❤️</span>
+          <h4>Rising Blood Pressure</h4>
+          <p>Insulin resistance causing your kidneys to retain sodium and your arteries to stiffen — quietly adding decades of strain to your heart with every beat.</p>
+          <span class="threshold">≥130/85 mmHg or on medication</span>
+        </div>
+        <div class="five-card">
+          <span class="five-icon">🩸</span>
+          <h4>Elevated Fasting Blood Sugar</h4>
+          <p>Your cells are no longer responding to insulin's signal — glucose is building up in your blood, and Type 2 diabetes is already in your future unless something changes.</p>
+          <span class="threshold">≥100 mg/dL (5.6 mmol/L)</span>
+        </div>
+      </div>
+      <div class="five-connection">
+        <div class="five-connection-text">
+          "These are not five separate diseases. They are five distress signals from one overwhelmed system — insulin resistance. Treat the cause, and all five resolve together. That is what we do."
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ROOT CAUSE -->
+  <section class="root-section">
+    <div class="container">
+      <div class="root-grid">
+        <div class="root-text">
+          <span class="page-label">Why Conventional Medicine Keeps You Stuck</span>
+          <h2 style="color:white;">
+            The one root driving<br>
+            <em style="color:#D1FAE5;">all five conditions at once</em>
+          </h2>
+          <p>
+            Your doctor has likely prescribed a different drug for each problem —
+            one for blood pressure, one for cholesterol, one for blood sugar. You
+            take more pills. The conditions persist. That is not failure on your
+            part. That is a system designed to manage symptoms, not remove causes.
+          </p>
+          <p>
+            The real driver is insulin resistance — a state in which your cells
+            have stopped responding to insulin's signal. To compensate, your
+            pancreas floods the body with ever-higher levels of insulin. That
+            chronically elevated insulin is what is silently destroying your
+            health across every one of those five markers simultaneously.
+          </p>
+          <div class="root-quote">
+            <p>
+              "Metabolic syndrome is not five conditions happening at once.
+              It is one condition — chronic hyperinsulinaemia — expressed
+              through five organ systems. Target the insulin. Transform all five."
+            </p>
+          </div>
+          <p>
+            This is the insight that makes the Nutrivae approach so transformative.
+            Instead of five referrals and five prescriptions that never address the
+            source, we go directly to the root. One intervention. Five simultaneous
+            improvements. Results your previous doctors likely told you were impossible.
+          </p>
+        </div>
+        <div class="root-visual">
+          <div class="rv-title">Insulin resistance — the engine behind all five</div>
+          <div class="rv-center">
+            <h5>Insulin Resistance</h5>
+            <p>Chronically elevated insulin — the single engine destroying your metabolic health</p>
+          </div>
+          <div class="rv-arrows">
+            <div class="rv-arrow-item">
+              <span>📏</span>
+              <p>Fat storage locked in — visceral fat accumulates around your organs, expanding your waist</p>
+            </div>
+            <div class="rv-arrow-item">
+              <span>🧪</span>
+              <p>Liver converts excess glucose to fat — driving triglycerides dangerously high</p>
+            </div>
+            <div class="rv-arrow-item">
+              <span>💛</span>
+              <p>Insulin suppresses your protective HDL — leaving your heart exposed every day</p>
+            </div>
+            <div class="rv-arrow-item">
+              <span>❤️</span>
+              <p>Sodium retention and arterial stiffening — blood pressure climbs silently higher</p>
+            </div>
+            <div class="rv-arrow-item" style="grid-column:1/-1;">
+              <span>🩸</span>
+              <p>Cells can no longer absorb glucose — fasting blood sugar rises toward diabetes</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RISK -->
+  <section class="risk-section">
+    <div class="container">
+      <div class="risk-header">
+        <span class="page-label">What Inaction Really Costs You</span>
+        <h2>The compounding dangers<br>of letting metabolic syndrome run</h2>
+        <p style="max-width:620px; margin-top:0.8rem;">
+          Every month without intervention, the damage deepens and the reversal window
+          narrows. Metabolic syndrome does not stay still — it accelerates aggressively
+          toward the most serious conditions medicine knows.
+        </p>
+      </div>
+      <div class="risk-grid">
+        <div class="risk-card">
+          <span class="risk-icon">🩸</span>
+          <h5>Type 2 Diabetes — Closer Than You Think</h5>
+          <p>Metabolic syndrome is the direct precursor to Type 2 diabetes. Without expert intervention, most people with metabolic syndrome will cross the diabetes threshold within 10 years — and many have undiagnosed prediabetes right now.</p>
+        </div>
+        <div class="risk-card">
+          <span class="risk-icon">❤️</span>
+          <h5>Heart Attack & Stroke — A Perfect Storm</h5>
+          <p>High triglycerides, suppressed HDL, elevated blood pressure, and rising blood sugar are not independent risks — they combine to triple your chances of a life-ending cardiac event. Every day without action is a day closer to that crisis.</p>
+        </div>
+        <div class="risk-card">
+          <span class="risk-icon">🔬</span>
+          <h5>Cancer Risk — The Link Most Ignore</h5>
+          <p>Chronically elevated insulin and the systemic inflammation of metabolic syndrome are strongly associated with breast, colon, and pancreatic cancers. This is not scaremongering — it is what the research consistently shows.</p>
+        </div>
+        <div class="risk-card">
+          <span class="risk-icon">🧠</span>
+          <h5>Cognitive Decline — Robbing Your Future</h5>
+          <p>The same insulin resistance affecting your body is impairing your brain's energy metabolism right now. Alzheimer's and dementia risk multiply with metabolic syndrome — and the damage begins long before any symptoms appear.</p>
+        </div>
+        <div class="risk-card">
+          <span class="risk-icon">🫁</span>
+          <h5>Liver Disease — Progressing in Silence</h5>
+          <p>High triglycerides and insulin resistance almost always produce fatty liver disease — a condition that progresses silently to scarring, cirrhosis, and eventual liver failure unless the metabolic root is addressed.</p>
+        </div>
+        <div class="risk-card">
+          <span class="risk-icon">⚡</span>
+          <h5>Accelerating Deterioration — No Plateau</h5>
+          <p>Every component of metabolic syndrome makes the others worse. There is no stable middle ground — only a self-reinforcing cycle that drives you faster toward diabetes, heart disease, and organ failure the longer you wait.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOLUTION -->
+  <section class="solution-section">
+    <div class="container">
+      <div class="solution-grid">
+        <div class="solution-text">
+          <span class="page-label">The Nutrivae Difference</span>
+          <h2>How we reverse all five simultaneously — while others treat one at a time</h2>
+          <p>
+            The conventional system sends you to five different specialists —
+            a cardiologist for blood pressure, an endocrinologist for blood
+            sugar, a dietitian for weight, a lipid specialist for cholesterol.
+            Each treats their slice. Nobody treats the whole. You get five
+            prescriptions, five appointments, and five years of worsening numbers.
+          </p>
+          <p>
+            Nutrivae treats the whole. Because all five components share one
+            root — insulin resistance — our single, expert-guided metabolic
+            intervention produces measurable improvement across all five at once.
+            This is not theory. It is what the clinical evidence from
+            low-carbohydrate dietary studies consistently demonstrates. And it
+            is what our patients experience, often within weeks.
+          </p>
+          <div class="solution-steps">
+            <div class="solution-step">
+              <div class="ss-icon">🔍</div>
+              <div class="ss-body">
+                <h6>Step 1 — Your complete metabolic picture, mapped</h6>
+                <p>We measure all five components — waist, triglycerides, HDL, blood pressure, and fasting glucose — establishing your exact baseline so we can prove your transformation month by month.</p>
+              </div>
+            </div>
+            <div class="solution-step">
+              <div class="ss-icon">🥗</div>
+              <div class="ss-body">
+                <h6>Step 2 — Targeted nutrition that attacks the root</h6>
+                <p>A personalised low-carbohydrate nutrition plan strikes directly at insulin resistance — the single driver behind all five components. When insulin falls, everything begins to improve at once.</p>
+              </div>
+            </div>
+            <div class="solution-step">
+              <div class="ss-icon">⏱️</div>
+              <div class="ss-body">
+                <h6>Step 3 — Therapeutic fasting protocols that accelerate results</h6>
+                <p>Strategic fasting windows drive insulin down further — rapidly clearing visceral fat, dropping triglycerides, and normalising blood sugar faster than diet alone.</p>
+              </div>
+            </div>
+            <div class="solution-step">
+              <div class="ss-icon">📊</div>
+              <div class="ss-body">
+                <h6>Step 4 — Monthly tracking that proves your progress</h6>
+                <p>We monitor all five markers every month — not just one. You see the numbers move. You feel the difference. And you know exactly how far you have come.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="results-card">
+          <div class="rc-title">What our patients typically experience across all five components</div>
+          <div class="rc-items">
+            <div class="rc-item">
+              <span class="rc-num">↓ BP</span>
+              <span class="rc-label">Blood pressure begins normalising within 2–4 weeks as insulin drops and retained sodium is released — patients regularly reduce or eliminate blood pressure medication</span>
+            </div>
+            <div class="rc-item">
+              <span class="rc-num">↓ TG</span>
+              <span class="rc-label">Triglycerides fall 40–60% within 4–8 weeks — often the fastest marker to respond, delivering early proof that the protocol is working</span>
+            </div>
+            <div class="rc-item">
+              <span class="rc-num">↑ HDL</span>
+              <span class="rc-label">Protective HDL rises 20–30% within 3–6 months as insulin resistance resolves and lipid metabolism is restored — your cardiovascular shield rebuilds</span>
+            </div>
+            <div class="rc-item">
+              <span class="rc-num">↓ BG</span>
+              <span class="rc-label">Fasting blood sugar normalises as cells regain insulin sensitivity — prediabetes reversed in most patients within 6 months. The diabetes future you feared disappears</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq-section">
+    <div class="container">
+      <div class="faq-header">
+        <span class="page-label">Questions We Hear Every Day</span>
+        <h2>Your concerns — answered honestly</h2>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            How do I know if I already have metabolic syndrome?
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              You meet the criteria if you have three or more of the following: waist circumference above 102cm (men) or 88cm (women); fasting triglycerides at or above 150 mg/dL; HDL cholesterol below 40 mg/dL (men) or 50 mg/dL (women); blood pressure at or above 130/85 mmHg; fasting blood glucose at or above 100 mg/dL. A standard blood panel and a tape measure reveal all of this. If you have even two of the five, significant insulin resistance is already present and you are on the pathway — Nutrivae can help you reverse course at any stage before the damage becomes irreversible.
+            </div>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            Can all five components genuinely improve at the same time?
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              Yes — and this is one of the most compelling findings in metabolic medicine. Because all five components of metabolic syndrome share the same root cause — insulin resistance — addressing that root produces simultaneous improvement across all five. Our patients routinely experience improvements in blood pressure, triglycerides, HDL, blood sugar, and waist circumference within the same 4–12 week window. This is not coincidence. It is proof that these conditions share a common driver — and that targeting that driver works far better than treating each symptom separately.
+            </div>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            I am already on medication for two or three of the five. Can Nutrivae still help?
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              Absolutely — and this is one of the most exciting aspects of what we do. Never stop any medication without medical supervision. But as your metabolic syndrome improves through our protocol, your prescribing doctors will find that your numbers improve to the point where medications need reducing or eliminating. Blood pressure medications become unnecessary as blood pressure normalises. Blood sugar medications need adjusting as glucose improves. We work alongside your existing care team and help you communicate your improving markers — so your doctors can safely reduce what your body no longer needs.
+            </div>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            How long before I see real results?
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              Faster than you expect — and that early progress is what keeps patients motivated. Triglycerides and blood pressure typically show meaningful improvement within 4–8 weeks — often within the first month. Blood sugar and waist circumference improve significantly within 3–6 months. HDL takes 3–6 months for meaningful gains. Full resolution of all five components — no longer meeting the criteria for metabolic syndrome — is typically achievable within 6–12 months of consistent application. The question is not whether your body can reverse this. The question is whether you begin today or wait until the crisis forces your hand.
+            </div>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            Is metabolic syndrome the same as pre-diabetes?
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              They overlap significantly but are not identical. Prediabetes refers specifically to fasting blood sugar between 100–125 mg/dL — one of the five components of metabolic syndrome. You can have metabolic syndrome without prediabetes, or prediabetes without meeting the full criteria for metabolic syndrome. However, they share the same root cause — insulin resistance — and respond to the same intervention. Many patients who arrive with one are subsequently found to have the other. The good news is that both resolve together when the root is treated. Our free discovery call will clarify exactly where you stand — and exactly what recovery looks like for you.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="condition-cta">
+    <div class="container">
+      <span class="page-label" style="color:var(--orange);display:block;text-align:center;margin-bottom:1rem;">
+        Your Recovery Window Is Open — For Now
+      </span>
+      <h2>
+        Metabolic syndrome is reversible.<br>
+        <em style="font-style:italic;color:#D1FAE5;">But only while you still have the chance.</em>
+      </h2>
+      <p>
+        Every month without expert guidance, the damage compounds, the window
+        narrows, and the eventual crisis becomes more likely. Book your free
+        15-minute discovery call today. We will review your metabolic markers,
+        show you exactly where you stand, and outline the path to reversing
+        all five components — before inaction makes that reversal impossible.
+      </p>
+      <div class="cta-buttons">
+        <a href="https://wa.me/256782239258?text=Hello%20Nutrivae%2C%20I%20have%20metabolic%20syndrome%20and%20would%20like%20to%20reverse%20it." target="_blank" class="btn-white">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="#047857"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+          Claim Your Free Metabolic Consultation
+        </a>
+        <a href="conditions.html" class="btn-outline-white">View All Conditions →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- OTHER CONDITIONS -->
+  <section class="other-conditions">
+    <div class="container">
+      <h3 style="text-align:center;margin-bottom:2rem;">Other conditions we reverse</h3>
+      <div class="other-grid">
+        <a href="diabetes.html" class="other-card"><span>🩸</span><p>Type 2 Diabetes</p></a>
+        <a href="obesity.html" class="other-card"><span>⚖️</span><p>Obesity & Weight Gain</p></a>
+        <a href="hypertension.html" class="other-card"><span>❤️</span><p>High Blood Pressure</p></a>
+        <a href="fatty-liver.html" class="other-card"><span>🫁</span><p>Fatty Liver Disease</p></a>
+        <a href="cholesterol.html" class="other-card"><span>🧪</span><p>High Cholesterol</p></a>
+        <a href="fatigue.html" class="other-card"><span>🔋</span><p>Chronic Fatigue</p></a>
+        <a href="alzheimers.html" class="other-card"><span>🧠</span><p>Alzheimer's & Dementia</p></a>
+        <a href="depression.html" class="other-card"><span>🌙</span><p>Depression & Anxiety</p></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-logo">Nutri<span>vae</span></div>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="conditions.html">Conditions</a></li>
+          <li><a href="get-started.html">Get Started</a></li>
+        </ul>
+      </div>
+      <p class="footer-copy">© 2025 Nutrivae · Kampala, Uganda · Serving patients worldwide · Educational purposes only — always consult a qualified healthcare professional.</p>
+    </div>
+  </footer>
+
+  <!-- STICKY MOBILE CTA -->
+  <div class="sticky-cta">
+    <a href="https://wa.me/256782239258?text=Hello%20Nutrivae%2C%20I%20have%20metabolic%20syndrome%20and%20would%20like%20help." target="_blank">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+      Book Free Consultation — WhatsApp
+    </a>
+  </div>
+
+  <script>
+    // Navbar scroll effect
+    const nav = document.getElementById('mainNav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 50);
+    });
+
+    // FAQ accordion
+    function toggleFaq(button) {
+      const item = button.parentElement;
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+      if (!isOpen) item.classList.add('open');
+    }
+
+    // Hamburger menu
+    const hamburger = document.getElementById('navHamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('open');
+      mobileMenu.classList.toggle('open');
+    });
+
+    // Close menu on link click
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        hamburger.classList.remove('open');
+        mobileMenu.classList.remove('open');
+      });
+    });
+
+    // Close menu on scroll
+    window.addEventListener('scroll', () => {
+      hamburger.classList.remove('open');
+      mobileMenu.classList.remove('open');
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Conditions We Treat — Nutrivae</title>
+  <meta name="description" content="Nutrivae treats 12 chronic conditions at their metabolic root — including Type 2 diabetes, obesity, hypertension, fatty liver, PCOS, Alzheimer's, depression and more.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    :root {
+      --green-deep:#047857; --green-mid:#059669; --green-lt:#10B981;
+      --green-mist:#D1FAE5; --orange:#F97316; --orange-pale:#FFEDD5;
+      --cream:#F0FFF4; --white:#FFFFFF; --ink:#0D1F11; --ink-lt:#2C6E49;
+      --border:rgba(4,120,87,0.12); --shadow:0 4px 24px rgba(13,31,17,0.08);
+      --shadow-lg:0 12px 48px rgba(13,31,17,0.12);
+      --serif:'Cormorant Garamond',Georgia,serif;
+      --sans:'Plus Jakarta Sans',system-ui,sans-serif;
+      --radius:12px; --radius-lg:24px;
+      --forest:linear-gradient(135deg,#059669 0%,#047857 35%,#034D37 65%,#022C20 100%);
+    }
+    html { scroll-behavior:smooth; }
+    body { background:var(--cream); color:var(--ink); font-family:var(--sans); line-height:1.7; overflow-x:hidden; }
+    h1,h2,h3,h4 { font-family:var(--serif); line-height:1.15; color:var(--ink); }
+    h1 { font-size:clamp(2.6rem,5vw,4.2rem); font-weight:700; letter-spacing:-0.025em; }
+    h2 { font-size:clamp(1.8rem,3vw,2.8rem); font-weight:700; letter-spacing:-0.02em; }
+    p  { color:var(--ink-lt); line-height:1.8; font-size:1rem; }
+    a  { text-decoration:none; }
+    .container { max-width:1200px; margin:0 auto; padding:0 4%; }
+    .page-label { display:inline-block; font-size:0.72rem; font-weight:700; letter-spacing:0.2em; text-transform:uppercase; color:var(--orange); margin-bottom:1rem; }
+
+    /* NAV */
+    .navbar { position:fixed; top:0; left:0; right:0; z-index:999; height:80px; display:flex; align-items:center; background:rgba(240,255,244,0.96); backdrop-filter:blur(18px); border-bottom:1px solid var(--border); }
+    .navbar.scrolled { box-shadow:0 4px 24px rgba(13,31,17,0.08); }
+    .navbar .container { width:100%; display:flex; align-items:center; justify-content:space-between; gap:2rem; }
+    .nav-logo { font-family:var(--serif); font-size:1.65rem; font-weight:700; display:flex; align-items:center; gap:10px; text-decoration:none; flex-shrink:0; }
+    .logo-badge { width:44px; height:44px; background:var(--green-deep); border-radius:12px; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0; }
+    .logo-text { background:linear-gradient(to right,#022C20 0%,#034D37 20%,#047857 40%,#F59E0B 65%,#F97316 85%,#F97316 100%); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; display:inline-block; font-weight:800; font-style:normal; padding-left:10px; padding-right:4px; }
+    .nav-links { flex:1; display:flex; justify-content:center; align-items:center; gap:0.2rem; list-style:none; padding:0; margin:0; white-space:nowrap; }
+    .nav-links a { font-size:0.9rem; font-weight:700; padding:8px 12px; border-radius:10px; transition:all 0.2s; background:linear-gradient(to right,#022C20,#047857,#10B981); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; text-decoration:underline; text-decoration-color:#047857; text-underline-offset:3px; display:inline-block; }
+    .nav-links a:hover,.nav-links a.active { background:var(--green-mist); -webkit-text-fill-color:var(--green-deep); text-decoration:underline; text-decoration-color:#047857; }
+    .nav-links a:hover,.nav-links a.active { background:var(--green-mist); -webkit-text-fill-color:var(--green-deep); }
+    .nav-book-btn { display:inline-flex; align-items:center; gap:6px; font-size:0.88rem; font-weight:700; padding:10px 20px; background:linear-gradient(135deg,#059669 0%,#047857 50%,#034D37 100%); color:white; border-radius:100px; text-decoration:none; white-space:nowrap; transition:all 0.25s; box-shadow:0 4px 16px rgba(4,120,87,0.3); }
+    .nav-book-btn:hover { background:linear-gradient(135deg,#034D37 0%,#047857 50%,#059669 100%); transform:translateY(-2px); box-shadow:0 8px 24px rgba(4,120,87,0.4); }
+
+    /* PAGE HERO */
+    .page-hero { padding:140px 0 80px; background:var(--cream); position:relative; overflow:hidden; }
+    .page-hero::before { content:''; position:absolute; top:-100px; right:-100px; width:500px; height:500px; background:rgba(4,120,87,0.05); border-radius:50%; pointer-events:none; }
+    .page-hero-inner { position:relative; z-index:1; display:grid; grid-template-columns:1.1fr 1fr; gap:5rem; align-items:center; }
+    .page-hero h1 { color:var(--ink); margin-bottom:1.5rem; }
+    .page-hero h1 em { color:var(--orange); font-style:italic; }
+    .page-hero p { font-size:1.1rem; color:var(--ink-lt); line-height:1.8; }
+    .page-hero-stats { display:flex; flex-direction:column; gap:1rem; }
+    .ph-stat { background:#f0fff4; border:1px solid rgba(4,120,87,0.15); border-radius:var(--radius-lg); padding:1.5rem 2rem; transition:all 0.25s; }
+    .ph-stat:hover { background:#ffffff; transform:translatex(5px); box-shadow:0 8px 24px rgba(13,31,17,0.12); }
+    .ph-stat-num { font-family:var(--serif); font-size:2.5rem; font-weight:700; color:var(--green-deep); display:block; line-height:1; margin-bottom:0.4rem; }
+    .ph-stat-label { font-size:0.88rem; color:var(--ink-lt); line-height:1.5; }
+
+    /* ROOT CAUSE BANNER */
+    
+
+    /* CONDITIONS GRID */
+    .conditions-section { padding:80px 0 96px; background:var(--cream); }
+    .conditions-intro { text-align:center; max-width:720px; margin:0 auto 4rem; }
+    .conditions-intro h2 { margin-bottom:1rem; }
+
+    .conditions-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:1.5rem; }
+    .condition-card { background:var(--white); border:1px solid var(--border); border-radius:var(--radius-lg); padding:2rem; text-decoration:none; transition:all 0.3s; display:flex; flex-direction:column; position:relative; overflow:hidden; }
+    .condition-card::after { content:'Explore →'; position:absolute; bottom:-44px; left:0; right:0; background:var(--green-deep); color:white; font-size:0.8rem; font-weight:700; text-align:center; padding:12px; transition:bottom 0.3s; }
+    .condition-card:hover { transform:translateY(-8px); box-shadow:var(--shadow-lg); border-color:var(--green-lt); }
+    .condition-card:hover::after { bottom:0; }
+
+    .cond-icon { width:48px; height:48px; border-radius:12px; background:var(--green-mist); display:flex; align-items:center; justify-content:center; margin-bottom:1.2rem; flex-shrink:0; transition:background 0.3s; }
+    .condition-card:hover .cond-icon { background:var(--green-deep); }
+    .cond-icon svg { width:22px; height:22px; stroke:var(--green-deep); fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; transition:stroke 0.3s; }
+    .condition-card:hover .cond-icon svg { stroke:white; }
+    .condition-card h3 { font-family:var(--serif); font-size:1.15rem; font-weight:700; color:var(--ink); margin-bottom:0.6rem; }
+    .condition-card p { font-size:0.82rem; line-height:1.65; flex:1; margin-bottom:1rem; }
+
+    .cond-tag { display:inline-block; padding:4px 12px; border-radius:100px; font-size:0.65rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; margin-bottom:0.5rem; }
+    .cond-tag.reversible { background:var(--green-mist); color:var(--green-deep); }
+    .cond-tag.preventable { background:var(--orange-pale); color:var(--orange); }
+
+    
+
+    /* PHILOSOPHY */
+    .philosophy-section { padding:96px 0; background:#3D4A2F; }
+    .philosophy-grid { display:grid; grid-template-columns:1fr 1fr; gap:5rem; align-items:center; }
+    .philosophy-text h2 { color:#f0fff4; margin-bottom:1.5rem; }
+    .philosophy-text p { color:rgba(240,255,244,0.75); margin-bottom:1.2rem; }
+    .philosophy-quote { border-left:4px solid var(--orange); padding:1.2rem 1.5rem; background:var(--orange-pale); border-radius:0 var(--radius) var(--radius) 0; margin:2rem 0; }
+    .philosophy-quote p { font-family:var(--serif); font-size:1.15rem; font-style:italic; color:var(--ink); margin:0; }
+    .philosophy-points { display:flex; flex-direction:column; gap:1rem; }
+    .phil-point { display:flex; gap:1rem; align-items:flex-start; padding:1.4rem; background:var(--white); border:1px solid var(--border); border-radius:var(--radius); transition:all 0.25s; }
+    .phil-point:hover { border-color:var(--orange); transform:translatex(4px); }
+    .phil-icon { width:44px; height:44px; background:var(--orange-pale); border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:1.2rem; flex-shrink:0; }
+    .phil-body h5 { font-size:0.92rem; font-weight:700; color:var(--ink); margin-bottom:4px; font-family:var(--sans); }
+    .phil-body p { font-size:0.82rem; color:var(--ink-lt); margin:0; line-height:1.65; }
+
+    /* CTA */
+    .cta-section { padding:96px 0; background:linear-gradient(135deg, #059669 0%, #047857 35%, #034d37 65%, #022c20 100%); text-align:center; }
+    .cta-section h2 { color:white; max-width:580px; margin:0 auto 1.2rem; }
+    .cta-section p { color:rgba(255,255,255,0.7); max-width:480px; margin:0 auto 2.5rem; font-size:1.05rem; }
+    .cta-buttons { display:flex; gap:1rem; justify-content:center; flex-wrap:wrap; }
+    .btn-white { display:inline-flex; align-items:center; gap:8px; padding:14px 32px; background:white; color:var(--green-deep); border-radius:100px; font-size:0.92rem; font-weight:700; transition:all 0.25s; }
+    .btn-white:hover { background:var(--green-mist); transform:translateY(-2px); }
+    .btn-outline-white { display:inline-flex; align-items:center; padding:13px 32px; background:transparent; color:white; border:2px solid rgba(255,255,255,0.5); border-radius:100px; font-size:0.92rem; font-weight:700; transition:all 0.25s; }
+    .btn-outline-white:hover { border-color:white; background:rgba(255,255,255,0.1); transform:translateY(-2px); }
+
+    /* FOOTER */
+    .footer { background:#050F08; padding:60px 0 24px; }
+    .footer-top { display:grid; grid-template-columns:1.5fr 1fr 1fr 1fr; gap:3rem; margin-bottom:3rem; padding-bottom:3rem; border-bottom:1px solid rgba(255,255,255,0.06); }
+    .footer-brand .footer-logo { font-family:var(--serif); font-size:1.4rem; font-weight:700; color:white; display:block; margin-bottom:1rem; }
+    .footer-brand .footer-logo span { color:var(--orange); }
+    .footer-brand p { font-size:0.82rem; color:rgba(255,255,255,0.4); line-height:1.7; max-width:260px; }
+    .footer-col h5 { font-size:0.72rem; font-weight:700; letter-spacing:0.15em; text-transform:uppercase; color:rgba(255,255,255,0.3); margin-bottom:1.2rem; }
+    .footer-col a { display:block; font-size:0.84rem; color:rgba(255,255,255,0.5); margin-bottom:0.6rem; transition:color 0.2s; }
+    .footer-col a:hover { color:white; }
+    .footer-bottom { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; }
+    .footer-copy { font-size:0.72rem; color:rgba(255,255,255,0.2); }
+
+  /* ── hamburger nav ── */
+    .nav-hamburger { display:none; flex-direction:column; gap:5px; cursor:pointer; padding:8px; border:none; background:transparent; flex-shrink:0; }
+    .nav-hamburger span { display:block; width:24px; height:2px; background:var(--green-deep); border-radius:2px; transition:all 0.3s ease; }
+    .nav-hamburger.open span:nth-child(1) { transform:translatey(7px) rotate(45deg); }
+    .nav-hamburger.open span:nth-child(2) { opacity:0; }
+    .nav-hamburger.open span:nth-child(3) { transform:translatey(-7px) rotate(-45deg); }
+    .mobile-menu { display:none; position:fixed; top:80px; left:0; right:0; background:rgba(240,255,244,0.98); backdrop-filter:blur(20px); border-bottom:1px solid var(--border); padding:1.5rem; z-index:998; flex-direction:column; gap:0.5rem; box-shadow:0 8px 32px rgba(13,31,17,0.12); }
+    .mobile-menu.open { display:flex; }
+    .mobile-menu a { display:block; padding:12px 16px; font-size:1rem; font-weight:700; color:var(--green-deep); border-radius:var(--radius); transition:background 0.2s; text-decoration:none; -webkit-text-fill-color:var(--green-deep); background:none; }
+    .mobile-menu a:hover,.mobile-menu a.active { background:var(--green-mist); }
+    .mobile-menu .mobile-wa-btn { display:flex; align-items:center; justify-content:center; gap:8px; padding:14px; background:linear-gradient(135deg,#059669 0%,#047857 50%,#034d37 100%); color:white; border-radius:100px; font-size:0.92rem; font-weight:700; margin-top:0.5rem; -webkit-text-fill-color:white; text-decoration:none; }
+
+    /* ── RESPONSIVE ── */
+    @media(max-width:960px) {
+      /* nav */
+      .nav-links { display:none !important; }
+      .nav-hamburger { display:flex; }
+      .nav-book-btn { display:none; }
+      /* typography */
+      h1 { font-size:clamp(2rem,8vw,3rem) !important; }
+      h2 { font-size:clamp(1.5rem,6vw,2.2rem) !important; }
+      /* spacing */
+      .page-hero { padding:110px 0 60px !important; }
+      .conditions-section,.philosophy-section,.cta-section { padding:60px 0 !important; }
+      .container { padding:0 5% !important; }
+      /* hero — stack, hide stats panel */
+      .page-hero-inner { grid-template-columns:1fr !important; gap:2rem !important; }
+      .page-hero-stats { display:none !important; }
+      /* conditions grid → 2 columns */
+      .conditions-grid { grid-template-columns:repeat(2,1fr) !important; }
+      /* philosophy → stack */
+      .philosophy-grid { grid-template-columns:1fr !important; gap:2.5rem !important; }
+      /* footer */
+      .footer-top { grid-template-columns:1fr 1fr !important; }
+      /* cta buttons */
+      .cta-buttons { flex-direction:column !important; align-items:stretch !important; }
+      .cta-buttons a { text-align:center !important; justify-content:center !important; min-height:48px !important; }
+    }
+
+    @media(max-width:600px) {
+      h1 { font-size:clamp(1.8rem,7vw,2.5rem) !important; }
+      h2 { font-size:clamp(1.4rem,5.5vw,1.9rem) !important; }
+      /* conditions → 1 column */
+      .conditions-grid { grid-template-columns:1fr !important; }
+      /* footer */
+      .footer-top { grid-template-columns:1fr !important; }
+      .footer-bottom { flex-direction:column !important; align-items:flex-start !important; gap:0.5rem !important; }
+      /* nav logo */
+      .nav-logo { font-size:1.3rem !important; }
+      .logo-badge { width:36px !important; height:36px !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="navbar" id="mainNav">
+    <div class="container">
+      <a href="index.html" class="nav-logo">
+        <span class="logo-badge">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+            <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+          </svg>
+        </span>
+        <span class="logo-text">Nutrivae</span>
+      </a>
+      <button class="nav-hamburger" id="navHamburger" aria-label="menu">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links">
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="conditions.html" class="active">Conditions</a></li>
+        <li><a href="evidence.html">Evidence</a></li>
+        <li><a href="get-started.html">Get Started</a></li>
+        <li><a href="blog.html">Blog</a></li>
+      </ul>
+      <a href="https://wa.me/256782239258?text=Hello%20Nutrivae%2C%20I%20would%20like%20to%20book%20a%20free%20consultation." target="_blank" class="nav-book-btn">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+        Book Free Consultation
+      </a>
+    </div>
+  </nav>
+  <div class="mobile-menu" id="mobilemenu">
+    <a href="about.html">about us</a>
+    <a href="services.html">services</a>
+    <a href="conditions.html">conditions</a>
+    <a href="evidence.html">evidence</a>
+    <a href="get-started.html">get started</a>
+    <a href="blog.html">blog</a>
+    <a href="https://wa.me/256782239258?text=hello%20nutrivae%2c%20i%20would%20like%20to%20book%20a%20free%20consultation." target="_blank" class="mobile-wa-btn">
+      <svg width="16" height="16" viewbox="0 0 24 24" fill="white"><path d="m17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297a11.815 11.815 0 0012.05 0c5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945l.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      book free consultation
+    </a>
+  </div>
+
+  <!-- PAGE HERO -->
+  <section class="page-hero">
+    <div class="container">
+      <div class="page-hero-inner">
+        <div>
+          <span class="page-label" style="background:var(--green-mist); padding:6px 16px; border-radius:100px; color:var(--green-deep); letter-spacing:0.2em; font-size:0.72rem; font-weight:700; text-transform:uppercase; display:inline-block; margin-bottom:1rem; border:1px solid rgba(4,120,87,0.15);">Conditions We Treat</span>
+          <h1>These are not life<br>sentences.<br><em style="color:var(--orange);">They are dietary diseases.</em></h1>
+          <p>Every condition below shares one correctable origin — metabolic dysfunction driven by the wrong dietary inputs. Change the inputs. The conditions reverse. This is not theory. This is what the evidence shows.</p>
+        </div>
+        <div class="page-hero-stats">
+          <div class="ph-stat">
+            <span class="ph-stat-num">12</span>
+            <span class="ph-stat-label">Chronic conditions treated at the metabolic root — not managed with drugs indefinitely</span>
+          </div>
+          <div class="ph-stat">
+            <span class="ph-stat-num">11</span>
+            <span class="ph-stat-label">Fully reversible — the evidence for dietary reversal is clinical, not theoretical</span>
+          </div>
+          <div class="ph-stat">
+            <span class="ph-stat-num">1</span>
+            <span class="ph-stat-label">Preventable — Alzheimer's begins 20 years before symptoms. Stop the metabolic cascade early.</span>
+          </div>
+          <div class="ph-stat">
+            <span class="ph-stat-num">100%</span>
+            <span class="ph-stat-label">Online — patients in Uganda and worldwide access the same root-cause care from anywhere</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  
+
+  <!-- CONDITIONS GRID -->
+  <section class="conditions-section">
+    <div class="container">
+      <div class="conditions-intro">
+        <span class="page-label">All 12 Conditions</span>
+        <h2>Twelve conditions.<br>One shared root.</h2>
+        <p>Click any condition to read the full explanation — what is really causing it, what the research says, and exactly how Nutrivae addresses it at the source.</p>
+      </div>
+
+      <div class="conditions-grid">
+
+        <a href="diabetes.html" class="condition-card">
+          <span class="cond-emoji">🩸</span>
+          <h3>Type 2 Diabetes &amp; Prediabetes</h3>
+          <p>A dietary overflow condition. The pancreas is producing insulin — but glucose overload has overwhelmed the system. Remove the overload, restore the function.</p>
+          <span class="cond-tag reversible">Reversible</span>
+          
+        </a>
+
+        <a href="obesity.html" class="condition-card">
+          <span class="cond-emoji">⚖️</span>
+          <h3>Obesity &amp; Weight Gain</h3>
+          <p>A hormonal condition driven by chronically elevated insulin locking fat in storage. Reduce insulin — unlock the fat. This is not willpower. It is biochemistry.</p>
+          <span class="cond-tag reversible">Reversible</span>
+          
+        </a>
+
+        <a href="hypertension.html" class="condition-card">
+          <span class="cond-emoji">❤️</span>
+          <h3>High Blood Pressure</h3>
+          <p>Insulin resistance drives sodium retention and arterial stiffness. Reverse the insulin resistance — the blood pressure follows it down. Drugs suppress the symptom. Diet removes the cause.</p>
+          <span class="cond-tag reversible">Reversible</span>
+          
+        </a>
+
+        <a href="fatty-liver.html" class="condition-card">
+          <span class="cond-emoji">🫁</span>
+          <h3>Fatty Liver Disease</h3>
+          <p>Fat accumulates in the liver not from eating fat — but from the fructose and refined carbohydrates that overwhelm hepatic glucose processing. Remove the sugar. The fat leaves the liver.</p>
+          <span class="cond-tag reversible">Reversible</span>
+          
+        </a>
+
+        <a href="cholesterol.html" class="condition-card">
+          <span class="cond-emoji">🧪</span>
+          <h3>High Cholesterol</h3>
+          <p>The dangerous lipid pattern — high triglycerides, low HDL — is produced by insulin resistance and carbohydrate excess. Correct the insulin. The lipid pattern corrects with it.</p>
+          <span class="cond-tag reversible">Reversible</span>
+          
+        </a>
+
+        <a href="metabolic-syndrome.html" class="condition-card">
+          <span class="cond-emoji">🌀</span>
+          <h3>Metabolic Syndrome</h3>
+          <p>Five conditions appearing together — diabetes, obesity, hypertension, fatty liver, high triglycerides. One cause behind all five. Address the insulin resistance and all five reverse together.</p>
+          <span class="cond-tag reversible">Reversible</span>
+          
+        </a>
+
+        <a href="fatigue.html" class="condition-card">
+          <span class="cond-emoji">🔋</span>
+          <h3>Chronic Fatigue &amp; Brain Fog</h3>
+          <p>Mitochondrial dysfunction caused by metabolic overload produces cellular energy failure. Restore metabolic health and ketone-based energy — restore the power to the cell.</p>
+          <span class="cond-tag reversible">Reversible</span>
+          
+        </a>
+
+        <a href="pcos.html" class="condition-card">
+          <span class="cond-emoji">💧</span>
+          <h3>PCOS</h3>
+          <p>Insulin drives the ovaries to overproduce androgens — producing the hormonal imbalance of PCOS. Reduce insulin through dietary intervention and the hormonal cascade reverses.</p>
+          <span class="cond-tag reversible">Reversible</span>
+          
+        </a>
+
+        <a href="joint-inflammation.html" class="condition-card">
+          <span class="cond-emoji">🦴</span>
+          <h3>Joint Inflammation</h3>
+          <p>Chronic systemic inflammation — produced by metabolic dysfunction and pro-inflammatory diet — settles in joints. Reduce the systemic inflammation and joint pain, swelling, and stiffness reverse.</p>
+          <span class="cond-tag reversible">Reversible</span>
+          
+        </a>
+
+        <a href="sleep.html" class="condition-card">
+          <span class="cond-emoji">😴</span>
+          <h3>Sleep Disorders</h3>
+          <p>Blood sugar instability during sleep triggers cortisol release that fragments sleep architecture. Stabilise blood sugar — stabilise sleep. The body knows how to sleep when the metabolic environment allows it.</p>
+          <span class="cond-tag reversible">Reversible</span>
+          
+        </a>
+
+        <a href="alzheimers.html" class="condition-card">
+          <span class="cond-emoji">🧠</span>
+          <h3>Alzheimer's &amp; Dementia</h3>
+          <p>Insulin resistance in the brain starves neurons of energy — producing the plaques and tangles of Alzheimer's over decades. The metabolic cascade begins 20 years before symptoms. Stop it early.</p>
+          <span class="cond-tag preventable">Preventable</span>
+          
+        </a>
+
+        <a href="depression.html" class="condition-card">
+          <span class="cond-emoji">🌙</span>
+          <h3>Depression &amp; Anxiety</h3>
+          <p>Neuroinflammation, mitochondrial failure, and gut dysbiosis — all driven by metabolic dysfunction — directly impair mood, cognition, and emotional regulation. Reverse the metabolism. Restore the mood.</p>
+          <span class="cond-tag reversible">Reversible</span>
+          
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- PHILOSOPHY -->
+  <section class="philosophy-section">
+    <div class="container">
+      <div class="philosophy-grid">
+        <div class="philosophy-text">
+          <span class="page-label" style="color:var(--orange);">The Science Behind This</span>
+          <h2 style="color:white;">Why we call these conditions reversible — and mean it</h2>
+          <p>
+            Every condition on this page has been labelled
+            "chronic" and "progressive" by conventional medicine.
+            That label is not a biological fact. It is a reflection
+            of what pharmaceutical treatment alone can achieve —
+            which is suppression, not resolution.
+          </p>
+          <div class="philosophy-quote">
+            <p>
+              "Chronic disease is not happening to you.
+              Your body is responding rationally to the wrong inputs.
+              Correct the inputs — and the body corrects itself."
+            </p>
+          </div>
+          <p>
+            This is the position Nutrivae holds — and it is backed
+            by peer-reviewed metabolic science, clinical trial data,
+            and the documented outcomes of patients who came to us
+            after years of being told reversal was impossible.
+            we do not manage conditions. we remove the cause.
+          </p>
+          <p>
+            Insulin resistance is the shared driver of eleven of
+            the twelve conditions on this page. it is produced by
+            a specific dietary environment — and it dissolves when
+            that environment changes. that is not a theory.
+            that is a mechanism.
+          </p>
+        </div>
+        <div class="philosophy-points">
+          <div class="phil-point">
+            <div class="phil-icon">🔬</div>
+            <div class="phil-body">
+              <h5>Insulin resistance is the shared root</h5>
+              <p>Every condition on this page — diabetes, obesity, hypertension, fatty liver, high cholesterol, PCOS, fatigue, joint pain, sleep disorders, depression — is driven by the same underlying metabolic dysfunction. Fix the root once. All conditions improve together.</p>
+            </div>
+          </div>
+          <div class="phil-point">
+            <div class="phil-icon">🥗</div>
+            <div class="phil-body">
+              <h5>Dietary disease requires a dietary cure</h5>
+              <p>You cannot drug your way out of a condition caused by food. Metformin lowers blood sugar without removing the glucose overload producing it. The most powerful medicine available is the right food, at the right time, for your specific biology.</p>
+            </div>
+          </div>
+          <div class="phil-point">
+            <div class="phil-icon">⏱️</div>
+            <div class="phil-body">
+              <h5>Reversal happens faster than expected</h5>
+              <p>Most patients notice significant changes within the first two weeks. Measurable blood marker improvements typically appear within 4 to 8 weeks. Condition reversal — confirmed by blood tests and reduced medication — within 3 to 6 months.</p>
+            </div>
+          </div>
+          <div class="phil-point">
+            <div class="phil-icon">🌍</div>
+            <div class="phil-body">
+              <h5>Available to anyone, anywhere</h5>
+              <p>Nutrivae operates 100% online — meaning patients in Kampala, Nairobi, London, or anywhere else in the world access the same quality of root-cause metabolic care. No clinic visit. No waiting list. One WhatsApp message.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <div class="container">
+      <span style="display:inline-block; background:rgba(255,255,255,0.12); padding:8px 20px; border-radius:100px; color:white; letter-spacing:0.18em; font-size:0.75rem; font-weight:700; text-transform:uppercase; margin-bottom:1.5rem; border:1px solid rgba(255,255,255,0.3);">Ready to Reverse Your Condition?</span>
+      <h2>Find out which conditions<br>are driving yours — and how to reverse them.</h2>
+      <p>Book your free 15-minute discovery call. No commitment. No referral. No waiting list.</p>
+      <div class="cta-buttons">
+        <a href="https://wa.me/256782239258?text=Hello%20Nutrivae%2C%20I%20would%20like%20to%20book%20a%20free%20discovery%20call." target="_blank" class="btn-white">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="#047857"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+          Book My Free Discovery Call
+        </a>
+        <a href="get-started.html" class="btn-outline-white">See How It Works →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <span class="footer-logo">Nutri<span>vae</span></span>
+          <p>Where the world comes to reverse chronic disease. A global online metabolic health clinic based in Kampala, Uganda — serving patients worldwide.</p>
+        </div>
+        <div class="footer-col">
+          <h5>Pages</h5>
+          <a href="about.html">About Us</a>
+          <a href="services.html">Services</a>
+          <a href="conditions.html">Conditions</a>
+          <a href="evidence.html">Evidence</a>
+          <a href="get-started.html">Get Started</a>
+          <a href="blog.html">Blog</a>
+        </div>
+        <div class="footer-col">
+          <h5>Conditions</h5>
+          <a href="diabetes.html">Type 2 Diabetes</a>
+          <a href="obesity.html">Obesity</a>
+          <a href="hypertension.html">Blood Pressure</a>
+          <a href="fatty-liver.html">Fatty Liver</a>
+          <a href="cholesterol.html">Cholesterol</a>
+          <a href="pcos.html">PCOS</a>
+        </div>
+        <div class="footer-col">
+          <h5>Contact</h5>
+          <a href="https://wa.me/256782239258" target="_blank">WhatsApp Us</a>
+          <a href="get-started.html">Book Free Call</a>
+          <a href="about.html">Our Story</a>
+          <a href="evidence.html">Patient Stories</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span class="footer-copy">© 2025 Nutrivae · Kampala, Uganda · Serving patients worldwide · Educational purposes only — always consult a qualified healthcare professional.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const nav = document.getElementById('mainNav');
+    window.addEventListener('scroll', () => { nav.classList.toggle('scrolled', window.scrollY > 50); });
+  // Hamburger menu
+    const hamburger = document.getElementById('navHamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('open');
+      mobileMenu.classList.toggle('open');
+    });
+    // Close menu when a link is clicked
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        hamburger.classList.remove('open');
+        mobileMenu.classList.remove('open');
+      });
+    });
+    // Close menu when scrolling
+    window.addEventListener('scroll', () => {
+      hamburger.classList.remove('open');
+      mobileMenu.classList.remove('open');
+    });
+  </script>
+
+</body>
+</html>

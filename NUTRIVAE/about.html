@@ -1,0 +1,1207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us — Nutrivae</title>
+  <meta name="description" content="Meet Dr. Mark Kaddu, pharmacist and founder of Nutrivae. Learn why he left conventional medicine to build a root-cause health clinic serving patients worldwide.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&display=swap" rel="stylesheet">
+
+  <style>
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+    :root {
+      --green-deep:  #047857;
+      --green-mid:   #059669;
+      --green-lt:    #10B981;
+      --green-mist:  #D1FAE5;
+      --orange:      #F97316;
+      --orange-pale: #FFEDD5;
+      --cream:       #F0FFF4;
+      --white:       #FFFFFF;
+      --ink:         #0D1F11;
+      --ink-mid:     #1A5C35;
+      --ink-lt:      #2C6E49;
+      --sand:        #6EE7B7;
+      --border:      rgba(4,120,87,0.12);
+      --shadow:      0 4px 24px rgba(13,31,17,0.08);
+      --shadow-lg:   0 12px 48px rgba(13,31,17,0.12);
+    --serif: 'Cormorant Garamond', Georgia, serif;
+      --sans:        'Plus Jakarta Sans', system-ui, sans-serif;
+      --radius:      12px;
+      --radius-lg:   24px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--cream);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-weight: 400;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    h1,h2,h3,h4 {
+      font-family: var(--serif);
+      line-height: 1.15;
+      color: var(--ink);
+    }
+
+    h1 { font-size: clamp(2.8rem, 5vw, 4.5rem); font-weight: 700; letter-spacing:-0.025em; }
+    h2 { font-size: clamp(1.9rem, 3.5vw, 3rem); font-weight: 700; letter-spacing:-0.02em; }
+    h3 { font-size: clamp(1.3rem, 2vw, 1.8rem); font-weight: 600; }
+    p  { color: #2C6E49; line-height: 1.8; font-size: 1rem; }
+
+.container { max-width:1200px; margin:0 auto; padding:0 4%; }
+
+    /* ── NAV ── */
+    .navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 999;
+      height: 80px;
+      display: flex;
+      align-items: center;
+      background: rgba(240,255,244,0.96);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+      transition: box-shadow 0.3s ease;
+    }
+
+    .navbar .container {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+    }
+
+    .nav-logo {
+      font-family: var(--serif);
+      font-size: 1.65rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+
+    .logo-badge {
+      width: 44px; height: 44px;
+      background: var(--green-deep);
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+ .logo-text { background:linear-gradient(to right,#022C20 0%,#034D37 20%,#047857 40%,#F59E0B 65%,#F97316 85%,#F97316 100%); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; display:inline-block; font-weight:800; font-style:normal; padding-left:10px; padding-right:4px; }
+
+    .nav-links {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 1.2rem;
+      list-style: none;
+      padding: 0; margin: 0;
+      white-space: nowrap;
+    }
+
+.nav-links a { font-size:0.9rem; font-weight:700; padding:8px 12px; border-radius:10px; transition:all 0.2s; background:linear-gradient(to right,#022C20,#047857,#10B981); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+    .nav-links a:hover,.nav-links a.active { background:var(--green-mist); -webkit-text-fill-color:var(--green-deep); }
+
+.nav-book-btn { display:inline-flex; align-items:center; gap:6px; font-size:0.88rem; font-weight:700; padding:10px 20px; background:linear-gradient(135deg,#059669 0%,#047857 50%,#034D37 100%); color:white; border-radius:100px; text-decoration:none; white-space:nowrap; transition:all 0.25s; box-shadow:0 4px 16px rgba(4,120,87,0.3); }
+    .nav-book-btn:hover { background:linear-gradient(135deg,#034D37 0%,#047857 50%,#059669 100%); transform:translateY(-2px); box-shadow:0 8px 24px rgba(4,120,87,0.4); }
+
+    /* ── PAGE HERO ── */
+    .page-hero {
+      padding: 140px 0 80px;
+      background: linear-gradient(135deg, #F0FFF4, #FFFFFF);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .page-hero::before {
+      content: '';
+      position: absolute;
+      top: -100px; right: -100px;
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, var(--green-mist), transparent 65%);
+      border-radius: 50%;
+      opacity: 0.5;
+      pointer-events: none;
+    }
+
+    .page-hero-inner {
+      position: relative; z-index: 1;
+      max-width: 700px;
+    }
+
+    .page-label {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 1rem;
+    }
+
+    .page-hero h1 { margin-bottom: 1.5rem; }
+
+    .page-hero p {
+      font-size: 1.15rem;
+      color: #2C6E49;
+      max-width: 580px;
+      line-height: 1.8;
+    }
+
+    /* ── FOUNDER SECTION ── */
+    .founder-section {
+      padding: 96px 0;
+      background: var(--white);
+    }
+
+    .founder-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 420px) 1fr;
+      gap: 5rem;
+      align-items: start;
+    }
+
+    .founder-photo-wrap {
+      position: relative;
+    }
+
+    .founder-photo {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      object-position: top center;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      display: block;
+    }
+
+    .founder-photo-placeholder {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      height: auto;
+      background: linear-gradient(135deg, var(--green-mist), #D1FAE5);
+      border-radius: var(--radius-lg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .founder-photo-placeholder span {
+      font-size: 4rem;
+    }
+
+    .founder-photo-placeholder p {
+      font-size: 0.85rem;
+      color: var(--green-deep);
+      font-weight: 600;
+    }
+
+    .founder-badge {
+      position: absolute;
+      bottom: -20px;
+      right: -20px;
+      background: var(--green-deep);
+      color: white;
+      padding: 1.2rem 1.5rem;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      text-align: center;
+    }
+
+    .founder-badge-title {
+      font-family: var(--serif);
+      font-size: 1.8rem;
+      font-weight: 700;
+      display: block;
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+
+    .founder-badge-sub {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.7);
+    }
+
+    .founder-text .page-label { margin-bottom: 0.5rem; }
+
+    .founder-text h2 {
+      margin-bottom: 0.5rem;
+      color: var(--ink);
+    }
+
+    .founder-text .founder-title {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--green-deep);
+      margin-bottom: 2rem;
+      display: block;
+    }
+
+    .founder-text p {
+      margin-bottom: 1.2rem;
+      font-size: 1rem;
+    }
+
+    .founder-quote {
+      border-left: 4px solid var(--orange);
+      padding: 1.2rem 1.5rem;
+      background: var(--orange-pale);
+      border-radius: 0 var(--radius) var(--radius) 0;
+      margin: 2rem 0;
+    }
+
+    .founder-quote p {
+      font-family: var(--serif);
+      font-size: 1.15rem;
+      font-style: italic;
+      color: var(--ink);
+      margin: 0;
+    }
+
+    /* ── CREDENTIALS ── */
+    .credentials-section {
+      padding: 80px 0;
+      background: var(--cream);
+    }
+
+    .credentials-header {
+      text-align: center;
+      margin-bottom: 3.5rem;
+    }
+
+    .credentials-header h2 { margin-bottom: 1rem; }
+
+    .credentials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .credential-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      box-shadow: var(--shadow);
+      transition: transform 0.3s, box-shadow 0.3s;
+      text-align: center;
+    }
+
+    .credential-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .credential-icon {
+      width: 56px; height: 56px;
+      background: var(--green-mist);
+      border-radius: var(--radius);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      margin: 0 auto 1.2rem;
+    }
+
+    .credential-card h4 {
+      font-family: var(--sans);
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 0.5rem;
+    }
+
+    .credential-card p {
+      font-size: 0.82rem;
+      color: #2C6E49;
+      line-height: 1.55;
+    }
+
+    /* ── WHY NUTRIVAE ── */
+    .why-section {
+      padding: 96px 0;
+      background: linear-gradient(135deg,#059669 0%,#047857 35%,#034D37 65%,#022C20 100%);
+    }
+
+    .why-section h2 { color: white; margin-bottom: 1rem; }
+    .why-section .page-label { color: var(--orange); }
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+
+    .why-text p {
+      color: rgba(255,255,255,0.75);
+      margin-bottom: 1.2rem;
+    }
+
+    .why-points {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+      margin-top: 2rem;
+    }
+
+    .why-point {
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+      padding: 1.2rem;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: var(--radius);
+      transition: background 0.25s;
+    }
+
+    .why-point:hover { background: rgba(255,255,255,0.11); }
+
+    .why-point-icon {
+      width: 36px; height: 36px;
+      background: rgba(249,115,22,0.2);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    .why-point h5 {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: white;
+      margin-bottom: 3px;
+      font-family: var(--sans);
+    }
+
+    .why-point p {
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.65);
+      margin: 0;
+    }
+
+    .why-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.2rem;
+    }
+
+    .why-stat {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: var(--radius-lg);
+      padding: 1.8rem;
+      text-align: center;
+    }
+
+    .why-stat-num {
+      font-family: var(--serif);
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--orange);
+      display: block;
+      line-height: 1;
+      margin-bottom: 0.5rem;
+    }
+
+    .why-stat-label {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.6);
+      font-weight: 500;
+      line-height: 1.4;
+    }
+
+    /* ── PHILOSOPHY ── */
+    .philosophy-section {
+      padding: 96px 0;
+      background: var(--white);
+    }
+
+    .philosophy-header {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 4rem;
+    }
+
+    .philosophy-header h2 { margin-bottom: 1rem; }
+
+    .philosophy-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+    }
+
+    .philosophy-card {
+      padding: 2rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      background: var(--cream);
+      text-align: center;
+      transition: transform 0.3s, background 0.3s;
+    }
+
+    .philosophy-card:hover {
+      transform: translateY(-5px);
+      background: var(--green-mist);
+    }
+
+    .philosophy-card span {
+      font-size: 2rem;
+      display: block;
+      margin-bottom: 1rem;
+    }
+
+    .philosophy-card h4 {
+      font-family: var(--sans);
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--green-deep);
+      margin-bottom: 0.5rem;
+    }
+
+    .philosophy-card p {
+      font-size: 0.82rem;
+      line-height: 1.6;
+    }
+
+    /* ── CTA ── */
+    .about-cta {
+      padding: 96px 0;
+      background: linear-gradient(135deg,#059669 0%,#047857 35%,#034D37 65%,#022C20 100%);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .about-cta::before { content:''; position:absolute; top:-80px; left:50%; transform:translateX(-50%); width:500px; height:500px; background:rgba(255,255,255,0.03); border-radius:50%; pointer-events:none; }
+
+    .about-cta h2 {
+      color: white;
+      max-width: 580px;
+      margin: 0 auto 1.2rem;
+    }
+
+    .about-cta p {
+      color: rgba(255,255,255,0.7);
+      max-width: 480px;
+      margin: 0 auto 2.5rem;
+      font-size: 1.05rem;
+    }
+
+    .cta-buttons {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-white {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 32px;
+      background: white;
+      color: var(--green-deep);
+      border-radius: 100px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: all 0.25s;
+    }
+
+    .btn-white:hover {
+      background: var(--green-mist);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline-white {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 32px;
+      background: transparent;
+      color: white;
+      border: 2px solid rgba(255,255,255,0.5);
+      border-radius: 100px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: all 0.25s;
+    }
+
+    .btn-outline-white:hover {
+      border-color: white;
+      background: rgba(255,255,255,0.1);
+      transform: translateY(-2px);
+    }
+
+    /* ── FOOTER ── */
+    .footer {
+      background: #0A2E1A;
+      padding: 48px 0 24px;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+      margin-bottom: 1.5rem;
+    }
+
+    .footer-logo {
+      font-family: var(--serif);
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: white;
+    }
+
+    .footer-logo span { color: var(--orange); }
+
+    .footer-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .footer-links a {
+      font-size: 0.84rem;
+      color: rgba(255,255,255,0.5);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover { color: white; }
+
+    .footer-copy {
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.25);
+      text-align: center;
+    }
+
+    /* ── REVEAL ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible { opacity: 1; transform: none; }
+    .d1 { transition-delay: 0.1s; }
+    .d2 { transition-delay: 0.2s; }
+    .d3 { transition-delay: 0.3s; }
+    .d4 { transition-delay: 0.4s; }
+
+    /* ── page-hero-split (hero with trust cards) ── */
+    .page-hero-split {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .page-hero-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .hero-trust-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.2rem 1.4rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      box-shadow: var(--shadow);
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+
+    .hero-trust-card:hover { transform: translateX(6px); box-shadow: var(--shadow-lg); }
+
+    .trust-card-icon {
+      font-size: 1.4rem; flex-shrink: 0;
+      width: 44px; height: 44px;
+      background: var(--green-mist);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    .trust-card-title { display:block; font-size:0.9rem; font-weight:700; color:var(--ink); margin-bottom:3px; }
+    .trust-card-sub   { display:block; font-size:0.76rem; color:#2C6E49; line-height:1.4; }
+
+  /* ── hamburger nav ── */
+    .nav-hamburger { display:none; flex-direction:column; gap:5px; cursor:pointer; padding:8px; border:none; background:transparent; flex-shrink:0; }
+    .nav-hamburger span { display:block; width:24px; height:2px; background:var(--green-deep); border-radius:2px; transition:all 0.3s ease; }
+    .nav-hamburger.open span:nth-child(1) { transform:translatey(7px) rotate(45deg); }
+    .nav-hamburger.open span:nth-child(2) { opacity:0; }
+    .nav-hamburger.open span:nth-child(3) { transform:translatey(-7px) rotate(-45deg); }
+    .mobile-menu { display:none; position:fixed; top:80px; left:0; right:0; background:rgba(240,255,244,0.98); backdrop-filter:blur(20px); border-bottom:1px solid var(--border); padding:1.5rem; z-index:998; flex-direction:column; gap:0.5rem; box-shadow:0 8px 32px rgba(13,31,17,0.12); }
+    .mobile-menu.open { display:flex; }
+    .mobile-menu a { display:block; padding:12px 16px; font-size:1rem; font-weight:700; color:var(--green-deep); border-radius:var(--radius); transition:background 0.2s; text-decoration:none; -webkit-text-fill-color:var(--green-deep); background:none; }
+    .mobile-menu a:hover,.mobile-menu a.active { background:var(--green-mist); }
+    .mobile-menu .mobile-wa-btn { display:flex; align-items:center; justify-content:center; gap:8px; padding:14px; background:linear-gradient(135deg,#059669 0%,#047857 50%,#034d37 100%); color:white; border-radius:100px; font-size:0.92rem; font-weight:700; margin-top:0.5rem; -webkit-text-fill-color:white; text-decoration:none; }
+
+    /* ── RESPONSIVE ── */
+    @media(max-width:960px) {
+      /* nav */
+      .nav-links { display:none !important; }
+      .nav-hamburger { display:flex; }
+      .nav-book-btn { display:none; }
+      /* typography */
+      h1 { font-size:clamp(2rem,8vw,3rem) !important; }
+      h2 { font-size:clamp(1.5rem,6vw,2.2rem) !important; }
+      h3 { font-size:clamp(1.2rem,5vw,1.6rem) !important; }
+      /* spacing */
+      .page-hero { padding:110px 0 60px !important; }
+      .founder-section,.credentials-section,.why-section,.philosophy-section,.about-cta { padding:60px 0 !important; }
+      .container { padding:0 5% !important; }
+      /* hero split → stack */
+      .page-hero-split { grid-template-columns:1fr !important; gap:2rem !important; }
+      /* founder → stack, image first */
+      .founder-grid { grid-template-columns:1fr !important; gap:2.5rem !important; }
+      /* credentials → 2 cols */
+      .credentials-grid { grid-template-columns:repeat(2,1fr) !important; }
+      /* why → stack (two-column text+stats layout) */
+      .why-grid { grid-template-columns:1fr !important; gap:2.5rem !important; }
+      /* philosophy → 2 cols */
+      .philosophy-grid { grid-template-columns:repeat(2,1fr) !important; }
+      /* badge: pull inside the card, no overflow */
+      .founder-badge { position:static !important; display:inline-block !important; margin-top:1.2rem !important; }
+      /* cta buttons stack */
+      .cta-buttons { flex-direction:column !important; align-items:stretch !important; }
+      .cta-buttons a { text-align:center !important; justify-content:center !important; min-height:48px !important; }
+      /* footer links wrap */
+      .footer-links { flex-wrap:wrap !important; gap:1rem !important; }
+    }
+
+    @media(max-width:600px) {
+      h1 { font-size:clamp(1.8rem,7vw,2.5rem) !important; }
+      h2 { font-size:clamp(1.4rem,5.5vw,1.9rem) !important; }
+      /* all grids → single column */
+      .credentials-grid,.philosophy-grid,.why-stats { grid-template-columns:1fr !important; }
+      /* nav logo shrink */
+      .nav-logo { font-size:1.3rem !important; }
+      .logo-badge { width:36px !important; height:36px !important; }
+      /* footer */
+      .footer-inner { flex-direction:column !important; align-items:flex-start !important; }
+      .footer-links { flex-direction:column !important; gap:0.6rem !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── NAV ── -->
+  <nav class="navbar" id="mainNav">
+    <div class="container">
+      <a href="index.html" class="nav-logo">
+        <span class="logo-badge">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+            <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+          </svg>
+        </span>
+        <span class="logo-text">Nutrivae</span>
+      </a>
+
+      <button class="nav-hamburger" id="navHamburger" aria-label="menu">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links">
+        <li><a href="about.html" class="active">About Us</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="conditions.html">Conditions</a></li>
+        <li><a href="evidence.html">Evidence</a></li>
+        <li><a href="get-started.html">Get Started</a></li>
+        <li><a href="blog.html">Blog</a></li>
+      </ul>
+
+      <a href="https://wa.me/256782239258?text=Hello%20Nutrivae%2C%20I%20would%20like%20to%20book%20a%20free%20consultation."
+         target="_blank"
+         class="nav-book-btn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="white">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+        </svg>
+        Book Now
+      </a>
+    </div>
+  </nav>
+  <div class="mobile-menu" id="mobilemenu">
+    <a href="about.html">about us</a>
+    <a href="services.html">services</a>
+    <a href="conditions.html">conditions</a>
+    <a href="evidence.html">evidence</a>
+    <a href="get-started.html">get started</a>
+    <a href="blog.html">blog</a>
+    <a href="https://wa.me/256782239258?text=hello%20nutrivae%2c%20i%20would%20like%20to%20book%20a%20free%20consultation." target="_blank" class="mobile-wa-btn">
+      <svg width="16" height="16" viewbox="0 0 24 24" fill="white"><path d="m17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297a11.815 11.815 0 0012.05 0c5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945l.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      book free consultation
+    </a>
+  </div>
+
+
+  <!-- ── PAGE HERO ── -->
+  <section class="page-hero">
+    <div class="container">
+      <div class="page-hero-split">
+
+        <!-- Left — headline -->
+        <div class="page-hero-inner reveal">
+          <span class="page-label">About Nutrivae</span>
+          <h1 style="font-size:clamp(2rem, 4vw, 3.5rem);">We exist because conventional medicine<br><em style="color:#047857; font-style:italic;">forgot the cause.</em></h1>
+          <p>
+            Nutrivae is a global online metabolic health clinic built on
+            one belief — that most chronic diseases is preventable, reversible,
+            and caused by things that can be changed. We exist to help you
+            change them.
+          </p>
+        </div>
+
+        <!-- Right — trust cards -->
+        <div class="page-hero-cards reveal d2">
+
+          <div class="hero-trust-card">
+            <div class="trust-card-icon">🌱</div>
+            <div class="trust-card-body">
+              <span class="trust-card-title">Root-cause medicine</span>
+              <span class="trust-card-sub">We treat causes — not symptoms</span>
+            </div>
+          </div>
+
+          <div class="hero-trust-card">
+            <div class="trust-card-icon">🌍</div>
+            <div class="trust-card-body">
+              <span class="trust-card-title">Serving patients worldwide</span>
+              <span class="trust-card-sub">Based in Kampala · 100% online · No referral needed</span>
+            </div>
+          </div>
+
+          <div class="hero-trust-card">
+            <div class="trust-card-icon">✅</div>
+            <div class="trust-card-body">
+              <span class="trust-card-title">67+ patients helped</span>
+              <span class="trust-card-sub">Diabetes reversed · Weight restored · Lives rebuilt</span>
+            </div>
+          </div>
+
+          <div class="hero-trust-card" style="background: var(--green-deep); border-color: var(--green-deep);">
+            <div class="trust-card-icon">💬</div>
+            <div class="trust-card-body">
+              <span class="trust-card-title" style="color:white;">Free discovery call</span>
+              <span class="trust-card-sub" style="color:rgba(255,255,255,0.7);">15 minutes · No commitment · WhatsApp</span>
+            </div>
+          </div>
+
+
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ── FOUNDER ── -->
+  <section class="founder-section">
+    <div class="container">
+      <div class="founder-grid">
+
+        <!-- Photo -->
+        <div class="founder-photo-wrap reveal">
+          <img
+            src="mark.jpg"
+            alt="Dr. Mark Kaddu — Founder of Nutrivae"
+            class="founder-photo"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+          />
+          <div class="founder-photo-placeholder" style="display:none;">
+            <span>👨‍⚕️</span>
+            <p>Dr. Mark Kaddu</p>
+            <p style="font-size:0.75rem; color:#047857;">Add mark.jpg to your folder</p>
+          </div>
+          <div class="founder-badge">
+            <span class="founder-badge-title" style="font-size:1.1rem; letter-spacing:-0.01em;">Root Cause</span>
+            <span class="founder-badge-sub">Medicine</span>
+          </div>
+        </div>
+
+        <!-- Text -->
+        <div class="founder-text reveal d2">
+        <span class="page-label">Who We Are</span>
+          <h2>Nutrivae — The Clinic</h2>
+          <span class="founder-title">
+            Global Online Metabolic Health Clinic · Founded in Kampala, Uganda
+          </span>
+
+          <p>
+            Nutrivae was built from the ground up with a single purpose —
+            to offer patients around the world the kind of healthcare that
+            conventional medicine consistently fails to provide. Not symptom
+            management. Not lifelong prescriptions. Real, root-cause medicine
+            that finds the origin of your condition and addresses it directly.
+          </p>
+
+          <p>
+            We are an online clinic — which means no waiting rooms, no
+            referrals, no geographical barriers. Whether you are in Kampala,
+            Nairobi, London, or New York, you access the same quality of
+            care through your phone or computer. Our patients span continents.
+            Our approach is the same for all of them — personalised,
+            evidence-based, and focused entirely on results.
+          </p>
+
+          <div class="founder-quote">
+            <p>
+              "Your cells are not broken. They are responding to the wrong
+              environment. Nutrivae exists to change that environment —
+              and watch your body do what it was always designed to do: heal."
+            </p>
+          </div>
+
+          <p>
+            Our clinical approach is grounded in pharmaceutical science,
+            nutritional biochemistry, metabolic health research, and the
+            emerging science of root-cause medicine. We combine these
+            disciplines into personalised protocols — nutrition plans,
+            therapeutic fasting, lifestyle medicine, and ongoing support
+            — that give your body what it needs to restore itself.
+          </p>
+
+          <p>
+            Behind Nutrivae is <strong>Dr. Mark Kaddu</strong> — a 
+            Pharmacist with expert training in nutrition, a Postgraduate
+            Diploma in Project Planning and Management, and a Masters of
+            Science in Pharmaceuticals and Health Supplies Management.
+            His frustration with a system that over-medicates and
+            under-heals is what built this clinic.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ── CREDENTIALS ── -->
+  <section class="credentials-section">
+    <div class="container">
+
+      <div class="credentials-header reveal">
+        <span class="page-label">Qualifications</span>
+        <h2>Built on deep expertise</h2>
+        <p style="color:#2C6E49; max-width:560px; margin:0 auto; font-size:1.05rem;">
+          Every recommendation Nutrivae makes is grounded in
+          pharmaceutical science, nutritional biochemistry, and
+          evidence-based clinical practice — led by Dr. Mark Kaddu.
+        </p>
+      </div>
+
+      <div class="credentials-grid">
+
+        <div class="credential-card reveal d1">
+          <div class="credential-icon">💊</div>
+          <h4>Bachelor of Pharmacy</h4>
+          <p>
+            A rigorous foundation in pharmaceutical science, drug
+            mechanisms, biochemistry, and clinical pharmacology —
+            giving Nutrivae an unusually deep understanding of how
+            drugs work, and why diet often works better.
+          </p>
+        </div>
+
+        <div class="credential-card reveal d2">
+          <div class="credential-icon">🥗</div>
+          <h4>Expert Training in Nutrition</h4>
+          <p>
+            Advanced specialisation in nutritional biochemistry,
+            metabolic health, therapeutic fasting, and dietary
+            intervention for chronic disease reversal. Food as medicine
+            — applied with clinical precision.
+          </p>
+        </div>
+
+        <div class="credential-card reveal d3">
+          <div class="credential-icon">🎓</div>
+          <h4>MSc Pharmaceuticals &amp; Health Supplies Management</h4>
+          <p>
+            Masters-level expertise in health systems, pharmaceutical
+            supply chains, and health programme management — ensuring
+            Nutrivae delivers structured, evidence-based care at scale.
+          </p>
+        </div>
+
+        <div class="credential-card reveal d1">
+          <div class="credential-icon">📋</div>
+          <h4>PG Diploma — Project Planning &amp; Management</h4>
+          <p>
+            Postgraduate training in programme design and management —
+            the foundation for Nutrivae's structured patient care
+            pathways and personalised health restoration programmes.
+          </p>
+        </div>
+
+        <div class="credential-card reveal d2">
+          <div class="credential-icon">🔬</div>
+          <h4>Metabolic Health Specialisation</h4>
+          <p>
+            Deep focus on insulin resistance, mitochondrial dysfunction,
+            chronic inflammation, and the root causes of Type 2 diabetes,
+            obesity, hypertension, and metabolic syndrome.
+          </p>
+        </div>
+
+        <div class="credential-card reveal d3">
+          <div class="credential-icon">🌍</div>
+          <h4>Global &amp; African Health Context</h4>
+          <p>
+            Grounded in the East African health landscape with a global
+            perspective — understanding the unique metabolic challenges
+            facing African patients in a rapidly changing food environment.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ── WHY NUTRIVAE ── -->
+  <section class="why-section">
+    <div class="container">
+      <div class="why-grid">
+
+        <div class="why-text reveal">
+          <span class="page-label">Why We Exist</span>
+          <h2 style="color:white;">
+            The system was not<br>designed to cure you.
+          </h2>
+          <p style="margin-top:1.2rem;">
+            Modern medicine is extraordinary at acute care — emergencies,
+            infections, and trauma. But for chronic disease, it has failed
+            an entire generation. The incentives reward prescriptions,
+            not cures. The training focuses on symptoms, not systems.
+            And the outcomes speak for themselves.
+          </p>
+          <p>
+            Eight of the top ten causes of death worldwide are directly
+            linked to metabolic dysfunction. Almost all are preventable.
+            Almost all are reversible. Almost none are being treated at
+            the root level by the clinics patients are currently visiting.
+          </p>
+          <p>
+            Nutrivae was built to fill that gap — combining pharmaceutical
+            expertise, nutritional science, and genuine patient care into
+            one accessible, online clinic that puts reversal, not management,
+            at the centre of everything it does.
+          </p>
+
+          <div class="why-points">
+            <div class="why-point">
+              <div class="why-point-icon">🎯</div>
+              <div>
+                <h5>We treat causes — not symptoms</h5>
+                <p>Every consultation starts with why — not just what.</p>
+              </div>
+            </div>
+            <div class="why-point">
+              <div class="why-point-icon">🔬</div>
+              <div>
+                <h5>We use food as our primary medicine</h5>
+                <p>Backed by pharmaceutical science and nutritional biochemistry.</p>
+              </div>
+            </div>
+            <div class="why-point">
+              <div class="why-point-icon">🌍</div>
+              <div>
+                <h5>We serve patients everywhere</h5>
+                <p>100% online — accessible from Uganda to the United Kingdom.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="why-stats reveal d2">
+          <div class="why-stat">
+            <span class="why-stat-num">67+</span>
+            <span class="why-stat-label">Patients helped worldwide and growing</span>
+          </div>
+          <div class="why-stat">
+            <span class="why-stat-num">93%</span>
+            <span class="why-stat-label">of adults have impaired metabolic health</span>
+          </div>
+          <div class="why-stat">
+            <span class="why-stat-num">80%</span>
+            <span class="why-stat-label">of chronic disease deaths are preventable</span>
+          </div>
+          <div class="why-stat">
+            <span class="why-stat-num">100%</span>
+            <span class="why-stat-label">online — consult from anywhere in the world</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ── PHILOSOPHY ── -->
+  <section class="philosophy-section">
+    <div class="container">
+
+      <div class="philosophy-header reveal">
+        <span class="page-label">Our Philosophy</span>
+        <h2>Four principles that guide everything we do</h2>
+      </div>
+
+      <div class="philosophy-grid">
+
+        <div class="philosophy-card reveal d1">
+          <span>🎯</span>
+          <h4>Root causes only</h4>
+          <p>We never treat a symptom without understanding what produced it. The cause is always the target.</p>
+        </div>
+
+        <div class="philosophy-card reveal d2">
+          <span>🔄</span>
+          <h4>The body as a system</h4>
+          <p>Diabetes, hypertension, and obesity are not separate diseases. They are one metabolic breakdown expressed differently.</p>
+        </div>
+
+        <div class="philosophy-card reveal d3">
+          <span>🌿</span>
+          <h4>Food is medicine</h4>
+          <p>The most powerful intervention for chronic disease is not pharmaceutical. It is nutritional, hormonal, and lifestyle-based.</p>
+        </div>
+
+        <div class="philosophy-card reveal d4">
+          <span>🤝</span>
+          <h4>Partnership not prescription</h4>
+          <p>We do not hand you a plan and send you away. We stay with you, adjust with you, and succeed with you.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ── CTA ── -->
+  <section class="about-cta">
+    <div class="container">
+      <span style="display:inline-block; background:var(--orange); padding:7px 20px; border-radius:100px; color:white; letter-spacing:0.18em; font-size:0.72rem; font-weight:700; text-transform:uppercase; margin-bottom:1.5rem; box-shadow:0 4px 16px rgba(249,115,22,0.45);">
+        Ready to Start?
+      </span>
+      <h2>
+        Your condition has a cause.<br>
+        <em style="font-style:italic; color:#D1FAE5;">Nutrivae finds it. Nutrivae fixes it.</em>
+      </h2>
+      <p>
+        Book your free 15-minute discovery call today.
+        No commitment, no pressure — just an honest conversation
+        about your health and what Nutrivae can do for you.
+      </p>
+      <div class="cta-buttons">
+        <a href="https://wa.me/256782239258?text=Hello%20Mark%20at%20Nutrivae%2C%20I%20would%20like%20to%20book%20a%20free%20discovery%20call."
+           target="_blank"
+           class="btn-white">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="#047857">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+          </svg>
+          Book Free Call with Mark
+        </a>
+        <a href="services.html" class="btn-outline-white">
+          View Our Services →
+        </a>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ── FOOTER ── -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-logo">Nutri<span>vae</span></div>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="conditions.html">Conditions</a></li>
+          <li><a href="get-started.html">Get Started</a></li>
+        </ul>
+      </div>
+      <p class="footer-copy">
+        © 2025 Nutrivae · Kampala, Uganda · Serving patients worldwide ·
+        Educational purposes only — always consult a qualified healthcare professional.
+      </p>
+    </div>
+  </footer>
+    
+  <script>
+    // Scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    reveals.forEach(el => observer.observe(el));
+
+    // Nav scroll shadow
+    const nav = document.getElementById('mainNav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 50);
+    });
+    // Hamburger menu
+    const hamburger = document.getElementById('navHamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('open');
+      mobileMenu.classList.toggle('open');
+    });
+    // Close menu when a link is clicked
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        hamburger.classList.remove('open');
+        mobileMenu.classList.remove('open');
+      });
+    });
+    // Close menu when scrolling
+    window.addEventListener('scroll', () => {
+      hamburger.classList.remove('open');
+      mobileMenu.classList.remove('open');
+    });
+  </script>
+
+</body>
+</html>
